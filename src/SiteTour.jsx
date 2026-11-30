@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useSwipe } from './swipe.js'
 import * as cat from './catalogue'
 import { ui, fill } from './ui-strings'
 import { search } from './search.js'
@@ -308,6 +309,7 @@ export default function SiteTour({ actions }) {
 
   // A jump plays the scene from its start, or shows it finished while paused.
   const pick = (i) => { setScene(i); setB(paused ? last(i) : 0) }
+  const swipe = useSwipe(() => pick((scene + 1) % SCENES.length), () => pick((scene + SCENES.length - 1) % SCENES.length))
 
   if (still) {
     return (
@@ -325,7 +327,7 @@ export default function SiteTour({ actions }) {
   }
 
   return (
-    <figure className="st" aria-label={S.label} ref={root}>
+    <figure className="st" aria-label={S.label} ref={root} {...swipe}>
       <Frame scene={scene} b={b} live={live} caption={captions[scene]} />
       <figcaption className="st-side">
         {/* Phone: the caption is in the frame's foot, the dots below. Wide: the seven captions as a list. */}

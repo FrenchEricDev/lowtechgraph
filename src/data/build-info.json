@@ -1,11 +1,11 @@
 {
- "data_updated": "2026-11-28",
+ "data_updated": "2026-11-30",
  "counts": {
   "functions": 15,
   "subfunctions": 89,
-  "io_types": 52,
-  "solutions": 252,
-  "io_index": 530,
+  "io_types": 53,
+  "solutions": 253,
+  "io_index": 532,
   "bases": 24,
   "coefficients": 78,
   "fabric_classes": 56

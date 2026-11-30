@@ -1,4 +1,34 @@
 {
+ "SOL-020": {
+  "photo": {
+   "alt": {
+    "en": "Loose cellulose insulation being blown into an attic through a hose",
+    "fr": "De la ouate de cellulose soufflée dans des combles par un tuyau"
+   },
+   "author": "Rob Holm, U.S. Fish and Wildlife Service",
+   "h": 720,
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Insulating_attic_(49525467656).jpg",
+   "src": "/photos/sol-020.jpg",
+   "w": 960
+  }
+ },
+ "SOL-039": {
+  "photo": {
+   "alt": {
+    "en": "Diagram of a solar chimney: the sun warms the chimney, warm air rises out and draws fresh air in low down",
+    "fr": "Schéma d’une cheminée solaire : le soleil chauffe la cheminée, l’air chaud monte et aspire de l’air frais par le bas"
+   },
+   "author": "Shypoetess",
+   "h": 621,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Solar_chimney-en.png",
+   "src": "/photos/sol-039.png",
+   "w": 745
+  }
+ },
  "SOL-053": {
   "photo": {
    "alt": {
@@ -27,6 +57,36 @@
    "page": "https://commons.wikimedia.org/wiki/File:DomesticSolarHeater_SouthAfrica.jpg",
    "src": "/photos/sol-059.jpg",
    "w": 960
+  }
+ },
+ "SOL-069": {
+  "photo": {
+   "alt": {
+    "en": "A composting toilet seat with a box of sawdust beside it, for covering after each use",
+    "fr": "Un siège de toilettes sèches avec un bac de sciure à côté, pour couvrir après chaque passage"
+   },
+   "author": "Hannah Clover",
+   "h": 960,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Public_composting_toilet.jpg",
+   "src": "/photos/sol-069.jpg",
+   "w": 616
+  }
+ },
+ "SOL-076": {
+  "photo": {
+   "alt": {
+    "en": "Solar panels on the roof of a semi-detached house",
+    "fr": "Des panneaux solaires sur le toit d’une maison mitoyenne"
+   },
+   "author": "Jaggery",
+   "h": 544,
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Waun_Road_house_rooftop_solar_panels,_Cwmbran_-_geograph.org.uk_-_5787636.jpg",
+   "src": "/photos/sol-076.jpg",
+   "w": 800
   }
  },
  "SOL-089": {
@@ -59,6 +119,21 @@
    "w": 960
   }
  },
+ "SOL-110": {
+  "photo": {
+   "alt": {
+    "en": "Kitchen scraps in a bokashi bucket, sprinkled with bran",
+    "fr": "Des déchets de cuisine dans un seau à bokashi, saupoudrés de son"
+   },
+   "author": "Zenyrgarden",
+   "h": 960,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:White_bloom_bokashi_bucket.jpg",
+   "src": "/photos/sol-110.jpg",
+   "w": 720
+  }
+ },
  "SOL-115": {
   "photo": {
    "alt": {
@@ -86,6 +161,21 @@
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Cob_style_rocket_mass_heater.jpg",
    "src": "/photos/sol-126.jpg",
+   "w": 960
+  }
+ },
+ "SOL-127": {
+  "photo": {
+   "alt": {
+    "en": "An evaporative cooler fixed to the wall of a house",
+    "fr": "Un rafraîchisseur par évaporation fixé au mur d’une maison"
+   },
+   "author": "Billy Hathorn",
+   "h": 720,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Evaporative_cooler,_CO,_IMG_5681.JPG",
+   "src": "/photos/sol-127.jpg",
    "w": 960
   }
  },
@@ -119,6 +209,21 @@
    "w": 489
   }
  },
+ "SOL-134": {
+  "photo": {
+   "alt": {
+    "en": "A urine-diverting toilet: urine is collected at the front of the bowl, solids fall through the back",
+    "fr": "Des toilettes à séparation d’urine : l’urine est recueillie à l’avant de la cuvette, les matières tombent à l’arrière"
+   },
+   "author": "SuSanA Secretariat",
+   "h": 960,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Urine_diverting_toilet_in_Gebers_appartment_building_(2920836113).jpg",
+   "src": "/photos/sol-134.jpg",
+   "w": 720
+  }
+ },
  "SOL-136": {
   "photo": {
    "alt": {
@@ -134,6 +239,36 @@
    "w": 720
   }
  },
+ "SOL-148": {
+  "photo": {
+   "alt": {
+    "en": "A fired-clay water filter pot on a kitchen counter, with its tap at the bottom",
+    "fr": "Un filtre à eau en terre cuite sur un plan de travail, avec son robinet en bas"
+   },
+   "author": "Academia de letras de CM",
+   "h": 960,
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Filtro_artesanal_de_Teresina.JPG",
+   "src": "/photos/sol-148.jpg",
+   "w": 720
+  }
+ },
+ "SOL-166": {
+  "photo": {
+   "alt": {
+    "en": "A solar dryer: a sloped collector warms the air that rises through a cabinet of drying trays",
+    "fr": "Un séchoir solaire : un capteur incliné chauffe l’air qui monte à travers une armoire de claies"
+   },
+   "author": "Monikagoforth",
+   "h": 720,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Solar_Dehydrator_for_Cooperative_Farmers.jpg",
+   "src": "/photos/sol-166.jpg",
+   "w": 960
+  }
+ },
  "SOL-169": {
   "photo": {
    "alt": {
@@ -146,6 +281,96 @@
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Kochkiste-0439.jpg",
    "src": "/photos/sol-169.jpg",
+   "w": 960
+  }
+ },
+ "SOL-171": {
+  "photo": {
+   "alt": {
+    "en": "A gravity-powered lamp, lit, with the weight bag that drives it hanging below",
+    "fr": "Une lampe à gravité allumée, avec le sac lesté qui l’entraîne suspendu dessous"
+   },
+   "author": "GravityLight",
+   "h": 960,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:GravityLight_-_02.jpg",
+   "src": "/photos/sol-171.jpg",
+   "w": 673
+  }
+ },
+ "SOL-182": {
+  "photo": {
+   "alt": {
+    "en": "Composting worms just tipped onto kitchen scraps in a home-made worm bin",
+    "fr": "Des vers de compost tout juste versés sur des épluchures, dans un lombricomposteur fait maison"
+   },
+   "author": "Mathijs Romans",
+   "h": 823,
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Worms_just_added.jpg",
+   "src": "/photos/sol-182.jpg",
+   "w": 960
+  }
+ },
+ "SOL-215": {
+  "photo": {
+   "alt": {
+    "en": "Laundry drying on a line against a stone wall",
+    "fr": "Du linge qui sèche sur une corde, contre un mur de pierre"
+   },
+   "author": "Michal Klajban",
+   "h": 547,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Drying_laundry,_Umag,_Istria,_Croatia.jpg",
+   "src": "/photos/sol-215.jpg",
+   "w": 960
+  }
+ },
+ "SOL-225": {
+  "photo": {
+   "alt": {
+    "en": "A kotatsu: a low table covered with a thick quilt, in a tatami room",
+    "fr": "Un kotatsu : une table basse couverte d’un épais édredon, dans une pièce en tatami"
+   },
+   "author": "Tim Notari (tastefulTN)",
+   "h": 742,
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Kotatsu-tastefulTN.jpg",
+   "src": "/photos/sol-225.jpg",
+   "w": 960
+  }
+ },
+ "SOL-244": {
+  "photo": {
+   "alt": {
+    "en": "A sculpted cob dome oven with its door, outdoors",
+    "fr": "Un four en dôme de bauge sculptée, avec sa porte, en plein air"
+   },
+   "author": "Nicole Bratt",
+   "h": 960,
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cob_oven_(7796303546).jpg",
+   "src": "/photos/sol-244.jpg",
+   "w": 952
+  }
+ },
+ "SOL-249": {
+  "photo": {
+   "alt": {
+    "en": "A folded electric blanket with its cord and controller",
+    "fr": "Une couverture chauffante pliée, avec son cordon et sa commande"
+   },
+   "author": "Limetolime at English Wikipedia",
+   "h": 720,
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Electricblanket.jpg",
+   "src": "/photos/sol-249.jpg",
    "w": 960
   }
  },

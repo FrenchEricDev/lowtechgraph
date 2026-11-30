@@ -268,6 +268,10 @@ export default function AdequacyPanel({ graph, data, ui, nameOf, ioNameOf, onClo
       case 'stream': return { label: c.nextStream, run: () => fieldRef.current[m.input]?.focus(), kind: 'field' }
       case 'reveal': return { label: fill(c.nextReveal, { name: nameOf(m.solutionId) }), run: () => onReveal(m.nodes) }
       case 'fuel': return { label: fill(c.nextField, { field: fill(t.inputs.fuelStock, { fuel: ioNameOf(m.io), unit: '' }).replace(/\s*\(\)\s*$/, '') }), run: () => fieldRef.current['fuel-' + m.io]?.focus(), kind: 'field' }
+      case 'more-fuel': {
+        const fuel = ioNameOf(m.io)
+        return { label: fill(c.nextMoreFuel, { fuel: fuel.charAt(0).toLowerCase() + fuel.slice(1) }), run: () => fieldRef.current['fuel-' + m.io]?.focus(), kind: 'field' }
+      }
       case 'supply': {
         const key = m.nodeId + '|' + m.io
         return supplyOptions(m.nodeId, m.io).length ? { label: c.nextSupply, run: () => setPicking(picking === key ? null : key), kind: 'pick', open: picking === key, key } : null

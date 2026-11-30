@@ -1382,11 +1382,24 @@ const TOUR_WAYS = [
 
 // Water, heat, hot water, the envelope, sanitation: one drawing each, on the same house.
 const HOME_DRAWINGS = ['SOL-053', 'SOL-126', 'SOL-059', 'SOL-124', 'SOL-069']
+// Two example homes on the home page (F21, 2026-11-28): an ordinary house and a rented flat, the two
+// most readers live in. Which ones is F10-d, still open; the rest are one link away.
+const HOME_SYSTEMS = ['power-cut-house', 'low-cost-flat']
 
 function Home({ go, lang }) {
   const H = ui.home
   const doors = guideIds().map((id) => guide(id, lang)).filter((g) => g && g.onHome && g.door && g.picks.length)
   const houseSols = HOME_DRAWINGS.map((id) => cat.solById[id]).filter(Boolean)
+  const systems = HOME_SYSTEMS.map((id) => guide(id, lang)).filter((g) => g && g.home && g.members.length)
+  const [q, setQ] = useState('')
+  const [tourHidden, setTourHidden] = useState(() => {
+    try { return localStorage.getItem('tourHidden') === '1' } catch { return false }
+  })
+  const toggleTour = () => {
+    const next = !tourHidden
+    setTourHidden(next)
+    try { if (next) localStorage.setItem('tourHidden', '1'); else localStorage.removeItem('tourHidden') } catch { /* ignore */ }
+  }
   const tourWays = (scene) => TOUR_WAYS.map(([label, route, scenes]) => (
     <Nav key={label} route={route} go={go} className={'btn' + (scenes.includes(scene) ? '' : ' secondary')}>{H[label]}</Nav>
   ))
@@ -1395,6 +1408,40 @@ function Home({ go, lang }) {
       {/* The static page and the hydrated page render the same heading string. */}
       <h1 className="home-title">{H.title}</h1>
       {H.tagline && <p className="home-tagline">{H.tagline}</p>}
+      {/* The search, on the page itself (F21): the bar's field is an icon on a phone. */}
+      <form className="home-search" role="search"
+            onSubmit={(e) => { e.preventDefault(); if (q.trim()) go({ view: 'search', q: q.trim() }) }}>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={H.searchPlaceholder}
+               aria-label={ui.app.searchOpenLabel} enterKeyHint="search" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+        <button type="submit" className="btn">{H.searchButton}</button>
+      </form>
+
+      {/* Second on the page, under the search (Eric, 2026-11-29). The site in seven steps (F19, Eric 2026-11-18), with the ways onward under it: the tour
+          shows what can be done, the three links lead there, the one for the step on screen lit
+          (Eric 2026-11-19). It replaced the "From an idea to something built" cards, recorded for a
+          return in archive/docs/F19-k-path-cards/. */}
+      <section className="home-sec" aria-labelledby="tour-h">
+        {/* The block's top right: hide the drawing and keep the three ways, or bring it back. The
+            choice is this reader's, kept in this browser (Eric, 2026-11-29); hidden, the tour's code
+            is not fetched. In the heading row, so it covers nothing of the tour at any width. */}
+        <div className="home-sec-head">
+          <h2 id="tour-h">{ui.siteTour.heading}</h2>
+          <button type="button" className="st-toggle" onClick={toggleTour} aria-pressed={!tourHidden}
+                  aria-label={tourHidden ? ui.siteTour.show : ui.siteTour.hide} title={tourHidden ? ui.siteTour.show : ui.siteTour.hide}>
+            <Glyph name={tourHidden ? 'play' : 'close'} size={18} />
+          </button>
+        </div>
+        {/* The links are in the static page too, under the space held for the tour. */}
+        {/* One rounded frame round the drawing, its steps and its links (Eric, 2026-11-19). */}
+        <div className={'home-frame home-tour-frame' + (tourHidden ? ' is-hidden' : '')}>
+          {tourHidden ? <div className="st-actions">{tourWays(0)}</div> : (
+            <Suspense fallback={<><div className="st-reserve" aria-hidden="true" /><div className="st-actions">{tourWays(0)}</div></>}>
+              <SiteTour actions={tourWays} />
+            </Suspense>
+          )}
+        </div>
+      </section>
+
 
       <div className="home-start">
         <section className="home-doors" aria-labelledby="start-h">
@@ -1420,21 +1467,28 @@ function Home({ go, lang }) {
         )}
       </div>
 
-      {/* The site in seven steps (F19, Eric 2026-11-18), with the ways onward under it: the tour
-          shows what can be done, the three links lead there, the one for the step on screen lit
-          (Eric 2026-11-19). It replaced the "From an idea to something built" cards, recorded for a
-          return in archive/docs/F19-k-path-cards/. */}
-      <section className="home-sec" aria-labelledby="tour-h">
-        <h2 id="tour-h">{ui.siteTour.heading}</h2>
-        {/* The links are in the static page too, under the space held for the tour. */}
-        {/* One rounded frame round the drawing, its steps and its links (Eric, 2026-11-19). */}
-        <div className="home-frame home-tour-frame">
-          <Suspense fallback={<><div className="st-reserve" aria-hidden="true" /><div className="st-actions">{tourWays(0)}</div></>}>
-            <SiteTour actions={tourWays} />
-          </Suspense>
-        </div>
-      </section>
-
+      {/* Whole homes, apart from the guides (F21, Eric 2026-11-26): every solution linked as one system. */}
+      {systems.length > 0 && (
+        <section className="home-sec" aria-labelledby="systems-h">
+          <h2 id="systems-h">{H.systemsHeading}</h2>
+          <p className="home-sec-lede">{H.systemsLede}</p>
+          <div className="home-systems">
+            {systems.map((g) => (
+              <Nav key={g.id} route={{ view: 'guide', id: g.id }} go={go} className="home-system">
+                <Suspense fallback={<div className="guide-thumb-reserve" aria-hidden="true" />}><GuideThumb picks={g.members} /></Suspense>
+                <span className="door-title">{g.door}</span>
+                <span className="door-sub">{fill(H.systemsCount, { n: g.members.length })}</span>
+              </Nav>
+            ))}
+          </div>
+          {/* The guides page opens on its example homes: its tab is kept in the history entry. */}
+          <Nav route={{ view: 'guides' }} go={go} href={pathFor({ view: 'guides' }, lang) + '#homes'} className="link home-doors-all"
+               onNavigate={() => {
+                 go({ view: 'guides' })
+                 try { window.history.replaceState({ ...window.history.state, guidesTab: 'sys' }, '') } catch { /* ignore */ }
+               }}>{H.systemsAll} →</Nav>
+        </section>
+      )}
 
       <section className="home-sec is-why" aria-labelledby="why-h">
         <h2 id="why-h">{H.whyHeading}</h2>

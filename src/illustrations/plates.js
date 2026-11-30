@@ -2780,7 +2780,7 @@ export const PLATES = [
     draw: (t) => annotated(t, { obj: KZ2.chimney, label: ['SOLAR CHIMNEY', 'CHEMINÉE SOLAIRE', 458, 252], notes: [] }),
   },
   {
-    id: 'SOL-079', members: ['SOL-112', 'SOL-195', 'SOL-196', 'SOL-197', 'SOL-217'], fnEn: 'Power & energy supply', fnFr: 'Production et fourniture d’énergie', en: 'Mains electricity', fr: 'Électricité du réseau', ...XE,
+    id: 'SOL-079', members: ['SOL-112', 'SOL-195', 'SOL-196', 'SOL-197', 'SOL-217', 'SOL-256'], fnEn: 'Power & energy supply', fnFr: 'Production et fourniture d’énergie', en: 'Mains electricity', fr: 'Électricité du réseau', ...XE,
     // SEVEN CONNECTIONS, ONE DRAWING, and that is the honest way to draw them: what matters
     // about a mains supply in a section is that it comes from somewhere else and arrives at the
     // edge of the sheet. Power, water, gas, fibre, sewer, collection -- the line is the same.

@@ -19,7 +19,8 @@ const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const cat = JSON.parse(fs.readFileSync(path.join(APP, 'dist', 'catalogue.json'), 'utf8'))
 const PORT = 4181
 const BASE = `http://localhost:${PORT}`
-const SIZES = { desktop: { width: 1280, height: 800 }, phone: { width: 412, height: 750 } }
+// "touch" is the phone size with touch events on (2026-11-30, for swiping); the other phone journeys stay as they were.
+const SIZES = { desktop: { width: 1280, height: 800 }, phone: { width: 412, height: 750 }, touch: { width: 412, height: 750 } }
 
 const server = await preview({ root: APP, preview: { port: PORT, strictPort: true, open: false }, logLevel: 'silent' })
 const browser = await chromium.launch()
@@ -31,7 +32,7 @@ const seen = new Set()
 async function journey(label, sizes, fn) {
   seen.add(label.toLowerCase())
   for (const size of sizes) {
-    const ctx = await browser.newContext({ viewport: SIZES[size], locale: 'en-GB' })
+    const ctx = await browser.newContext({ viewport: SIZES[size], locale: 'en-GB', hasTouch: size === 'touch', isMobile: size === 'touch' })
     const page = await ctx.newPage()
     page.setDefaultTimeout(8000)
     const errors = []
@@ -157,6 +158,57 @@ await journey('a guide: open a pick, reach its solution page', ['desktop', 'phon
   await pick.click()
   await page.waitForURL('**' + href)
   await page.getByRole('heading', { level: 1 }).waitFor()
+})
+
+// The home page as it was reshaped on 2026-11-28 and 29 (F21): its own search row, the tour second with a
+// hide/show icon, and two whole example homes.
+await journey('the home page: search from the page, open a full system', ['desktop', 'phone'], async (page, ctx, size) => {
+  await page.goto(BASE + '/en')
+  const box = page.locator('form.home-search input')
+  await box.fill('rainwater')
+  await box.press('Enter')
+  await page.waitForURL('**/en/search?q=rainwater')
+  await page.goto(BASE + '/en')
+  await page.getByRole('link', { name: /Make a house resilient to power cuts/ }).first().click()
+  await page.waitForURL('**/en/guide/power-cut-house')
+  await page.getByRole('heading', { level: 1, name: /make a house resilient to power cuts/i }).waitFor()
+  await page.getByRole('button', { name: 'Open this home in My system' }).first().click()
+  await page.waitForURL('**/en/tree**')
+  await dismissIntro(page)
+  const n = JSON.parse(fs.readFileSync(path.join(APP, 'src', 'content', 'guides', 'power-cut-house', 'guide.json'), 'utf8')).cards
+  // The builder's slot shows the home's name here, so the count is read off the My system link.
+  if (size === 'phone') await page.getByRole('button', { name: 'Menu' }).first().click()
+  await page.getByRole('link', { name: `My system, ${n} solutions placed` }).first().waitFor()
+})
+
+await journey('the home page tour: hide it, keep its three ways, show it again', ['desktop', 'phone'], async (page) => {
+  await page.goto(BASE + '/en')
+  const frame = page.locator('.home-tour-frame')
+  await frame.locator('.st').waitFor()
+  await page.getByRole('button', { name: 'Hide the animation' }).click()
+  await frame.locator('.st').waitFor({ state: 'detached' })
+  must((await frame.locator('.st-actions a').count()) === 3, 'the three ways are not all there once hidden')
+  await page.reload()
+  await page.getByRole('button', { name: 'Show the animation' }).click()
+  await frame.locator('.st').waitFor()
+})
+
+await journey('swipe the home page drawings on a phone', ['touch'], async (page) => {
+  await page.goto(BASE + '/en')
+  const on = () => page.evaluate(() => [...globalThis.document.querySelectorAll('.home-dot')].findIndex((d) => d.hasAttribute('aria-current')))
+  await page.locator('.home-carousel .home-slide.is-on').waitFor()
+  const swipe = (sel, dx) => page.evaluate(([sel, dx]) => {
+    const el = globalThis.document.querySelector(sel)
+    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2
+    const t = (cx) => new globalThis.Touch({ identifier: 1, target: el, clientX: cx, clientY: y })
+    el.dispatchEvent(new globalThis.TouchEvent('touchstart', { bubbles: true, touches: [t(x)], changedTouches: [t(x)] }))
+    el.dispatchEvent(new globalThis.TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [t(x + dx)] }))
+  }, [sel, dx])
+  const first = await on()
+  await swipe('.home-carousel', -150)
+  must((await on()) === first + 1, 'a left swipe did not show the next drawing')
+  await swipe('.home-carousel', 150)
+  must((await on()) === first, 'a right swipe did not go back')
 })
 
 await journey('the language switch keeps the page', ['desktop', 'phone'], async (page, ctx, size) => {

@@ -113,7 +113,7 @@ function splitFrench(entity) {
    and the sources and the cut are not translated. */
 const LONG_EN = {
   solutions: ['summary', 'desc_cut', 'choose_if', 'site_prerequisites', 'regulation_fr', 'regulation_url',
-              'lifespan', 'sources'],
+              'lifespan', 'sources', 'tutorials'],
   subfunctions: ['summary', 'efficiency_basis'],
   functions: ['summary'],
   io_types: ['summary'],
@@ -121,6 +121,13 @@ const LONG_EN = {
 /* THE SITE TOUR'S VERDICT (F19-j, 2026-11-18): the home page's animation shows the water check
    on its rain-to-shower system (src/siteTourSystem.js). The engine is run here, on the same data,
    so the home page ships three numbers instead of the engine and the climate tables. */
+// What the core keeps of a long field the home page still counts (2026-11-30, the first load was at its 220 KB
+// budget): each tutorial's site, language and format, enough for the counts, the "with a tutorial" filter and the
+// home page's most-linked sources. The full list (title, address, maker) replaces it when the long English arrives,
+// which every page but the home page waits for; on the home page, after its first paint.
+const LONG_STUB = {
+  solutions: { tutorials: (ts) => (ts || []).map((t) => ({ site: t.site, lang: t.lang, format: t.format })) },
+}
 const TOUR = 'virtual:site-tour-verdict'
 function tourVerdict(file, ctx) {
   ctx.addWatchFile(file)
@@ -155,6 +162,7 @@ function catalogueViews() {
             if (!e || typeof e !== 'object') return e
             const core = splitFrench(e)[0]
             for (const f of long) delete core[f]
+            for (const [f, stub] of Object.entries(LONG_STUB[k] || {})) if (e[f] !== undefined) core[f] = stub(e[f])
             return core
           })
         } else if (id === '\0' + ids.en) {

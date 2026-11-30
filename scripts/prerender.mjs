@@ -1062,7 +1062,10 @@ for (const lang of LANGS) {
     const t = g[lang] || g.en || {}
     urls.push(writePage({
       kind: 'guide', entity: g, lang, body: guideBody(g, lang),
-      title: pageTitle(t.title), name: t.title, desc: trim(t.intro || '', DESC_MAX),
+      // A title the length clamp would cut ("…improve a flat with a small…") gives way to the guide's
+      // door, its short name (2026-11-29).
+      title: pageTitle(t.door && (t.title || '').length + ` · ${ui.app.name}`.length > TITLE_MAX ? t.door : t.title),
+      name: t.title, desc: trim(t.intro || '', DESC_MAX),
       crumbs: [{ name: ui.app.name, path: segPath(lang) },
                { name: ui.app.navGuides, path: pathOf('guides', null, lang) },
                { name: t.title, path: pathOf('guide', g, lang) }],

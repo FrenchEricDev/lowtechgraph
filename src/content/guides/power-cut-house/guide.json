@@ -5,14 +5,14 @@
   },
   "kind": "home",
   "en": {
-    "door": "A house through a power cut",
-    "title": "An example home: an ordinary house that keeps working in a power cut",
+    "door": "Make a house resilient to power cuts",
+    "title": "An example home: make a house resilient to power cuts",
     "intro": "An ordinary house on the mains that keeps you warm, fed, washed, lit and informed when the power or the water stops. During a cut, the household lives around the wood cookstove.",
     "keys": "The five key choices are the main fallbacks for when the grid or the water stops: heat and cooking, running water, light and news. The rest is an ordinary house and the smaller fallbacks around them."
   },
   "fr": {
-    "door": "Une maison qui passe les coupures",
-    "title": "Un exemple de logement : une maison ordinaire qui fonctionne pendant une coupure",
+    "door": "Rendre une maison résiliente aux coupures",
+    "title": "Un exemple de logement : rendre une maison résiliente aux coupures de courant",
     "intro": "Une maison ordinaire raccordée aux réseaux, où l’on peut encore se chauffer, cuisiner, se laver, s’éclairer et s’informer quand l’électricité ou l’eau s’arrête. Pendant une coupure, le foyer vit autour de la cuisinière à bois.",
     "keys": "Les cinq choix clés sont les principales solutions de repli quand le réseau ou l’eau s’arrête : la chaleur et la cuisine, l’eau au robinet, la lumière et les nouvelles. Le reste, c’est une maison ordinaire et les solutions de repli secondaires qui les entourent."
   },
@@ -63,7 +63,7 @@
       }
     }
   ],
-  "cards": 34,
+  "cards": 35,
   "solutions": [
     "SOL-020",
     "SOL-031",
@@ -98,7 +98,8 @@
     "SOL-227",
     "SOL-228",
     "SOL-245",
-    "SOL-251"
+    "SOL-251",
+    "SOL-256"
   ],
   "notes": {
     "SOL-031": {

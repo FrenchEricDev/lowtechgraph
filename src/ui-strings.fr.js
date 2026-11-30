@@ -68,7 +68,11 @@ export const fr = {
 
     // ---- La page d'accueil ----
     title: 'Que pourriez-vous construire chez vous ?',
-    tagline: 'Un guide gratuit des solutions low-tech pour chauffer, rafraîchir, alimenter en eau et en énergie et isoler un logement, les tutoriels qui les enseignent, et les personnes qui les construisent.',
+    tagline: 'Un guide gratuit des solutions low-tech pour chaque besoin du logement',
+    systemsHeading: 'Partir d’un système complet',
+    systemsLede: 'Tout un logement, chaque solution reliée à la suivante, à ouvrir dans Mon système et à modifier.',
+    systemsCount: 'Exemple de logement · {n} solutions',
+    systemsAll: 'Tous les exemples de logements',
     buildHeading: 'Par quelles solutions low-tech commencer ?',
     planHeading: 'Découvrir ce qui existe et planifier un projet',
     heroLabel: 'À la une',
@@ -193,6 +197,7 @@ export const fr = {
     moreBodyHome: 'Chaque solution ici n’est qu’une façon parmi d’autres. Le catalogue les réunit toutes, classées par besoin ou par ressource.',
     homeReplace: 'Cela remplace ce qui est sur votre plan de travail. Vos systèmes enregistrés sont conservés. Continuer ?',
     whyLabel: 'Pourquoi celle-ci',
+    noteLabel: 'Dans ce logement',
     drawingName: 'Les {n} propositions de « {guide} », dessinées ensemble sur la maison en coupe.',
     drawingNameSite: 'Les {n} propositions de « {guide} », dessinées ensemble sur le plan du terrain.',
     drawingHint: 'Toutes les propositions de ce guide, sur une même maison. Choisissez-en une pour la voir seule.',
@@ -1060,6 +1065,7 @@ export const fr = {
       nextCompare: 'Essayer d’autres façons de répondre à ce besoin : {need}',
       nextUseLess: 'Essayer des façons qui consomment moins : {need}',
       nextField: 'Essayer une autre valeur : {field}',
+      nextMoreFuel: 'Essayer de brûler plus de {fuel} chaque année',
       nextMainsOff: 'Voir ce qui se passe si le réseau s’arrête',
       nextMainsOn: 'Rétablir le réseau',
       supplyPick: 'Ajouter et relier {name}',
@@ -1615,6 +1621,8 @@ export const fr = {
   siteTour: {
     label: 'Ce que vous pouvez faire sur ce site, en sept étapes',
     heading: 'Notre plateforme en un coup d’œil',
+    hide: 'Masquer l’animation',
+    show: 'Afficher l’animation',
     searchWord: 'eau de pluie',
     s1: 'Cherchez ce que vous voulez faire',
     s2: 'Gardez ce qui convient à votre logement',

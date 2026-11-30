@@ -19,7 +19,10 @@ const DIST = path.join(ROOT, 'dist')
 // LONG_EN), fetched just after the home page's first paint and before any other page: JS fell
 // from 290 to 200 KB (budget lowered to 220, a tenth above); that chunk measured 86 KB, budget 100. A reader landing on any page
 // but the home page downloads both: the honest first load there is the two added.
-const BUDGET_KB = { js: 220, css: 18, frExtra: 130, enLong: 100 }
+// 2026-11-30: the tutorial lists moved from the first load to the long-English chunk (vite.config.js LONG_STUB):
+// first load 220 -> 203 KB, that chunk 92 -> 109 KB, the total for any page but the home page unchanged. The JS
+// budget stays at 220, so the 17 KB are room to build in; the chunk's budget rises to 120, a tenth above.
+const BUDGET_KB = { js: 220, css: 18, frExtra: 130, enLong: 120 }
 
 const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
 const refs = (re) => [...html.matchAll(re)].map((m) => m[1]).filter((u) => u.startsWith('/assets/'))

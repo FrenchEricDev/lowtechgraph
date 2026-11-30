@@ -41,6 +41,7 @@ const LONG = 45
 // the check only looks at strings that have none.
 const ACCENTLESS_BUT_CORRECT = new Set([
   'home.sourcesBody', // 2026-11-24: accent-free once "réellement" went as a hollow intensifier
+  'home.tagline', // 2026-11-28 (F21): 'Un guide gratuit des solutions low-tech pour chaque besoin du logement', correct French
   'home.whyHeading',
   // 'adequacy.noSolver', 'adequacy.reasons.missing-scenario': correct French. Read 2026-10-30.
   'adequacy.unitNames.kWh per kg seasoned / kWh per kg green',

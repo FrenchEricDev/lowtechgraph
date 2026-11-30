@@ -1,11 +1,11 @@
 {
- "generated": "2026-11-28",
+ "generated": "2026-11-30",
  "counts": {
   "functions": 15,
   "subfunctions": 89,
-  "io_types": 52,
-  "solutions": 252,
-  "io_index": 530,
+  "io_types": 53,
+  "solutions": 253,
+  "io_index": 532,
   "bases": 24,
   "coefficients": 78,
   "fabric_classes": 56
@@ -2051,7 +2051,7 @@
   {
    "id": "IO-25",
    "name": "Connectivity signal",
-   "summary": "Internet, phone or radio signal reaching the house. It is how a household works, studies and deals with administration, and a radio still works when the network is down.",
+   "summary": "The internet, phone or radio connection the household uses. It is how a household works, studies and deals with administration, and a radio still works when the network is down.",
    "category": "Information",
    "slug": "connectivity-signal",
    "slug_fr": "signal-de-connexion",
@@ -2065,7 +2065,7 @@
    "household_demand": null,
    "fr": {
     "name": "Signal de connexion",
-    "description": "Le signal internet, téléphone ou radio qui arrive à la maison. C’est par lui que le foyer travaille, étudie et fait ses démarches, et une radio fonctionne encore quand le réseau tombe."
+    "description": "La connexion internet, téléphone ou radio dont se sert le foyer. C’est par elle que le foyer travaille, étudie et fait ses démarches, et une radio fonctionne encore quand le réseau tombe."
    }
   },
   {
@@ -2669,6 +2669,26 @@
    "fr": {
     "name": "Forme du bâtiment",
     "description": "La forme du bâtiment et son orientation : sa compacité, ronde ou rectangulaire, en dôme ou en A, adossée à la terre, et la direction de ses principales fenêtres. Décidée avant tout matériau, elle fixe ce que tout le reste pourra faire."
+   }
+  },
+  {
+   "id": "IO-54",
+   "name": "Network signal",
+   "summary": "The signal an operator's network brings to the house: a fibre or cable line, mobile coverage or a satellite service. Nobody in the house makes it; a box, a router or a dish turns it into a connection.",
+   "category": "Information",
+   "slug": "network-signal",
+   "slug_fr": "signal-du-reseau",
+   "terminal": "",
+   "household_source": false,
+   "byproduct": false,
+   "advisory": false,
+   "demand_scope": "io",
+   "energy_density": null,
+   "household_yield": null,
+   "household_demand": null,
+   "fr": {
+    "name": "Signal du réseau",
+    "description": "Le signal que le réseau d’un opérateur amène à la maison : une ligne en fibre ou en câble, une couverture mobile ou un service par satellite. Personne ne le produit dans la maison ; une box, un routeur ou une antenne le transforme en connexion."
    }
   }
  ],
@@ -13576,8 +13596,8 @@
    "slug_fr": "raccordement-fibre-ou-haut-debit-fixe",
    "inputs": [
     {
-     "io": "IO-25",
-     "name": "Connectivity signal"
+     "io": "IO-54",
+     "name": "Network signal"
     },
     {
      "io": "IO-03",
@@ -13667,8 +13687,8 @@
    "slug_fr": "routeur-cellulaire",
    "inputs": [
     {
-     "io": "IO-25",
-     "name": "Connectivity signal"
+     "io": "IO-54",
+     "name": "Network signal"
     },
     {
      "io": "IO-03",
@@ -19647,6 +19667,10 @@
    "slug": "satellite-internet-terminal",
    "slug_fr": "terminal-internet-satellite",
    "inputs": [
+    {
+     "io": "IO-54",
+     "name": "Network signal"
+    },
     {
      "io": "IO-03",
      "name": "AC electricity"
@@ -28677,6 +28701,88 @@
     94,
     247
    ]
+  },
+  {
+   "id": "SOL-256",
+   "name": "Operator's network",
+   "subfunction_id": "FN-15.1",
+   "function_id": "FN-15",
+   "summary": "The network an internet and phone operator brings to the house: a fibre or cable line to the door, mobile coverage, or a satellite service. The operator builds, powers and repairs it; the household pays a subscription and connects a box, a router or a dish to it. There is nothing to build or maintain at home. But the connection depends on the network reaching the site, and on the operator keeping it up.",
+   "slug": "operator-network",
+   "slug_fr": "reseau-d-un-operateur",
+   "inputs": [],
+   "input_groups": [],
+   "outputs": [
+    {
+     "io": "IO-54",
+     "name": "Network signal"
+    }
+   ],
+   "ratings": {
+    "build": 2,
+    "maintain": 1,
+    "efficiency": null,
+    "build_skill": "Specialist",
+    "burden": 4,
+    "build_note": "operator connects it; no build on your side",
+    "efficiency_note": ""
+   },
+   "benchmark": true,
+   "power": "Active",
+   "maintenance": "none",
+   "repair_skill": "specialist",
+   "build_skill": "Specialist",
+   "consumables": "None",
+   "daily_life": "none",
+   "choose_if": "the network reaches you and you want the everyday connection with nothing to build.",
+   "cost": "low",
+   "lifespan": "As long as the operator runs the network; the box or router at home is replaced on its own cycle",
+   "lifespan_band": "30 years or more",
+   "renting": "lasting",
+   "embodied_carbon": "None",
+   "footprint": "low",
+   "dispatchability": "On-demand/controllable",
+   "site_prerequisites": "Fibre or cable reaching the site, mobile coverage, or a clear view of the sky for a satellite service",
+   "new_build_only": false,
+   "flat_feasible": true,
+   "flat_blocker": null,
+   "societal": "supply",
+   "regulation_fr": "",
+   "regulation_url": null,
+   "provides_pressure": false,
+   "conduit_for": [],
+   "host_provides": null,
+   "host_required": null,
+   "input_via": {},
+   "input_warn": {},
+   "needs_pressure": false,
+   "tutorials": [],
+   "tutorial_lines_fr": null,
+   "tutorial_status": "not-diy",
+   "sources": [
+    {
+     "name": "No outside source: the project's own judgement (the operator builds, powers and repairs the network; the household only connects to it)",
+     "tier": "C",
+     "url": null,
+     "lang": null
+    }
+   ],
+   "fr": {
+    "name": "Réseau d’un opérateur",
+    "description": "Le réseau qu’un opérateur internet et téléphone amène jusqu’à la maison : une ligne en fibre ou en câble jusqu’à la porte, une couverture mobile ou un service par satellite. L’opérateur le construit, l’alimente et le répare ; le foyer paie un abonnement et y branche une box, un routeur ou une antenne. Il n’y a rien à construire ni à entretenir chez soi. Mais la connexion dépend du réseau qui arrive jusqu’au site, et de l’opérateur qui le maintient en marche.",
+    "lifespan": "Aussi longtemps que l’opérateur exploite le réseau ; la box ou le routeur de la maison est remplacé à son propre rythme",
+    "site_prerequisites": "La fibre ou le câble jusqu’au site, une couverture mobile, ou une vue dégagée sur le ciel pour un service par satellite",
+    "build_note": "l’opérateur le raccorde ; rien à construire de votre côté",
+    "choose_if": "le réseau arrive jusqu’à vous et vous voulez la connexion du quotidien sans rien construire.",
+    "desc_cut": [
+     174,
+     303
+    ]
+   },
+   "desc_cut": [
+    140,
+    264
+   ]
   }
  ],
  "io_index": [
@@ -29767,7 +29873,7 @@
   },
   {
    "sol": "SOL-112",
-   "io": "IO-25",
+   "io": "IO-54",
    "role": "consumes"
   },
   {
@@ -29782,7 +29888,7 @@
   },
   {
    "sol": "SOL-113",
-   "io": "IO-25",
+   "io": "IO-54",
    "role": "consumes"
   },
   {
@@ -30374,6 +30480,11 @@
    "sol": "SOL-171",
    "io": "IO-23",
    "role": "produces"
+  },
+  {
+   "sol": "SOL-172",
+   "io": "IO-54",
+   "role": "consumes"
   },
   {
    "sol": "SOL-172",
@@ -31329,6 +31440,11 @@
    "sol": "SOL-255",
    "io": "IO-31",
    "role": "produces"
+  },
+  {
+   "sol": "SOL-256",
+   "io": "IO-54",
+   "role": "produces"
   }
  ],
  "bases": [
@@ -32205,7 +32321,7 @@
    "source_url": "https://www.sciencedirect.com/science/article/pii/S2405844023035673",
    "tier": "A",
    "precision": "P3",
-   "notes": "The per-kg-VS figure is recorded separately as a reference row so the derivation is visible rather than buried in this condition string. | Condition as first written: DERIVED, and the derivation is the honest part: 0.55-0.75 m3 biogas per kg VOLATILE SOLIDS (peer-reviewed) x 0.136-0.238 kg VS per kg of wet food waste (16-25 pc total solids, of which 85-95 pc volatile). A 2.4x span, hence P3. Mesophilic digestion of household food waste; a cold digester in a Normandy winter will sit below this.",
+   "notes": "The per-kg-VS figure is recorded separately as a reference row so the derivation is visible rather than buried in this condition string. | Condition as first written: DERIVED, and the derivation is the honest part: 0.55-0.75 m3 biogas per kg VOLATILE SOLIDS (peer-reviewed) x 0.136-0.238 kg VS per kg of wet food waste (16-25 pc total solids, of which 85-95 pc volatile). A 2.4x span, hence P3. Mesophilic digestion of household food waste; a cold digester in a cold winter will sit below this.",
    "engine_use": true,
    "converts_from": null,
    "reference_zone": null
@@ -32805,7 +32921,7 @@
    "source_url": "https://www.dishytech.com/how-much-power-does-starlink-use/",
    "tier": "C",
    "precision": "P2",
-   "notes": "WRITTEN BECAUSE IT IS AN OFF-GRID DECISION, not a gadget. Against the everyday connectivity rows already in the same sub-function at 150-300 kWh/yr, a satellite terminal is roughly **twice** the load, and on a 3 kWp array it is a material share of the year's generation. For a rural site with no fixed line it may be the only option, which is exactly why its cost should be visible rather than assumed away. THE SEASONAL SHAPE IS THE PART AN ANNUAL FIGURE HIDES, and it runs the wrong way: the dish draws MOST in the cold and wet, which is when a PV array generates LEAST. This engine reports the worse of annual and worst month, but it has no monthly profile for a constant load, so the worst month here is understated. Said on the row because nothing in the arithmetic will say it. | Condition as first written: a standard dish left connected. It draws 50-75 W in use and about 20 W idle, and reported real-world averages are 1-1.5 kWh a day. THERE IS NO STANDBY WORTH THE NAME: the terminal is always on, which is what separates it from a router. Consumption rises in rain and snow because the dish heats itself to stay clear, so a Normandy winter sits above the annual average this figure states",
+   "notes": "WRITTEN BECAUSE IT IS AN OFF-GRID DECISION, not a gadget. Against the everyday connectivity rows already in the same sub-function at 150-300 kWh/yr, a satellite terminal is roughly **twice** the load, and on a 3 kWp array it is a material share of the year's generation. For a rural site with no fixed line it may be the only option, which is exactly why its cost should be visible rather than assumed away. THE SEASONAL SHAPE IS THE PART AN ANNUAL FIGURE HIDES, and it runs the wrong way: the dish draws MOST in the cold and wet, which is when a PV array generates LEAST. This engine reports the worse of annual and worst month, but it has no monthly profile for a constant load, so the worst month here is understated. Said on the row because nothing in the arithmetic will say it. | Condition as first written: a standard dish left connected. It draws 50-75 W in use and about 20 W idle, and reported real-world averages are 1-1.5 kWh a day. THERE IS NO STANDBY WORTH THE NAME: the terminal is always on, which is what separates it from a router. Consumption rises in rain and snow because the dish heats itself to stay clear, so a wet or snowy winter sits above the annual average this figure states",
    "engine_use": true,
    "converts_from": null,
    "reference_zone": null
@@ -32905,7 +33021,7 @@
    "source_url": "https://www.munichre-foundation.org/content/dam/munichre/foundation/publications/2015_22_en_IntoAction%205%20-%20Fog%20nets.pdf/_jcr_content/renditions/original./2015_22_en_IntoAction%205%20-%20Fog%20nets.pdf",
    "tier": "B",
    "precision": "P3",
-   "notes": "NOT USED BY THE ENGINE, on purpose. Every one of these numbers comes from a fog belt, and this row's own description says Normandy is nowhere near that frequency and has no site data. Feeding it in would credit a reader with water the site may never deliver, and the tool would contradict the sentence directly above it. It is here as an order of magnitude and as the 5 L/m2 threshold a reader can test their own site against. | Condition as first written: Measured across operating installations in fog belts: Morocco, Chile, Eritrea, Oman, Peru, the Canaries, Nepal and South Africa. The best sites exceed 30 L/m2/day at peak, and the programme's own go/no-go rule is that a test net must return more than 5 L/m2 before a project is planned at all",
+   "notes": "NOT USED BY THE ENGINE, on purpose. Every one of these numbers comes from a fog belt, and this row's own description says fog is far rarer in most places, and there is no site data. Feeding it in would credit a reader with water the site may never deliver, and the tool would contradict the sentence directly above it. It is here as an order of magnitude and as the 5 L/m2 threshold a reader can test their own site against. | Condition as first written: Measured across operating installations in fog belts: Morocco, Chile, Eritrea, Oman, Peru, the Canaries, Nepal and South Africa. The best sites exceed 30 L/m2/day at peak, and the programme's own go/no-go rule is that a test net must return more than 5 L/m2 before a project is planned at all",
    "engine_use": false,
    "converts_from": null,
    "reference_zone": null

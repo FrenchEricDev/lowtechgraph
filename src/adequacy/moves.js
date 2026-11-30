@@ -87,6 +87,12 @@ export function moveFor(fam, f, result, scenario, unlinkedSuppliers = () => []) 
   const own = (f.rows || []).map((row) => row.basis && row.basis.scale_input).filter((i) => SUPPLY_INPUTS.includes(i))
   const input = SUPPLY_INPUTS.find((i) => own.includes(i) && (result.scaleInputs || []).includes(i))
   if (input) return { kind: 'field', input }
+  // Short on what a fire gives, with the fuel entered: burning more of the same is the plain first fix,
+  // before another method (C13, Eric 2026-11-26). A stove at its own limit was offered a second one
+  // above, so this is only reached when the fuel is what runs out.
+  const burnt = (f.rows || []).map((row) => row.coef && row.coef.converts_from)
+    .find((io) => io && Number(((scenario && scenario.fuelStock) || {})[io]) > 0)
+  if (burnt) return { kind: 'more-fuel', io: burnt }
   const supplier = (f.rows || []).find((row) => row.coef && row.coef.role !== 'in')
   return supplier ? { kind: 'compare', solutionId: supplier.solutionId } : null
 }

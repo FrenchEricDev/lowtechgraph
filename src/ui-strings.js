@@ -120,7 +120,13 @@ const EN = {
     // per slot. `title` is the page's <h1>, and `tagline` below it says what the site is: they
     // are written to be read in sequence. Set the tagline to '' and its block disappears.
     title: 'What could you build for your home?',
-    tagline: 'A free guide to low-tech solutions that heat, cool, water, power and insulate a home, the tutorials that teach them, and the people who build them.',
+    // Shortened (F21, Eric 2026-11-26).
+    tagline: 'A free guide to low-tech solutions for every home need',
+    // A whole example home, every solution linked (F21).
+    systemsHeading: 'Start with a full system',
+    systemsLede: 'A whole home, every solution linked to the next, ready to open in My system and change.',
+    systemsCount: 'Example home · {n} solutions',
+    systemsAll: 'All example homes',
     buildHeading: 'What could I start building first?',
     planHeading: 'I want to discover what is possible and plan my project',
     // The hero is a carousel of images that carry their own text, so its controls need
@@ -275,6 +281,8 @@ const EN = {
     homeReplace: 'This replaces what is on your canvas now. Your saved systems are kept. Continue?',
     // Sits above each pick, introducing the hand-written reason.
     whyLabel: 'Why this one',
+    // Before a note on an example home's list: what this home does with the solution (F10-t).
+    noteLabel: 'In this home',
     // The drawing of the house above the picks: its caption before a pick is chosen, the switch
     // between the two views when picks sit on both, and the link inside an unfolded pick.
     drawingName: 'The {n} picks of “{guide}”, drawn together on the house in section.',
@@ -1337,6 +1345,8 @@ const EN = {
       nextCompare: 'Try other ways to meet this need: {need}',
       nextUseLess: 'Try ways that use less: {need}',
       nextField: 'Try a different {field}',
+      // Before "Try other ways" when what a fire gives falls short (C13): more of the same fuel first.
+      nextMoreFuel: 'Try burning more {fuel} each year',
       nextMainsOff: 'See what happens if the mains stop',
       nextMainsOn: 'Put the mains back',
       supplyPick: 'Add and link {name}',
@@ -1893,6 +1903,9 @@ const EN = {
   siteTour: {
     label: 'What you can do on this site, in seven steps',
     heading: 'Our platform at a glance',
+    // The icon in the frame's corner (2026-11-29): the drawing hidden, the three ways kept.
+    hide: 'Hide the animation',
+    show: 'Show the animation',
     searchWord: 'rainwater',
     s1: 'Search for what you want to do',
     s2: 'Keep what fits your home',

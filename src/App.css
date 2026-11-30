@@ -1905,6 +1905,37 @@ a.row, a.chip { text-decoration: none; }
 /* The drawing's own box, measured: a 3:2 sheet, then the caption and the dots. */
 .home-house-reserve { aspect-ratio: 3 / 2; box-sizing: border-box; margin: 0 0 68px; border: var(--s-2) solid var(--accent-bg-strong); border-radius: var(--radius); background: var(--sheet); }
 .home-sec { margin-top: var(--s-7); }
+/* F21 (2026-11-28): the search on the page, one row under the tagline. */
+.home-search { display: flex; gap: var(--s-2); margin: 0 0 var(--s-5); }
+.home-search input { flex: 1; min-width: 0; min-height: var(--ctl-lg); padding: 0 var(--s-3); font: inherit;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.home-search input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.home-search .btn { min-height: var(--ctl-lg); }
+/* Whole example homes, apart from the guides: the house drawn with all its solutions, the door's look. */
+.home-sec-lede { margin: 0 0 var(--s-3); }
+.home-systems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.home-system {
+  display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-3); border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.home-system:hover { border-color: var(--accent); }
+.home-system .guide-thumb, .home-system .guide-thumb-reserve { margin-bottom: var(--s-2); }
+/* Side by side on a phone too: stacked, the two drawings filled a whole screen. */
+@media (max-width: 500px) { .home-systems { gap: var(--s-2); } .home-system { padding: var(--s-2); } .home-search { margin-bottom: var(--s-3); } }
+/* Swiped on a phone (src/swipe.js): the page still scrolls up and down. */
+.home-carousel, .st { touch-action: pan-y; }
+/* The tour's hide / show icon, top right of its block, in the heading row (2026-11-29). */
+.home-sec-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin: var(--s-6) 0 var(--s-3); }
+.view .home-sec-head h2 { margin: 0; }
+.st-toggle {
+  flex: none; width: var(--ctl-md); height: var(--ctl-md);
+  display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink);
+}
+.st-toggle:hover { border-color: var(--accent); }
+.st-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* The goals and examples after the tour: the same space as between the other blocks. */
+.home-sec + .home-start { margin-top: var(--s-7); }
 /* A quiet note under the why: who the know-how comes from, now the community card leads there. */
 .home-sources { margin: var(--s-5) 0 0; font-size: var(--t-sm); color: var(--muted); }
 /* Home, 2026-11-19 (Eric): every block in a light frame, the doors' own card look. */

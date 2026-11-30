@@ -905,6 +905,36 @@ check('more fuel can only mean more heat', () => {
   if (!(b[0] > a[0] && b[1] > a[1])) throw new Error('tripling the wood did not raise the heat')
 })
 
+check('the operator’s network gives the signal the box, the router and the dish take (A1)', () => {
+  // Eric's model (2026-08-22, built 2026-11-30): the signal is a resource society provides, like the mains.
+  // Not checked: "not supplied yet" for a box with no network. That list holds only what the check counts (water,
+  // power, heat...), and a signal is not counted, so the builder's links are what show it.
+  const sol = data.solutions.find((x) => x.id === 'SOL-256')
+  if (!(sol.outputs || []).some((o) => o.io === 'IO-54') || (sol.inputs || []).length) throw new Error('the network should give IO-54 and take nothing')
+  eq(sol.societal, 'supply', 'the network is a societal supply, so "if the mains stop" stops it too')
+  for (const id of ['SOL-112', 'SOL-113', 'SOL-172']) {
+    const s2 = data.solutions.find((x) => x.id === id)
+    if ((s2.inputs || []).some((i) => i.io === 'IO-25')) throw new Error(id + ' still takes the connection it gives')
+  }
+})
+
+check('short of what a fire gives, the first move is to burn more of the same fuel (C13)', () => {
+  // Eric, 2026-11-26, on the self-built home: too little wood for cooking was offered another
+  // cooking method first. The home's own system, with a small and then an ample stock.
+  const sys = JSON.parse(readFileSync(resolve(HERE, '../src/content/guides/self-built-low-impact/system.json'), 'utf8'))
+  const g = sys.system || sys
+  const scen = { ...DEFAULT_SCENARIO, fuelStock: { 'IO-04': 50 } }
+  const r = assess(g, scen, data)
+  eq(r.families.cooking.verdict, 'red', 'cooking on 50 kg of wood a year')
+  const m = moveFor('cooking', r.families.cooking, r, scen)
+  eq(m && m.kind, 'more-fuel', 'the move')
+  eq(m.io, 'IO-04', 'the fuel it asks for more of')
+  const ample = { ...scen, fuelStock: { 'IO-04': 500 } }
+  const ok = assess(g, ample, data)
+  eq(ok.families.cooking.verdict, 'green', 'with 500 kg')
+  if (!uiEn.adequacy.check.nextMoreFuel || !uiFr.adequacy.check.nextMoreFuel) throw new Error('the move has no words in one language')
+})
+
 check('energy density lives on the resource, not repeated per appliance', () => {
   // One figure serves every appliance that burns it. If it were on solutions there
   // would be one copy per stove, free to drift.

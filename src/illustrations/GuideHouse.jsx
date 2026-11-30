@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSwipe } from '../swipe.js'
 import * as cat from '../catalogue.js'
 import { ui, fill } from '../ui-strings.js'
 import { calm } from '../motion.js'
@@ -82,8 +83,9 @@ export default function GuideHouse({ picks, go, title, groups = null, between = 
           <span className="pick-name">{cat.tName(sol)}{key && <span className="pick-key">{ui.guide.keyChoice}</span>}</span>
           <span className="pick-tri" aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
         </button>
-        {/* A home's warning about this solution stays in view, folded or not. */}
-        {note && <p className="pick-note">{note}</p>}
+        {/* A home's warning about this solution stays in view, folded or not, labelled as this home's
+            (F10-t, Eric 2026-11-28): the catalogue's own text is in the fold. */}
+        {note && <p className="pick-note"><span className="pick-why-label">{ui.guide.noteLabel}</span> {note}</p>}
         {isOpen && (
           <div className="pick-body" id={`pick-${sol.id}`}>
             <p className="pick-sum">{cat.tSummary(sol)}</p>
@@ -196,8 +198,10 @@ export function HouseCarousel({ sols, go }) {
     return () => clearInterval(timer)
   }, [stopped, waiting, sols.length])
   useEffect(() => { if (turned && index === 0) setStopped(true) }, [turned, index])
+  const show = (i) => { setTurned(true); setIndex((i + sols.length) % sols.length); setStopped(true) }
+  const swipe = useSwipe(() => show(index + 1), () => show(index - 1))
   return (
-    <div className="home-carousel" onPointerEnter={() => setWaiting(true)} onPointerLeave={() => setWaiting(false)}
+    <div className="home-carousel" {...swipe} onPointerEnter={() => setWaiting(true)} onPointerLeave={() => setWaiting(false)}
          onFocus={() => setWaiting(true)} onBlur={() => setWaiting(false)}>
       <div className="home-slides">
         {sols.map((s, i) => (

@@ -273,6 +273,14 @@
       }
     },
     {
+      "id": "operator",
+      "sol": "SOL-256",
+      "position": {
+        "x": 60,
+        "y": 2130
+      }
+    },
+    {
       "id": "boiler",
       "sol": "SOL-061",
       "position": {
@@ -824,6 +832,15 @@
       "io": "IO-03",
       "ios": [
         "IO-03"
+      ]
+    },
+    {
+      "id": "e-operator-net",
+      "source": "operator",
+      "target": "net",
+      "io": "IO-54",
+      "ios": [
+        "IO-54"
       ]
     },
     {
