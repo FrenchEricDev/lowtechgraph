@@ -1009,6 +1009,8 @@ const EN = {
     headingSingle: 'At a glance',
     // ...and the explanation underneath it.
     onlyOption: 'The only option catalogued for this need so far, so there is nothing to compare it against.',
+    // On the page of a public supply the other options take in (ways.js).
+    feedsWays: 'Not a way to meet this need on its own: the other options connect to it.',
     // Heading when there are competing options to rank against.
     heading: 'How does this solution compare to others for the same need?',
 
@@ -1456,7 +1458,7 @@ const EN = {
     families: { water: 'Water', electricity: 'Electricity', heat: 'Heat', fuel: 'Fuel',
                 cooling: 'Cooling', hotwater: 'Hot water',
                 cooking: 'Cooking heat', personal: 'Personal heat',
-                flue: 'Heat in the smoke', reject: 'Filter waste water' },
+                flue: 'Heat in the smoke', reject: 'Filter waste water', greywater: 'Greywater' },
     verdicts: {
       green: 'Likely to hold up',
       yellow: 'Borderline',
@@ -1510,6 +1512,10 @@ const EN = {
     householdNeed: 'What the household itself needs',
     spareLabel: 'Going spare',
     spareReads: '{low} to {high} {unit} going spare.',
+    greyMade: 'Your system makes {low} to {high} {unit}: the water that showers and washing use comes out as greywater.',
+    greyTreated: '{low} to {high} {unit} of it can be treated for reuse.',
+    greyUsed: 'Toilets flush with {low} to {high} {unit} of used water.',
+    greyUnmeasured: 'We have no figure for how much this takes: {names}.',
     showSources: 'Sources for these calculations',
     hideSources: 'Hide the sources',
     assumedIntro: 'What we assumed:',

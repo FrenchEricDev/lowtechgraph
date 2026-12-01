@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSwipe } from '../swipe.js'
 import * as cat from '../catalogue.js'
 import { ui, fill } from '../ui-strings.js'
@@ -159,14 +159,19 @@ export default function GuideHouse({ picks, go, title, groups = null, between = 
  * a person in it.
  */
 export function HouseDrawing({ sol, go }) {
-  const plate = plateFor(sol.id)
-  if (!plate) return null
-  const t = (en, fr) => (cat.getLang() === 'fr' ? fr : en)
-  const html = composedSvg([plate], { t, selected: plate.id, layerClass: () => '' })
+  const lang = cat.getLang()
+  // Kept as one object: React writes the drawing again whenever it gets a new one, even for the same
+  // drawing, which took the SVG from under the reader's finger (2026-11-30).
+  const html = useMemo(() => {
+    const plate = plateFor(sol.id)
+    if (!plate) return null
+    return { __html: composedSvg([plate], { t: (en, fr) => (lang === 'fr' ? fr : en), selected: plate.id, layerClass: () => '' }) }
+  }, [sol.id, lang])
+  if (!html) return null
   return (
     <Nav route={{ view: 'solution', id: sol.id }} go={go} className="home-house-link">
       <figure className="plate home-house">
-        <div className="home-drawing" aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="home-drawing" aria-hidden="true" dangerouslySetInnerHTML={html} />
         <figcaption><span className="home-house-name">{cat.tName(sol)}</span></figcaption>
       </figure>
     </Nav>
@@ -198,8 +203,8 @@ export function HouseCarousel({ sols, go }) {
     return () => clearInterval(timer)
   }, [stopped, waiting, sols.length])
   useEffect(() => { if (turned && index === 0) setStopped(true) }, [turned, index])
-  const show = (i) => { setTurned(true); setIndex((i + sols.length) % sols.length); setStopped(true) }
-  const swipe = useSwipe(() => show(index + 1), () => show(index - 1))
+  const step = (d) => { setTurned(true); setIndex((i) => (i + d + sols.length) % sols.length); setStopped(true) }
+  const swipe = useSwipe(() => step(1), () => step(-1))
   return (
     <div className="home-carousel" {...swipe} onPointerEnter={() => setWaiting(true)} onPointerLeave={() => setWaiting(false)}
          onFocus={() => setWaiting(true)} onBlur={() => setWaiting(false)}>

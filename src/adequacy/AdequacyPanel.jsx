@@ -166,7 +166,7 @@ export default function AdequacyPanel({ graph, data, ui, nameOf, ioNameOf, onClo
 
   const all = Object.entries(result.families)
   const families = all.filter(([, f]) => !f.byproduct).sort((a, b) => ORDER[a[1].verdict] - ORDER[b[1].verdict])
-  const spares = all.filter(([, f]) => f.byproduct && f.spare)
+  const spares = all.filter(([, f]) => f.byproduct && (f.spare || (f.grey && f.grey.made)))
   const advisory = result.advisory || []
   const departments = (data.departments && data.departments.departments) || []
   const town = (result.climateUsed && result.climateUsed.station) || 'Caen'
@@ -624,8 +624,16 @@ export default function AdequacyPanel({ graph, data, ui, nameOf, ioNameOf, onClo
 
       {spares.map(([fam, f]) => (
         <section key={fam} className="adq-fam adq-spare is-open">
-          <h3 className="adq-fam-head"><span className="adq-fam-name">{t.families[fam] || fam}</span><span className="adq-verdict-word">{t.spareLabel}</span></h3>
-          <p className="adq-sentence">{t.spareReads.replace('{low}', fmt(f.spare[0])).replace('{high}', fmt(f.spare[1])).replace('{unit}', unitOf(f.unit) || '')}</p>
+          <h3 className="adq-fam-head"><span className="adq-fam-name">{t.families[fam] || fam}</span>{f.spare && <span className="adq-verdict-word">{t.spareLabel}</span>}</h3>
+          {f.grey && f.grey.made ? (
+            <>
+              <p className="adq-sentence">{fill(t.greyMade, { low: fmt(f.grey.made[0]), high: fmt(f.grey.made[1]), unit: unitOf(f.unit) || '' })}</p>
+              {f.grey.treated[1] > 0 && <p className="adq-sentence">{fill(t.greyTreated, { low: fmt(f.grey.treated[0]), high: fmt(f.grey.treated[1]), unit: unitOf(f.unit) || '' })}</p>}
+              {f.grey.used[1] > 0 && <p className="adq-sentence">{fill(t.greyUsed, { low: fmt(f.grey.used[0]), high: fmt(f.grey.used[1]), unit: unitOf(f.unit) || '' })}</p>}
+              {f.grey.unmeasured.length > 0 && <p className="adq-sentence">{fill(t.greyUnmeasured, { names: f.grey.unmeasured.map(nameOf).join(', ') })}</p>}
+            </>
+          ) : null}
+          {f.spare && <p className="adq-sentence">{fill(t.spareReads, { low: fmt(f.spare[0]), high: fmt(f.spare[1]), unit: unitOf(f.unit) || '' })}</p>}
         </section>
       ))}
 

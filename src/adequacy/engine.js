@@ -95,25 +95,33 @@ export const REASON = {
 export const FAMILY_UNIT = {
   water: 'L/day', electricity: 'kWh/day', heat: 'kWh/day', fuel: 'kWh/day',
   cooling: 'kWh/day', hotwater: 'kWh/day', cooking: 'kWh/day', personal: 'kWh/day',
-  flue: 'kWh/day', reject: 'L/day',
+  flue: 'kWh/day', reject: 'L/day', greywater: 'L/day',
 }
 
 /*
  * Byproduct families are pooled like any other but never get a verdict: what they report is
  * what is going spare. Each needs its own family: reject water in `water` would overstate
  * supply, and flue heat is not room heat.
+ *
+ * Greywater has no figure of its own (C2, Eric 2026-12-01): the water a shower or a wash takes in
+ * comes out as greywater, so what a card makes is what it draws, litre for litre. It serves only the
+ * toilets linked to it and what treats it; treated (IO-26) it still serves only toilets. Neither is
+ * ever added to the water supply, or a house would bathe in its own shower water.
  */
-export const BYPRODUCT_FAMILIES = new Set(['flue', 'reject'])
+export const BYPRODUCT_FAMILIES = new Set(['flue', 'reject', 'greywater'])
 
 // Gentle warmth: what a heat store takes in and gives back (openEnds).
 const STORED_WARMTH = 'IO-35'
+const GREY = 'IO-10', TREATED = 'IO-26'
+// What is left of a supply after a use: the least supply less the most use, and the other way round.
+const less = (a, b) => [Math.max(0, a[0] - b[1]), Math.max(0, a[1] - b[0])]
 
 /*
  * IO families that share a unit. A shared unit is not a shared pool: cooling is not heat
  * supply, and hot water is not space heat.
  */
 export const FAMILIES = {
-  water: ['IO-08', 'IO-09', 'IO-10', 'IO-11', 'IO-16', 'IO-17', 'IO-26', 'IO-33'],
+  water: ['IO-08', 'IO-09', 'IO-11', 'IO-16', 'IO-17', 'IO-26', 'IO-33'],
   electricity: ['IO-03', 'IO-18'],
   heat: ['IO-35', 'IO-36', 'IO-37'],
   fuel: ['IO-04', 'IO-29', 'IO-30', 'IO-34'],
@@ -126,6 +134,7 @@ export const FAMILIES = {
   personal: ['IO-45'],
   flue: ['IO-42'],
   reject: ['IO-43'],
+  greywater: ['IO-10'],
 }
 
 /*
@@ -666,7 +675,10 @@ export function assess(graph, scenario, data) {
     // estimate there. Per family: a pressurised pump passes water but its electricity draw is a
     // real gap.
     const passesThrough = conduitIos.has(sol + '|' + io)
-    if (fam && !isMains && !passesThrough) {
+    // Treated water is no supply: a filter bed giving it is not a gap in the water total.
+    const treatedOnly = io === TREATED && role.startsWith('produce')
+      && !(coefBy.get(sol) || []).some((c) => c.io_type_id === TREATED)
+    if (fam && !isMains && !passesThrough && !treatedOnly) {
       for (const n of nodes) if (n.sol === sol) (touches[fam] ||= new Set()).add(n.id)
     }
     // Every io the graph touches at all, either side. This is what gates the
@@ -728,6 +740,12 @@ export function assess(graph, scenario, data) {
         continue
       }
       const basis = basisBy.get(coef.basis)
+      // A size (square metres of filter) on a stream that gets no verdict: shown with the reference
+      // figures, since that family lists no sources of its own.
+      if (BYPRODUCT_FAMILIES.has(fam) && basis && basis.contributes_to_flow === false) {
+        reference.push({ nodeId: node.id, solutionId: solId, coef, why: 'not-summable' })
+        continue
+      }
       if (basis && basis.scale_input && basis.scale_input !== 'none') {
         neededInputs.add(basis.scale_input)
       }
@@ -756,7 +774,10 @@ export function assess(graph, scenario, data) {
   // Resolve the pools per period: sources fill, capacities clamp, ratios convert, demands
   // drain.
   const KIND_ORDER = { SOURCE: 0, CAPACITY: 1, RATIO: 2, DEMAND: 3 }
-  const ordered = [...work].sort((a, b) => KIND_ORDER[a.coef.kind] - KIND_ORDER[b.coef.kind])
+  const isDraw = (w) => w.coef.role !== 'out' && w.coef.kind !== 'RATIO'
+  const byKind = [...work].sort((a, b) => KIND_ORDER[a.coef.kind] - KIND_ORDER[b.coef.kind])
+  // Draws depend on no pool, and greywater is made of them: they come first.
+  const ordered = [...byKind.filter(isDraw), ...byKind.filter((w) => !isDraw(w))]
   const outputsOf = new Map()   // solution -> io ids it produces
   for (const e of data.io_index || []) {
     const sol = e.sol || e.solution_id
@@ -838,6 +859,19 @@ export function assess(graph, scenario, data) {
     : (feedstockDerived ? feedstockDerived.kgPerYear : 0)
   const scen = { ...scenario, feedstock: effectiveFeedstock }
 
+  // Cards that make greywater out of the water they draw: not the ones that only pass it on.
+  const gives = (n, io) => (outputsOf.get(n.sol) || []).includes(io)
+  const takes = (n, io) => (inputsOf.get(n.sol) || []).includes(io)
+  const greyMakers = nodes.filter((n) => gives(n, GREY) && !takes(n, GREY))
+  const linkedBy = (n, io) => edges.some((e) => e.to === n.id && (e.ios || []).includes(io))
+  // A toilet takes used water only where a link says so: it can take four kinds.
+  const flushes = (io) => nodes.filter((n) => takes(n, 'IO-38') && linkedBy(n, io))
+  const greyWater = {}    // period -> { made, used, treated }
+  // Linked to greywater, with no figure for what it takes: what is left over cannot be said.
+  const greyUnmeasured = [...new Set(nodes.filter((n) => takes(n, GREY) && !gives(n, GREY) && linkedBy(n, GREY)
+    && !takes(n, 'IO-38') && (solById[n.sol] || {}).societal !== 'sink'
+    && !(coefBy.get(n.sol) || []).some((c) => c.role === 'out' && c.kind === 'CAPACITY')).map((n) => n.sol))]
+
   const resolved = {}
   const convertedIn = new Set()   // 'family|solution' pairs a RATIO drew from
   const drainedIos = new Set()    // io-types a RATIO consumed entirely
@@ -859,8 +893,35 @@ export function assess(graph, scenario, data) {
     const splitBase = new Map()  // (node, source io) -> the pool before any of its ratios ran
     const counted = new Set()
     const notes = []
+    const grey = (greyWater[period] = { made: null, used: [0, 0], treated: [0, 0] })
+    let greyDone = false
+    // The flush a toilet takes from a used-water pool is no longer asked of the fresh water.
+    const flushWith = (n, io) => {
+      const key = Object.keys(perSolutionDemand).find((k) => k.startsWith(n.id + '|') && familyOf(k.split('|')[1]) === 'water')
+      if (!key || !pool[io] || pool[io][1] <= 0) return
+      const d = perSolutionDemand[key]
+      const before = pool[io]
+      grey.used = addInto(grey.used, [Math.min(d.band[0], before[0]), Math.min(d.band[1], before[1])])
+      pool[io] = less(before, d.band)
+      d.band = less(d.band, before)
+    }
+    // Every draw is known: what the makers drew is the greywater, and linked toilets take theirs first.
+    const pourGreywater = () => {
+      greyDone = true
+      for (const n of greyMakers) {
+        for (const [k, d] of Object.entries(perSolutionDemand)) {
+          const [node, io] = k.split('|')
+          if (node !== n.id || familyOf(io) !== 'water') continue
+          grey.made = grey.made ? addInto(grey.made, d.band) : [...d.band]
+        }
+      }
+      if (!grey.made) return
+      pool[GREY] = [...grey.made]
+      for (const n of flushes(GREY)) flushWith(n, GREY)
+    }
 
     for (const item of ordered) {
+      if (!greyDone && !isDraw(item)) pourGreywater()
       const band = dailyBand(item.coef, item.basis, scen, climate, period, ioById, zones)
       if (!band) {
         const why = item.basis && item.basis.contributes_to_flow === false
@@ -922,7 +983,8 @@ export function assess(graph, scenario, data) {
           // the solution draws on something not pooled (groundwater, a stream); on a pooled
           // flow of its own family it can only pass on what reaches it, capped at its rate.
           const fam = familyOf(io)
-          const feeds = (inputsOf.get(item.solId) || []).filter((i) => familyOf(i) === fam)
+          // Greywater has a pool of its own and is water all the same: a membrane takes it in litres.
+          const feeds = (inputsOf.get(item.solId) || []).filter((i) => familyOf(i) === fam || (fam === 'water' && i === GREY))
           if (feeds.length) {
             // Every other pass-through in this period feeding the same pool into the
             // same output. Their bands are computed here so a group is resolved once.
@@ -975,6 +1037,7 @@ export function assess(graph, scenario, data) {
             }
 
             let availLo = 0, availHi = 0
+            const greyIn = feeds.includes(GREY) && pool[GREY]
             for (const i of feeds) {
               if (!pool[i]) continue
               availLo += pool[i][0]
@@ -994,6 +1057,10 @@ export function assess(graph, scenario, data) {
               // Which distinct solutions are binding, since a bigger roof changes nothing when
               // a filter caps the flow.
               if (!clampedBy.has(fam)) clampedBy.set(fam, [...new Set(bands.map((b) => b.item.solId))])
+            }
+            if (greyIn) {
+              pool[GREY] = less(greyIn, capacity)
+              grey.treated = addInto(grey.treated, moved)
             }
             pool[io] = pool[io] ? addInto(pool[io], moved) : moved
             for (const b of bands) counted.add(b.item.nodeId)
@@ -1026,6 +1093,9 @@ export function assess(graph, scenario, data) {
       }
       counted.add(item.nodeId)
     }
+    if (!greyDone) pourGreywater()
+    for (const n of flushes(TREATED)) flushWith(n, TREATED)
+    delete pool[TREATED]
     for (const [k, { band }] of Object.entries(perSolutionDemand)) {
       const io = k.split('|')[1]
       demand[io] = demand[io] ? addInto(demand[io], band) : band
@@ -1091,6 +1161,8 @@ export function assess(graph, scenario, data) {
 
     resolved[period] = { pool, demand, counted, notes }
   }
+
+  if (resolved.annual.pool[GREY]) families.greywater ||= blankFamily()
 
   // ---- fold the pools back into per-family supply and demand ----------------
   for (const period of ['annual', 'month']) {
@@ -1395,7 +1467,9 @@ export function assess(graph, scenario, data) {
       unit: FAMILY_UNIT[fam],
       // The unused remainder of a byproduct stream, in the family's own daily unit.
       // Null when something consumed it, or when there was none to begin with.
-      spare,
+      spare: fam === 'greywater' && greyUnmeasured.length ? null : spare,
+      // Greywater only: what is made, what toilets take, what is treated, and what takes it unmeasured.
+      grey: fam === 'greywater' ? { ...greyWater.annual, unmeasured: greyUnmeasured } : null,
       verdict: isByproduct ? null : worse.verdict,
       band: isByproduct ? null : worse.band,
       binding,

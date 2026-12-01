@@ -18,6 +18,7 @@ import { dirname, resolve } from 'node:path'
 
 import { assess, lessUsing, DEFAULT_SCENARIO, VERDICT, REASON, FAMILIES, FAMILY_UNIT } from '../src/adequacy/engine.js'
 import { moveFor, rankSupply } from '../src/adequacy/moves.js'
+import { feedsTheWays } from '../src/ways.js'
 import { rawWaterWarnings, waterQualities } from '../src/adequacy/water.js'
 import uiEn from '../src/ui-strings.js'
 import uiFr from '../src/ui-strings.fr.js'
@@ -300,7 +301,8 @@ check('a sizing figure is never summed into a flow pool', () => {
   // metres to a pool of litres per day would give a confident wrong verdict, so the
   // basis is flagged in the Bases sheet and the engine drops it from the arithmetic.
   const w = run(['SOL-053', 'SOL-094', 'SOL-065']).families.water
-  has(w.reasons, REASON.NOT_A_FLOW, 'reasons')
+  // The wetland's square metres are on greywater, which has no sources list: a reference figure.
+  if (!run(['SOL-053', 'SOL-094', 'SOL-065']).referenceFigures.some((x) => x.solutionId === 'SOL-065')) throw new Error('the size is not among the reference figures')
   const without = run(['SOL-053', 'SOL-094']).families.water
   near(w.band[0], without.band[0], 'low end unchanged by the sizing row')
   near(w.band[1], without.band[1], 'high end unchanged by the sizing row')
@@ -912,6 +914,10 @@ check('the operator’s network gives the signal the box, the router and the dis
   const sol = data.solutions.find((x) => x.id === 'SOL-256')
   if (!(sol.outputs || []).some((o) => o.io === 'IO-54') || (sol.inputs || []).length) throw new Error('the network should give IO-54 and take nothing')
   eq(sol.societal, 'supply', 'the network is a societal supply, so "if the mains stop" stops it too')
+  // Not one of the ways to meet the need it feeds (A1-a): the others take it in. The mains stay ways.
+  const fed = feedsTheWays(data.solutions)
+  if (!fed.has('SOL-256')) throw new Error('the network is offered as a way beside the box that needs it')
+  for (const id of ['SOL-079', 'SOL-195', 'SOL-197']) if (fed.has(id)) throw new Error(id + ' left the ways to meet its need')
   for (const id of ['SOL-112', 'SOL-113', 'SOL-172']) {
     const s2 = data.solutions.find((x) => x.id === id)
     if ((s2.inputs || []).some((i) => i.io === 'IO-25')) throw new Error(id + ' still takes the connection it gives')
@@ -2464,6 +2470,8 @@ check('the older solutionIds form still works', () => {
 const linked = (pairs, edges, over = {}) => runG({ ...N(...pairs),
   edges: edges.map(([from, to, ...ios]) => ({ from, to, ios })), linkedOnly: true }, over)
 const BIG = { catchmentArea: 400 }
+// The household's own drinking water, inside the water demand of a system that opens it.
+const householdDraw = (r) => r.families.water.householdDemands.reduce((n, h) => n + h.demand.low * BASE.people, 0)
 
 check('a fed filter with its output linked to nothing is flagged and not counted', () => {
   // Eric, 2026-11-02: it makes drinking water, but it is not assumed to reach the people.
@@ -2493,6 +2501,48 @@ check('a card with no raw alternative, fed by nothing, asks for drinking water',
   const w = linked([['r', 'SOL-053'], ['t', 'SOL-216'], ['d', 'SOL-227'], ['s', 'SOL-153']],
     [['r', 't', 'IO-16'], ['d', 's', 'IO-10']], BIG).families.water
   eq(w.drinking.state, 'none', 'state')
+})
+
+/* C2 (Eric, 2026-12-01): greywater is what showers and washing draw, litre for litre. */
+check('a shower makes as much greywater as it draws, and none of it is supply', () => {
+  const alone = linked([['r', 'SOL-053'], ['s', 'SOL-091']], [['r', 's', 'IO-16']], BIG)
+  const w = alone.families.water, g = alone.families.greywater
+  near(g.grey.made[0], alone.families.water.demand.annual[0] - householdDraw(alone), 'made, low')
+  eq(g.verdict, null, 'no verdict')
+  near(g.spare[1], g.grey.made[1], 'all of it spare when nothing takes it')
+  if (FAMILIES.water.includes('IO-10')) throw new Error('greywater is inside the water family')
+  if (!w.supply.annual) throw new Error('no rain')
+})
+
+check('a toilet linked to greywater asks that much less of the fresh water', () => {
+  const nodes = [['r', 'SOL-053'], ['s', 'SOL-091'], ['t', 'SOL-070']]
+  const rain = linked(nodes, [['r', 's', 'IO-16'], ['r', 't', 'IO-16']], BIG)
+  const grey = linked(nodes, [['r', 's', 'IO-16'], ['s', 't', 'IO-10']], BIG)
+  const used = grey.families.greywater.grey.used
+  if (!(used[1] > 0)) throw new Error('the toilet took none')
+  if (!(grey.families.water.demand.annual[1] < rain.families.water.demand.annual[1])) throw new Error('fresh water demand did not fall')
+  near(rain.families.greywater.grey.used[1], 0, 'a rain-fed toilet takes no greywater')
+  if (grey.families.greywater.grey.made[0] !== rain.families.greywater.grey.made[0]) throw new Error('what is made moved')
+})
+
+check('a membrane treats no more greywater than reaches it, and adds nothing to the water supply', () => {
+  const nodes = [['r', 'SOL-053'], ['s', 'SOL-091'], ['m', 'SOL-151'], ['t', 'SOL-070']]
+  const base = [['r', 's', 'IO-16'], ['s', 'm', 'IO-10']]
+  const none = linked(nodes, [...base, ['r', 't', 'IO-16']], BIG)
+  const fed = linked(nodes, [...base, ['m', 't', 'IO-26']], BIG)
+  const g = fed.families.greywater.grey
+  if (!(g.treated[1] > 0) || g.treated[1] > g.made[1]) throw new Error('treated ' + g.treated + ' of ' + g.made)
+  if (!(g.used[1] > 0)) throw new Error('the toilet took no treated water')
+  eq(fed.families.water.supply.annual[1], none.families.water.supply.annual[1], 'supply is the rain alone')
+  // Unfed, a membrane makes nothing (it seeded its whole capacity when greywater left the family).
+  const dry = linked([['r', 'SOL-053'], ['s', 'SOL-091'], ['m', 'SOL-151'], ['t', 'SOL-070']], [['r', 't', 'IO-16'], ['r', 's', 'IO-16'], ['m', 't', 'IO-26']], BIG)
+  eq(dry.families.water.supply.annual[1], none.families.water.supply.annual[1], 'no treated water is supply')
+})
+
+check('what takes greywater with no figure leaves the rest unsaid', () => {
+  const g = linked([['r', 'SOL-053'], ['s', 'SOL-091'], ['c', 'SOL-152']], [['r', 's', 'IO-16'], ['s', 'c', 'IO-10']], BIG).families.greywater
+  eq(g.spare, null, 'no spare claimed')
+  has(g.grey.unmeasured, 'SOL-152', 'named')
 })
 
 check('a rain-fed toilet opens no drinking-water need', () => {

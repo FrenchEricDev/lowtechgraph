@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "counts": {
   "functions": 15,
   "subfunctions": 89,
@@ -4272,7 +4272,7 @@
      "maker": "Denis Fréhel",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:DenisFRL",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: a clay-straw insulation panel",
+     "line": "Another design: panels of straw bound with clay",
      "time": [
       3,
       "day"
@@ -4286,7 +4286,7 @@
     }
    ],
    "tutorial_lines_fr": {
-    "https://wiki.lowtechlab.org/wiki/Panneau_isolant_en_terre-paille": "Fabrication complète : un panneau isolant en terre-paille"
+    "https://wiki.lowtechlab.org/wiki/Panneau_isolant_en_terre-paille": "Autre modèle : des panneaux de paille liée à l’argile"
    },
    "tutorial_status": null,
    "sources": [
@@ -5158,7 +5158,7 @@
    "name": "Adjustable brise-soleil / shutters (east-west)",
    "subfunction_id": "FN-02.8",
    "function_id": "FN-02",
-   "summary": "Movable shades, louvres or shutters on east and west windows. The low morning and evening sun comes in sideways, under any roof overhang, so these are angled or closed to block it and opened again when the sun has moved. They keep rooms from overheating on summer mornings and evenings.",
+   "summary": "Movable shades, louvres or shutters on east and west windows. The low morning and evening sun comes in sideways, under any roof overhang, so these are angled or closed to block it and opened again when the sun has moved. They keep rooms from overheating on summer mornings and evenings. In two identical houses in the UK, some outside blinds and shutters kept the hottest hours of a heatwave more than 6 °C cooler indoors than no shading.",
    "slug": "adjustable-brise-soleil-shutters",
    "slug_fr": "brise-soleil-ou-volets-orientables",
    "inputs": [],
@@ -5228,11 +5228,17 @@
      "tier": "D",
      "url": null,
      "lang": null
+    },
+    {
+     "name": "N. Todeh Kharman, External shading: what works in the real world?, CIBSE Journal, August 2026: first results, Loughborough University; sponsored by the British Blind and Shutter Association; full results due 2027",
+     "tier": "C",
+     "url": "https://www.cibsejournal.com/technical/external-shading-what-works-in-the-real-world/",
+     "lang": null
     }
    ],
    "fr": {
     "name": "Brise-soleil ou volets orientables (est-ouest)",
-    "description": "Des brise-soleil, lames ou volets orientables sur les fenêtres est et ouest. Le soleil bas du matin et du soir arrive de côté, sous les débords de toit : on les incline ou on les ferme pour le bloquer, puis on les rouvre. Les pièces ne surchauffent pas les matins et les soirs d’été.",
+    "description": "Des brise-soleil, lames ou volets orientables sur les fenêtres est et ouest. Le soleil bas du matin et du soir arrive de côté, sous les débords de toit : on les incline ou on les ferme pour le bloquer, puis on les rouvre. Les pièces ne surchauffent pas les matins et les soirs d’été. Dans deux maisons identiques au Royaume-Uni, certains stores et volets extérieurs ont gardé l’intérieur plus frais de plus de 6 °C aux heures les plus chaudes d’une canicule, par rapport à une maison sans protection.",
     "lifespan": "20 à 30 ans pour la quincaillerie mobile (charnières, rails, moteurs le cas échéant) ; le matériau d’ombrage lui-même peut nécessiter un renouvellement plus précoce",
     "build_note": "lames + mécanisme de manœuvre",
     "regulation_fr": "Modifier l’aspect extérieur d’un bâtiment existant nécessite normalement une déclaration préalable en mairie ; des règles plus strictes et une consultation d’architecte s’appliquent dans un périmètre protégé ou patrimonial.",
@@ -5510,7 +5516,7 @@
      "maker": "Low-Tech Lab",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:GoldofBengal",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: a masonry heater",
+     "line": "Plans: masonry heaters, free to download",
      "time": [
       1,
       "month"
@@ -5533,7 +5539,7 @@
     }
    ],
    "tutorial_lines_fr": {
-    "https://wiki.lowtechlab.org/wiki/Poêle_de_masse_-_Uzume": "Fabrication complète : un poêle de masse",
+    "https://wiki.lowtechlab.org/wiki/Poêle_de_masse_-_Uzume": "Plans : des poêles de masse, à télécharger gratuitement",
     "https://www.youtube.com/watch?v=mmSr_eUJfdg": "Vidéo et plans : un poêle à bois économe"
    },
    "tutorial_status": null,
@@ -7660,7 +7666,7 @@
      "maker": "L'Atelier Low Tech",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:L%27Atelier_Low_Tech",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: rainwater harvesting",
+     "line": "One part: a first-flush diverter",
      "time": [
       30,
       "minute"
@@ -7690,7 +7696,7 @@
    "tutorial_lines_fr": {
     "https://wiki.lowtechlab.org/wiki/Dimensionner_la_récupération_d'eau_de_pluie_pour_être_autonome": "Dimensionnement : récupérer la pluie pour être autonome",
     "https://www.ctahr.hawaii.edu/hawaiirain/downloads/5_flush.pdf": "Fiche : les dérivateurs de premières eaux",
-    "https://wiki.lowtechlab.org/wiki/R%C3%A9cup%C3%A9ration_des_eaux_de_pluie": "Fabrication complète : la récupération des eaux de pluie",
+    "https://wiki.lowtechlab.org/wiki/R%C3%A9cup%C3%A9ration_des_eaux_de_pluie": "Un élément : un séparateur des premières pluies",
     "https://wiki.lowtechlab.org/wiki/Jauge_de_niveau_pour_r%C3%A9cup%C3%A9rateur_d'eau": "Une partie : une jauge de niveau pour récupérateur d’eau"
    },
    "tutorial_status": null,
@@ -8902,7 +8908,7 @@
      "maker": "Low-tech Lab",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:Low-tech_Lab",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: a greywater reed bed",
+     "line": "Next step: a reed bed for the greywater",
      "time": [
       10,
       "hour"
@@ -8916,7 +8922,7 @@
    ],
    "tutorial_lines_fr": {
     "https://sswm.info/index.php/water-nutrient-cycle/water-use/hardwares/optimisation-water-use-home/wastewater-reuse-at-home": "Vue d’ensemble : réutiliser les eaux usées à la maison",
-    "https://wiki.lowtechlab.org/wiki/Phyto%C3%A9puration_des_eaux_grises/fr": "Fabrication complète : phytoépuration des eaux grises"
+    "https://wiki.lowtechlab.org/wiki/Phyto%C3%A9puration_des_eaux_grises/fr": "Étape suivante : un filtre planté pour les eaux grises"
    },
    "tutorial_status": null,
    "sources": [
@@ -9646,7 +9652,7 @@
    "daily_life": "occasional",
    "choose_if": "you are off the sewer and have a garden for a drain field.",
    "cost": "medium",
-   "lifespan": "30-50 years for a concrete or fibreglass tank; drain field per the permitted soil/drainage-field figure. Where site levels force a lift-station pump, that pump follows the usual 10-15 year residential pump cycle and becomes the shortest-lived part of the system.",
+   "lifespan": "30-50 years for a concrete or fibreglass tank. Where the ground forces a lift pump, the pump lasts 10-15 years.",
    "lifespan_band": "30 years or more",
    "renting": "lasting",
    "embodied_carbon": "medium",
@@ -9691,7 +9697,7 @@
    "fr": {
     "name": "Fosse septique et épandage",
     "description": "Une fosse enterrée où les eaux usées se déposent et se décomposent, le liquide s’infiltrant ensuite dans un champ de tuyaux perforés au jardin. Des bactéries font le travail sans air, et le sol termine l’épuration. Si le champ est plus bas que la fosse, tout fonctionne par gravité sans aucune énergie, même pendant une coupure de courant.",
-    "lifespan": "30-50 ans pour une fosse en béton ou fibre de verre ; épandage selon le chiffre d’épandage réglementaire. Lorsque le niveau du terrain impose une pompe de relevage, cette pompe suit le cycle résidentiel habituel de 10-15 ans et devient la pièce la moins durable du système.",
+    "lifespan": "30 à 50 ans pour une fosse en béton ou en fibre de verre. Si le terrain impose une pompe de relevage, elle dure 10 à 15 ans.",
     "site_prerequisites": "Taux de percolation du sol et surface suffisants pour un épandage conforme à la réglementation ; assez de pente entre la sortie de fosse et l’épandage pour fonctionner par gravité, sinon une station de relevage motorisée est nécessaire",
     "build_note": "pose de fosse + épandage, entreprise",
     "efficiency_note": "décantation et digestion anaérobie seules ; l’épandage assure la finition",
@@ -11252,7 +11258,7 @@
    "name": "Electric refrigerator",
    "subfunction_id": "FN-10.1",
    "function_id": "FN-10",
-   "summary": "An ordinary electric fridge, with a compressor that pumps heat out of the insulated box. It keeps food cold whatever the season. It needs power all the time, though a small, efficient model can run from a solar system with batteries. In a power cut, it keeps food safe for about four hours.",
+   "summary": "An ordinary electric fridge, with a compressor that pumps heat out of the insulated box. It keeps food cold whatever the season. It needs power all the time, though a small, efficient model can run from a solar system with batteries. In a power cut, it keeps food safe for up to four hours if the door stays closed.",
    "slug": "electric-refrigerator",
    "slug_fr": "refrigerateur-electrique",
    "inputs": [
@@ -11338,7 +11344,7 @@
    ],
    "fr": {
     "name": "Réfrigérateur électrique",
-    "description": "Un réfrigérateur électrique ordinaire, dont le compresseur pompe la chaleur hors de la boîte isolée. Il garde les aliments au froid en toute saison. Il a besoin de courant en permanence, mais un petit modèle efficace peut fonctionner sur une installation solaire avec batteries. Pendant une coupure de courant, il garde les aliments sûrs environ quatre heures.",
+    "description": "Un réfrigérateur électrique ordinaire, dont le compresseur pompe la chaleur hors de la boîte isolée. Il garde les aliments au froid en toute saison. Il a besoin de courant en permanence, mais un petit modèle efficace peut fonctionner sur une installation solaire avec batteries. Pendant une coupure de courant, il garde les aliments sûrs jusqu’à quatre heures si la porte reste fermée.",
     "lifespan": "10 à 15 ans typiquement pour un réfrigérateur résidentiel à compresseur",
     "build_note": "appareil, branchement direct",
     "efficiency_note": "maintient une température fixe toute l’année quelle que soit la météo",
@@ -11444,7 +11450,7 @@
    "name": "Wood cookstove",
    "subfunction_id": "FN-10.4",
    "function_id": "FN-10",
-   "summary": "A stove that burns wood, with a hot top for pans. It can be a bought cast-iron range with an oven, a masonry cookstove built on site that stores the fire’s heat, or a Patsari stove of brick and earth with a chimney, built in two days for about €70: the version rated here, which has no oven. The fire burns in a closed box under the cooking top, and its hot gases pass under the pans before leaving by the chimney. The same fire that cooks also warms the kitchen and, in cold weather, the house. The Patsari burns half the wood of an open fire.",
+   "summary": "A stove that burns wood, with a hot top for pans. It can be a bought cast-iron range with an oven, a masonry cookstove built on site that stores the fire’s heat, or a Patsari stove of brick and earth with a chimney, built in two days for about €70: the version rated here, which has no oven. The fire burns in a closed box under the cooking top, and its hot gases pass under the pans before leaving by the chimney. The same fire that cooks also warms the kitchen and, in cold weather, the house. In 23 rural homes in Mexico that cooked only on wood, switching from an open fire to a Patsari cut the energy used by 67%.",
    "slug": "wood-cookstove",
    "slug_fr": "cuisiniere-a-bois",
    "inputs": [
@@ -11555,11 +11561,17 @@
      "tier": "C",
      "url": null,
      "lang": null
+    },
+    {
+     "name": "Berrueta, Edwards and Masera, Energy performance of wood-burning cookstoves in Michoacan, Mexico, Renewable Energy 33(5), 2008 (abstract): kitchen performance test, n=23",
+     "tier": "A",
+     "url": "https://ideas.repec.org/a/eee/renene/v33y2008i5p859-870.html",
+     "lang": null
     }
    ],
    "fr": {
     "name": "Cuisinière à bois",
-    "description": "Une cuisinière qui brûle du bois, avec une plaque chaude pour les casseroles. Ce peut être une cuisinière en fonte achetée, avec four, une cuisinière de masse maçonnée sur place qui stocke la chaleur du feu, ou une cuisinière Patsari en briques et en terre avec cheminée, construite en deux jours pour environ 70 € : la version notée ici, sans four. Le feu brûle dans un foyer fermé sous la plaque de cuisson, et ses gaz chauds passent sous les casseroles avant de sortir par la cheminée. Le même feu qui cuit réchauffe aussi la cuisine et, par temps froid, la maison. La Patsari brûle deux fois moins de bois qu’un feu ouvert.",
+    "description": "Une cuisinière qui brûle du bois, avec une plaque chaude pour les casseroles. Ce peut être une cuisinière en fonte achetée, avec four, une cuisinière de masse maçonnée sur place qui stocke la chaleur du feu, ou une cuisinière Patsari en briques et en terre avec cheminée, construite en deux jours pour environ 70 € : la version notée ici, sans four. Le feu brûle dans un foyer fermé sous la plaque de cuisson, et ses gaz chauds passent sous les casseroles avant de sortir par la cheminée. Le même feu qui cuit réchauffe aussi la cuisine et, par temps froid, la maison. Dans 23 foyers ruraux du Mexique qui ne cuisinaient qu’au bois, passer du feu ouvert à une Patsari a réduit l’énergie consommée de 67 %.",
     "lifespan": "15 à 25 ans, plage similaire au poêle à bois vu la similarité du foyer et des matériaux",
     "site_prerequisites": "Un conduit de fumée vers l’extérieur.",
     "build_note": "construction métallique ou maçonnée",
@@ -11784,7 +11796,7 @@
      "maker": "Low Tech Developer",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:Low_Tech_Developer",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: a solar shower from two radiators",
+     "line": "Another design: a solar shower under mains pressure",
      "time": [
       5,
       "day"
@@ -11797,7 +11809,7 @@
     }
    ],
    "tutorial_lines_fr": {
-    "https://wiki.lowtechlab.org/wiki/Douche_solaire_%C3%A0_partir_de_2_radiateurs": "Fabrication complète : une douche solaire avec deux radiateurs"
+    "https://wiki.lowtechlab.org/wiki/Douche_solaire_%C3%A0_partir_de_2_radiateurs": "Autre modèle : une douche solaire sous pression"
    },
    "tutorial_status": null,
    "sources": [],
@@ -15011,7 +15023,7 @@
      "maker": "Cordier",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:Fouez",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: a rocket stove with a griddle",
+     "line": "Another design: an outdoor rocket griddle that heats water",
      "time": [
       5,
       "day"
@@ -15025,7 +15037,7 @@
    ],
    "tutorial_lines_fr": {
     "https://outils-autonomie.fr/poele-de-masse/": "Page d’un fabricant : la métallerie des poêles de masse",
-    "https://wiki.lowtechlab.org/wiki/Rocket_Stove_Plancha_/_Po%C3%AAle_de_masse": "Fabrication complète : un rocket stove avec plancha"
+    "https://wiki.lowtechlab.org/wiki/Rocket_Stove_Plancha_/_Po%C3%AAle_de_masse": "Autre modèle : une plancha rocket d’extérieur qui chauffe de l’eau"
    },
    "tutorial_status": null,
    "sources": [
@@ -15547,7 +15559,7 @@
      "maker": "Nomade des Mers",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:Nomade_des_Mers",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: a biosand drinking-water filter",
+     "line": "Another design: a small pipe filter, not yet tested for drinking water",
      "time": [
       3,
       "hour"
@@ -15561,7 +15573,7 @@
    ],
    "tutorial_lines_fr": {
     "https://wiki.lowtechlab.org/wiki/Water_-_Biosand_Filter/en": "Fabrication complète : un filtre bio-sable",
-    "https://wiki.lowtechlab.org/wiki/Filtre_bio-sable_pour_eau_potable": "Fabrication complète : un filtre bio-sable pour l’eau potable"
+    "https://wiki.lowtechlab.org/wiki/Filtre_bio-sable_pour_eau_potable": "Autre modèle : un petit filtre en tuyau, pas encore testé pour l’eau potable"
    },
    "tutorial_status": null,
    "sources": [
@@ -15788,7 +15800,7 @@
    "embodied_carbon": "medium",
    "footprint": "low",
    "dispatchability": "Continuous process",
-   "site_prerequisites": "A vertical drain run accessible for the exchanger to wrap or replace a section of pipe NEEDS A VERTICAL DRAIN RUN, and this is the constraint that decides whether it is worth fitting: the exchanger works because draining water clings to the pipe wall in a thin film, which only happens in a vertical section. Horizontal installations recover substantially less. It also only sees water that drains WHILE hot water is running, so it suits showers and not baths.",
+   "site_prerequisites": "A vertical drain run you can reach: the exchanger wraps it or replaces a section. It recovers much less on a horizontal one. It only works while water drains and hot water runs at the same time, so it suits showers, not baths.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": null,
@@ -15828,7 +15840,7 @@
     "name": "Récupération de chaleur sur eaux grises (échangeur de vidange)",
     "description": "Un tuyau enroulé autour de l’évacuation de la douche ou de l’évier, qui transporte l’eau froide vers le chauffe-eau. L’eau chaude qui part à l’égout transmet sa chaleur à l’eau froide qui arrive. Le chauffe-eau a moins de travail, sans pompe ni rien à allumer.",
     "lifespan": "20 ans ou plus, un échangeur passif en cuivre ou inox sans pièce mobile, l’un des éléments les plus durables du groupe des solutions de chauffage d’eau",
-    "site_prerequisites": "Une évacuation verticale accessible permettant à l’échangeur d’envelopper ou de remplacer une section de tuyau",
+    "site_prerequisites": "Une évacuation verticale accessible : l’échangeur l’enveloppe ou en remplace un tronçon. À l’horizontale, il récupère nettement moins. Il ne sert que si l’eau s’évacue pendant que l’eau chaude coule : il convient donc à la douche, pas au bain.",
     "build_note": "échangeur sur évacuation, plomberie",
     "efficiency_note": "récupère de la chaleur plutôt que de traiter l’eau, hors échelle de traitement",
     "choose_if": "vous voulez économiser sur le chauffage de l’eau, pas réutiliser les eaux grises elles-mêmes.",
@@ -15914,7 +15926,7 @@
      "maker": "EKO!",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:EKO!",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: a urine-diverting dry toilet",
+     "line": "Another design: an outdoor urine-diverting toilet, a prototype",
      "time": [
       5,
       "day"
@@ -15933,7 +15945,7 @@
      "maker": "EKO!",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:EKO!",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: a urine-diverting dry toilet",
+     "line": "Another design: an outdoor urine-diverting toilet, a prototype",
      "time": [
       5,
       "day"
@@ -15965,8 +15977,8 @@
     }
    ],
    "tutorial_lines_fr": {
-    "https://wiki.lowtechlab.org/wiki/Toilettes_s%C3%A8ches_%C3%A0_s%C3%A9paration_d%27urine/en": "Fabrication complète : des toilettes sèches à séparation d’urine",
-    "https://wiki.lowtechlab.org/wiki/Toilettes_s%C3%A8ches_%C3%A0_s%C3%A9paration_d%27urine/fr": "Fabrication complète : des toilettes sèches à séparation d’urine",
+    "https://wiki.lowtechlab.org/wiki/Toilettes_s%C3%A8ches_%C3%A0_s%C3%A9paration_d%27urine/en": "Autre modèle : des toilettes d’extérieur à séparation d’urine, un prototype",
+    "https://wiki.lowtechlab.org/wiki/Toilettes_s%C3%A8ches_%C3%A0_s%C3%A9paration_d%27urine/fr": "Autre modèle : des toilettes d’extérieur à séparation d’urine, un prototype",
     "https://wiki.lowtechlab.org/wiki/Toilettes_s%C3%A8ches_amovibles": "Fabrication complète : des toilettes sèches amovibles"
    },
    "tutorial_status": null,
@@ -16363,7 +16375,7 @@
    "daily_life": "none",
    "choose_if": "you want the parts that wear first to be cheap and quick to replace.",
    "cost": "low",
-   "lifespan": "Deliberately short and variable by design, the point is these parts are meant to wear out and be replaced (5-15 years typical for exposed sill/splash boards) so the structure behind them doesn't have to",
+   "lifespan": "Short on purpose: these parts wear out and are replaced so the structure behind them does not have to be (5-15 years for exposed sills and splash boards).",
    "lifespan_band": "5 to 15 years",
    "renting": "removable",
    "embodied_carbon": "low",
@@ -16390,7 +16402,7 @@
    "fr": {
     "name": "Pièces d’usure sacrificielles et remplaçables",
     "description": "Des pièces bon marché et faciles à changer, placées là où l’usure est la plus forte, comme les planches au pied d’un mur ou sous un appui de fenêtre. Elles prennent les éclaboussures, les chocs et les intempéries à la place de la structure derrière elles, et se remplacent une fois usées. Les parties durables de la maison sont protégées, et l’entretien consiste à changer une planche, pas à réparer un mur.",
-    "lifespan": "Délibérément courte et variable par conception, l’idée est que ces pièces sont destinées à s’user et à être remplacées (5-15 ans typiquement pour des bardages d’allège ou plinthes exposés) pour que la structure derrière elles n’ait pas à le faire",
+    "lifespan": "Courte, et c’est voulu : ces pièces s’usent et se remplacent pour que la structure derrière n’ait pas à l’être (5 à 15 ans pour des appuis ou des plinthes exposés).",
     "build_note": "détail des pièces d’usure remplaçables",
     "choose_if": "vous voulez que les pièces qui s’usent en premier soient bon marché et rapides à remplacer.",
     "desc_cut": [
@@ -16954,7 +16966,7 @@
    "daily_life": "none",
    "choose_if": "you want earth walls, or even a dome, with almost no formwork and no timber.",
    "cost": "low",
-   "lifespan": "No published figure: Cal-Earth says the filled bags alone last a few years and that plaster makes the building permanent; how long a plastered earthbag building lasts is not yet known",
+   "lifespan": "No published figure. Cal-Earth says bare bags last a few years and that plaster makes the building permanent; how long is not yet known.",
    "lifespan_band": "30 years or more",
    "renting": "lasting",
    "embodied_carbon": "low",
@@ -17010,7 +17022,7 @@
    "fr": {
     "name": "Superadobe (construction en sacs de terre)",
     "description": "De longs sacs ou tubes remplis de terre humide, posés en anneaux et tassés, rang après rang, pour monter un mur ou un dôme. Les sacs tiennent la terre pendant qu’elle durcit : presque aucun coffrage n’est nécessaire. On monte des murs solides avec la terre du terrain, à bas coût et avec des outils simples.",
-    "lifespan": "Aucun chiffre publié : Cal-Earth indique que les sacs remplis ne durent que quelques années seuls et que l’enduit rend le bâtiment permanent ; la durée de vie d’un bâtiment en sacs de terre enduit n’est pas encore connue",
+    "lifespan": "Aucun chiffre publié. Selon Cal-Earth, les sacs nus tiennent quelques années et l’enduit rend le bâtiment permanent ; combien de temps, on ne le sait pas encore.",
     "build_note": "sacs remplis de terre, montés en spirale",
     "regulation_fr": "Élément de structure ou d’emprise au sol : soumis au permis de construire pour un logement neuf. Les terrains ruraux sont en outre contraints par le zonage PLU de la commune, hors zone constructible, un logement neuf est généralement refusé.",
     "choose_if": "vous voulez des murs en terre, voire un dôme, presque sans coffrage et sans bois.",
@@ -17187,7 +17199,7 @@
      "maker": "Rémy",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:Avenir_Low_Tech",
      "site": "Low-tech Lab wiki",
-     "line": "Step by step: strapped straw insulation outside",
+     "line": "Draft: the materials for strapped straw insulation, no steps yet",
      "time": [
       2,
       "month"
@@ -17201,7 +17213,7 @@
     }
    ],
    "tutorial_lines_fr": {
-    "https://wiki.lowtechlab.org/wiki/ITE_paille_sangl%C3%A9e": "Pas à pas : isolation extérieure en paille sanglée"
+    "https://wiki.lowtechlab.org/wiki/ITE_paille_sangl%C3%A9e": "Ébauche : les matériaux d’une isolation en paille sanglée, sans les étapes"
    },
    "tutorial_status": null,
    "sources": [
@@ -17365,7 +17377,7 @@
    "name": "Ceramic candle filter (silver-impregnated)",
    "subfunction_id": "FN-06.3",
    "function_id": "FN-06",
-   "summary": "A pot or candle of fired clay, treated with silver, that water slowly drips through by its own weight. The fine pores hold back dirt and most bacteria, and the silver kills germs. It makes drinking water with no power or pump, one or two litres an hour per candle, but it does not remove chemicals.",
+   "summary": "A pot or candle of fired clay, treated with silver, that water slowly drips through by its own weight. The fine pores hold back dirt and most bacteria, and the silver kills germs. It makes drinking water with no power or pump, one or two litres an hour per candle, but it does not remove chemicals. Pot filters of this kind, followed in homes in Cambodia, removed about 99% of E. coli, and their users had about 40% less diarrhoea than their neighbours.",
    "slug": "ceramic-candle-filter",
    "slug_fr": "filtre-bougie-ceramique",
    "inputs": [
@@ -17450,11 +17462,17 @@
      "tier": "B",
      "url": "https://wiki.lowtechlab.org/wiki/Filtre_%C3%A0_eau_en_c%C3%A9ramique",
      "lang": null
+    },
+    {
+     "name": "J. Brown, Effectiveness of ceramic filtration for drinking water treatment in Cambodia, University of North Carolina, 2008 (abstract; a randomised controlled trial; up to 44 months in use; careless handling can put germs back)",
+     "tier": "A",
+     "url": "https://doi.org/10.17615/r6sz-c063",
+     "lang": null
     }
    ],
    "fr": {
     "name": "Filtre bougie céramique (argentée)",
-    "description": "Un pot ou une bougie en céramique, traité à l’argent, que l’eau traverse lentement par son propre poids. Les pores fins retiennent les saletés et la plupart des bactéries, et l’argent tue les germes. On obtient de l’eau potable sans énergie ni pompe, un ou deux litres par heure et par bougie, mais il n’enlève pas les produits chimiques.",
+    "description": "Un pot ou une bougie en céramique, traité à l’argent, que l’eau traverse lentement par son propre poids. Les pores fins retiennent les saletés et la plupart des bactéries, et l’argent tue les germes. On obtient de l’eau potable sans énergie ni pompe, un ou deux litres par heure et par bougie, mais il n’enlève pas les produits chimiques. Des filtres en pot de ce type, suivis dans des foyers au Cambodge, ont retiré environ 99 % des E. coli, et leurs utilisateurs ont eu environ 40 % de diarrhées en moins que leurs voisins.",
     "lifespan": "La bougie céramique elle-même : 1 à 2 ans avant que les pores ne se colmatent et que le débit ne chute sous le seuil utile ; le boîtier/réservoir dure bien plus longtemps",
     "build_note": "assemblage simple de la cartouche",
     "efficiency_note": "microbien uniquement",
@@ -17806,7 +17824,7 @@
    "embodied_carbon": "low",
    "footprint": "medium",
    "dispatchability": "Continuous process",
-   "site_prerequisites": "Land area for the filter bed TREATS GREYWATER ONLY. It needs the blackwater dealt with separately, which in practice means dry toilets: that is a whole-house decision, not a detail of this filter. Land area is modest, about 1 to 1.5 m2 per occupant.",
+   "site_prerequisites": "About 1 to 1.5 m² of land per person for the bed. It treats greywater only: toilet water has to be dealt with separately, in practice with dry toilets.",
    "new_build_only": false,
    "flat_feasible": false,
    "flat_blocker": "resource-access",
@@ -17857,7 +17875,7 @@
     "name": "Filtre à broyat de bois (FBB)",
     "description": "Un lit de copeaux de bois que traversent lentement les eaux des éviers et des douches. Les microbes qui vivent sur les copeaux se nourrissent des saletés et épurent l’eau. Il fonctionne sans énergie là où la pente suffit, et il suffit de recharger les copeaux à mesure qu’ils se décomposent.",
     "lifespan": "Structure/bassin : 20-30 ans ; le broyat de bois lui-même nécessite un renouvellement périodique à mesure qu’il se décompose (les recommandations de l’INRAE ne précisent pas d’intervalle exact)",
-    "site_prerequisites": "Surface de terrain pour le lit filtrant",
+    "site_prerequisites": "Environ 1 à 1,5 m² de terrain par personne pour le lit. Il ne traite que les eaux grises : celles des toilettes doivent être gérées à part, en pratique avec des toilettes sèches.",
     "build_note": "lit filtrant garni de broyat",
     "efficiency_note": "bassin biologique développé et testé spécifiquement pour les eaux grises",
     "regulation_fr": "Assainissement non collectif : l’installation doit être déclarée et approuvée par le SPANC local avant le début des travaux, et fait l’objet d’un contrôle périodique. Arrêté du 7 septembre 2009 modifié. Les filtres à copeaux de bois traitant les eaux grises ne sont permis que dans l’expérimentation de l’arrêté du 30 mars 2023 : trente projets au plus, retenus par un comité de sélection, pour cinq ans à compter de sa publication (avril 2023). Hors d’un projet retenu, ce n’est pas une filière agréée.",
@@ -19236,7 +19254,7 @@
      "maker": "Lemuguet",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:Oum_Ntcham_Lo%C3%AFc",
      "site": "Low-tech Lab wiki",
-     "line": "Design and build: a stand-alone solar dryer",
+     "line": "Another design: a tunnel dryer with fans and a solar panel",
      "time": [
       1,
       "month"
@@ -19268,7 +19286,7 @@
     }
    ],
    "tutorial_lines_fr": {
-    "https://wiki.lowtechlab.org/wiki/Conception_et_réalisation_d'un_séchoir_solaire_autonome": "Conception et fabrication : un séchoir solaire autonome",
+    "https://wiki.lowtechlab.org/wiki/Conception_et_réalisation_d'un_séchoir_solaire_autonome": "Autre modèle : un séchoir tunnel avec ventilateurs et panneau solaire",
     "https://wiki.lowtechlab.org/wiki/Séchoir_solaire_indirect": "Fabrication complète : un séchoir solaire indirect"
    },
    "tutorial_status": null,
@@ -20149,7 +20167,7 @@
      "maker": "Uyo's Passengers",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:Uyo%27s_Passengers",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: a borehole and pump",
+     "line": "Overview: drilling methods and rope pumps, with links to the builds",
      "time": [
       7,
       "day"
@@ -20158,7 +20176,7 @@
     }
    ],
    "tutorial_lines_fr": {
-    "https://wiki.lowtechlab.org/wiki/Acc%C3%A8s_%C3%A0_l'Eau_Forage_et_Pompe": "Fabrication complète : un forage et sa pompe"
+    "https://wiki.lowtechlab.org/wiki/Acc%C3%A8s_%C3%A0_l'Eau_Forage_et_Pompe": "Vue d’ensemble : méthodes de forage et pompes à corde, avec les liens des tutoriels"
    },
    "tutorial_status": null,
    "sources": [
@@ -20373,7 +20391,7 @@
    "embodied_carbon": "low",
    "footprint": "low",
    "dispatchability": "Weather/time-dependent",
-   "site_prerequisites": "Requires an existing wood stove with an accessible flue pipe; soldering competence to install the coil. Two requirements are often confused. THE THERMOSIPHON ITSELF has no minimum temperature: water circulates on the density difference between the hot leg and the cold one, so any differential drives it. What it needs is GEOMETRY: the tank above the coil, a continuous rise with no horizontal runs or high points where air can lodge, and generous pipe bores, because the driving pressure is small. HOW MUCH HEAT MAY BE TAKEN is limited by the flue rather than the coil: extracting heat lowers the flue gas temperature, and below roughly 120 degC creosote condenses in the chimney, becoming thick and tar-like lower still. That is a wood-specific limit, and it is measurable with a flue thermometer, a standard stove accessory.",
+   "site_prerequisites": "A wood stove with a flue you can reach, and someone who can solder. The tank goes above the coil, with wide pipes that rise all the way and no high point where air could lodge. Take too much heat and the flue gases drop below about 120 °C: creosote then condenses in the chimney. A flue thermometer shows it.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": "flue",
@@ -20444,7 +20462,7 @@
     "name": "Chauffe-eau sur conduit de poêle (serpentin à thermosiphon)",
     "description": "Un serpentin de cuivre enroulé autour du conduit d’un poêle à bois et relié à un ballon d’eau. Le conduit chaud réchauffe l’eau, qui monte seule jusqu’au ballon. On a de l’eau chaude grâce au poêle déjà allumé pour chauffer, sans combustible en plus, surtout l’hiver quand le soleil donne le moins.",
     "lifespan": "15 à 25 ans pour le serpentin de cuivre avant que la corrosion par les gaz de fumée ou l’encrassement par la suie ne dégrade la performance",
-    "site_prerequisites": "Nécessite un poêle à bois existant avec un conduit de fumée accessible ; compétence en soudure pour installer le serpentin. Deux exigences sont souvent confondues. LE THERMOSIPHON LUI-MÊME n’a pas de température minimale : l’eau circule grâce à la différence de densité entre la branche chaude et la branche froide, et le moindre écart suffit à l’entraîner. Ce qu’il lui faut, c’est une GÉOMÉTRIE : le ballon au-dessus du serpentin, une montée continue sans passage horizontal ni point haut où l’air puisse se loger, et des tuyaux de grosse section, car la pression motrice est faible. LA QUANTITÉ DE CHALEUR QU’ON PEUT PRÉLEVER est limitée par le conduit et non par le serpentin : extraire de la chaleur abaisse la température des fumées, et en dessous d’environ 120 °C la créosote se condense dans la cheminée, épaisse et goudronneuse plus bas encore. C’est une limite propre au bois, et elle se mesure avec un thermomètre de conduit, un accessoire courant des poêles.",
+    "site_prerequisites": "Un poêle à bois dont le conduit est accessible, et quelqu’un qui sait souder. Le ballon se place au-dessus du serpentin, avec des tuyaux larges qui montent sans cesse, sans point haut où l’air se logerait. Si l’on prélève trop de chaleur, les fumées passent sous 120 °C environ et la créosote se condense dans la cheminée. Un thermomètre de conduit le montre.",
     "build_note": "serpentin autour du conduit du poêle, plomberie",
     "efficiency_note": "chaleur gratuite, mais seulement tant que le poêle brûle déjà",
     "regulation_fr": "L’installation du conduit suit le DTU 24.1. Le ramonage est obligatoire (généralement une à deux fois par an) selon le règlement sanitaire départemental, et les assureurs en exigent généralement la preuve. Certaines communes restreignent le chauffage au bois dans le cadre d’un plan de qualité de l’air.",
@@ -20622,7 +20640,7 @@
    "name": "Micro-gasifier (TLUD) cookstove",
    "subfunction_id": "FN-10.4",
    "function_id": "FN-10",
-   "summary": "A small cooking stove, lit from the top, where the wood first gives off gas and that gas then burns cleanly in a second flame above. It gets two to four times more heat from the fuel than an open fire, and leaves charcoal behind instead of ash. It can be made from tin cans.",
+   "summary": "A small cooking stove, lit from the top, where the wood first gives off gas and that gas then burns cleanly in a second flame above. It gets two to four times more heat from the fuel than an open fire, and leaves charcoal behind instead of ash. It can be made from tin cans. In kitchens in Kenya, fine smoke particles were 79% lower and carbon monoxide 57% lower while dinner cooked than over an open three-stone fire.",
    "slug": "micro-gasifier-cookstove",
    "slug_fr": "fourneau-micro-gazeificateur",
    "inputs": [
@@ -20727,11 +20745,17 @@
      "tier": "B",
      "url": "https://wiki.lowtechlab.org/wiki/Cuiseur_micro_gaz%C3%A9ificateur/en",
      "lang": null
+    },
+    {
+     "name": "Gitau et al., Energies 12(22), 4285, 2019: 25 households on the gasifier, 5 of them repeated on an open fire",
+     "tier": "B",
+     "url": "https://www.mdpi.com/1996-1073/12/22/4285",
+     "lang": null
     }
    ],
    "fr": {
     "name": "Fourneau micro-gazéificateur (TLUD)",
-    "description": "Un petit réchaud allumé par le haut, où le bois dégage d’abord du gaz, qui brûle ensuite proprement dans une seconde flamme au-dessus. Il tire deux à quatre fois plus de chaleur du combustible qu’un feu ouvert, et laisse du charbon plutôt que de la cendre. Il peut se fabriquer avec des boîtes de conserve.",
+    "description": "Un petit réchaud allumé par le haut, où le bois dégage d’abord du gaz, qui brûle ensuite proprement dans une seconde flamme au-dessus. Il tire deux à quatre fois plus de chaleur du combustible qu’un feu ouvert, et laisse du charbon plutôt que de la cendre. Il peut se fabriquer avec des boîtes de conserve. Dans des cuisines au Kenya, les particules fines étaient 79 % plus basses et le monoxyde de carbone 57 % plus bas pendant la cuisson du dîner qu’avec un feu à trois pierres.",
     "lifespan": "Version boîte de conserve : moins d’1 an (durée de vie courte selon sa propre description) ; version en acier inoxydable : 10-15 ans",
     "site_prerequisites": "Un conduit de fumée vers l’extérieur.",
     "build_note": "construction en boîtier métallique",
@@ -21139,7 +21163,7 @@
    "name": "Zeer pot (evaporative pot-in-pot cooler)",
    "subfunction_id": "FN-10.1",
    "function_id": "FN-10",
-   "summary": "Two unglazed clay pots, one inside the other, with wet sand between them. As water evaporates from the sand it draws heat out of the inner pot, keeping it about 10 °C cooler than the air. Vegetables keep two to three weeks longer with no electricity, but it only works well in dry air.",
+   "summary": "Two unglazed clay pots, one inside the other, with wet sand between them. As water evaporates from the sand it draws heat out of the inner pot, keeping it about 5 to 7 °C cooler than the air in a dry season. With no electricity, leafy vegetables kept four to six days instead of one or two in tests in Mali, tomatoes nine instead of six, and aubergines fifteen instead of three. It only works well in dry air.",
    "slug": "zeer-pot",
    "slug_fr": "pot-zeer",
    "inputs": [
@@ -21184,7 +21208,7 @@
    "build_skill": "Basic",
    "consumables": "None",
    "daily_life": "daily",
-   "choose_if": "your climate is warm and dry, and you want vegetables kept weeks longer with no power and no digging.",
+   "choose_if": "your climate is warm and dry, and you want vegetables kept days longer with no power and no digging.",
    "cost": "low",
    "lifespan": "Terracotta pots: 10-20+ years if handled carefully (fired clay doesn't wear out, breakage is the failure mode, not age)",
    "lifespan_band": "15 to 30 years",
@@ -21257,24 +21281,30 @@
      "tier": "B",
      "url": "https://wiki.lowtechlab.org/wiki/Frigo_du_d%C3%A9sert/en",
      "lang": null
+    },
+    {
+     "name": "MIT D-Lab, Clay Pot Coolers: Preserving Fruits and Vegetables in Mali, Report 2016-2021: in homes, 5 to 7 °C cooler on average in the dry season, 7 to 10 °C at midday; shelf life by Table 1 (pot in pot, 45% humidity outside, visual quality judged by a 10-person panel)",
+     "tier": "B",
+     "url": "https://d-lab.mit.edu/sites/default/files/inline-files/MIT%20D-Lab%20Clay%20Pot%20Cooler%20Report%202016-2021%2020230113.pdf",
+     "lang": null
     }
    ],
    "fr": {
     "name": "Pot zeer (rafraîchissement évaporatif pot-dans-pot)",
-    "description": "Deux pots en terre cuite non émaillée, l’un dans l’autre, avec du sable mouillé entre eux. En s’évaporant, l’eau du sable retire de la chaleur au pot intérieur, qui reste environ 10 °C plus frais que l’air. Les légumes se gardent deux à trois semaines de plus sans électricité, mais il ne fonctionne bien qu’en air sec.",
+    "description": "Deux pots en terre cuite non émaillée, l’un dans l’autre, avec du sable mouillé entre eux. En s’évaporant, l’eau du sable retire de la chaleur au pot intérieur, qui reste environ 5 à 7 °C plus frais que l’air en saison sèche. Sans électricité, des légumes-feuilles se sont gardés quatre à six jours au lieu d’un ou deux lors d’essais au Mali, les tomates neuf au lieu de six, les aubergines quinze au lieu de trois. Il ne marche bien qu’en air sec.",
     "lifespan": "Pots en terre cuite : 10 ans ou plus manipulés avec soin (l’argile cuite ne s’use pas, la casse est le mode de défaillance, pas l’âge)",
     "site_prerequisites": "Emplacement ombragé et ventilé ; un lieu à air sec améliore la performance, signalé comme moins efficace en climat humide",
     "build_note": "pots imbriqués + sable humide",
     "efficiency_note": "baisse modeste sous l’ambiante, et seulement tant que l’air reste sec",
-    "choose_if": "votre climat est chaud et sec, et vous voulez garder les légumes des semaines de plus, sans électricité ni rien à creuser.",
+    "choose_if": "votre climat est chaud et sec, et vous voulez garder les légumes plusieurs jours de plus, sans électricité ni rien à creuser.",
     "desc_cut": [
      91,
-     207
+     226
     ]
    },
    "desc_cut": [
     74,
-    188
+    208
    ]
   },
   {
@@ -22101,7 +22131,7 @@
      "maker": "BIOSPHERE EXPERIENCE",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:Biosphere_Experience",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: a solar cooking pot",
+     "line": "Another design: a small solar cooking pot",
      "time": [
       1,
       "day"
@@ -22124,7 +22154,7 @@
    ],
    "tutorial_lines_fr": {
     "https://solar.lowtechmagazine.com/2025/10/how-to-build-a-solar-powered-electric-oven/": "Mode d’emploi : un four électrique alimenté au solaire",
-    "https://wiki.lowtechlab.org/wiki/Biosph%C3%A8re_Urbaine_:_Cocotte_solaire": "Fabrication complète : une cocotte solaire",
+    "https://wiki.lowtechlab.org/wiki/Biosph%C3%A8re_Urbaine_:_Cocotte_solaire": "Autre modèle : une petite cocotte solaire",
     "https://solar.lowtechmagazine.com/2025/10/how-to-build-an-electric-heating-element-from-scratch/": "Une partie : une résistance chauffante branchée directement sur un panneau solaire"
    },
    "tutorial_status": null,
@@ -22967,7 +22997,7 @@
    "embodied_carbon": "low",
    "footprint": "medium",
    "dispatchability": "Continuous process",
-   "site_prerequisites": "Ground sloping towards the building, room upslope for the channel, and somewhere downslope the diverted water can legally and safely go: this moves water rather than absorbing it, so it must not be pushed onto a neighbour",
+   "site_prerequisites": "Ground sloping towards the building, room above it for the channel, and a safe, legal place below for the water: it is moved, not absorbed, and must not end up on a neighbour.",
    "new_build_only": false,
    "flat_feasible": false,
    "flat_blocker": "resource-access",
@@ -23013,7 +23043,7 @@
     "name": "Noue de dérivation / fossé d’interception",
     "description": "Un fossé peu profond creusé en travers de la pente au-dessus de la maison, légèrement incliné pour emmener l’eau sur le côté. La pluie qui dévale la pente est captée et conduite autour de la maison vers un endroit sûr. Les murs et les fondations restent hors du chemin de l’eau.",
     "lifespan": "Indéfinie en tant que modelé du terrain ; il faut en retirer les boues et les débris et en maintenir les berges végétalisées, sans quoi elle cesse de fonctionner lors de l’orage pour lequel elle a été creusée",
-    "site_prerequisites": "Terrain en pente vers le bâtiment, place en amont pour le fossé, et un exutoire en aval où l’eau détournée peut aller légalement et sans danger : ce dispositif déplace l’eau au lieu de l’absorber, il ne doit donc pas la reporter chez le voisin",
+    "site_prerequisites": "Un terrain en pente vers le bâtiment, de la place en amont pour le fossé, et en aval un endroit sûr et légal où mener l’eau : elle est déplacée, pas absorbée, et ne doit pas finir chez un voisin.",
     "build_note": "terrassement, façonnage du terrain",
     "choose_if": "vous voulez que le ruissellement de la pente au-dessus contourne la maison, grâce à un simple fossé.",
     "desc_cut": [
@@ -23066,7 +23096,7 @@
    "embodied_carbon": "low",
    "footprint": "high",
    "dispatchability": "None",
-   "site_prerequisites": "Sloping ground with room upslope for the mound and a clear run for the deflected flow down both sides. Against a real debris or mudflow hazard this is a life-safety structure: its height, angle and siting are an engineer’s job, not a judgement from the catalogue, and a badly placed one moves the hazard onto someone else.",
+   "site_prerequisites": "Sloping ground with room above for the mound and a clear run down both sides. Against a real mudflow or debris risk, its height, angle and place are an engineer’s job: badly placed, it sends the danger to someone else.",
    "new_build_only": false,
    "flat_feasible": false,
    "flat_blocker": "resource-access",
@@ -23106,7 +23136,7 @@
     "name": "Merlon de déviation (coin déflecteur)",
     "description": "Un merlon de terre compactée placé en amont de la maison, pointe tournée vers le haut de la pente. Réalisée en béton ou en pierre plutôt qu’en terre, la même idée s’appelle un mur de déviation. Une arrivée d’eau, de boue ou de débris frappe la pointe et se sépare, passant de chaque côté plutôt que de frapper le mur : il dévie, il n’arrête pas. La maison reste hors du chemin des crues et des coulées de boue qui descendent la pente.",
     "lifespan": "Indéfinie en tant que modelé du terrain, à condition d’en maintenir le talus végétalisé contre l’érosion et d’évacuer ce qu’il a retenu",
-    "site_prerequisites": "Terrain en pente, place en amont pour le merlon et un passage dégagé de part et d’autre pour l’écoulement dévié. Face à un vrai risque de coulée de boue ou de débris, c’est un ouvrage de mise en sécurité : sa hauteur, son angle et son implantation relèvent d’un ingénieur et non d’un choix fait depuis le catalogue, et un merlon mal placé déplace le risque sur quelqu’un d’autre.",
+    "site_prerequisites": "Un terrain en pente, de la place en amont pour le merlon et un passage dégagé de part et d’autre. Face à un vrai risque de coulée de boue ou de débris, sa hauteur, son angle et sa place relèvent d’un ingénieur : mal placé, il envoie le danger chez quelqu’un d’autre.",
     "build_note": "terrassement et compactage ; l’implantation et le dimensionnement demandent un ingénieur lorsque le risque est une coulée de débris",
     "choose_if": "vous voulez qu’une coulée d’eau, de boue ou de débris venue de l’amont soit divisée avant d’atteindre le mur.",
     "desc_cut": [
@@ -23479,7 +23509,7 @@
    "embodied_carbon": "low",
    "footprint": "medium",
    "dispatchability": "Weather/time-dependent",
-   "site_prerequisites": "A roof or ground area with an unobstructed view of the sky, and a climate with clear nights in the season you want cooling. Under the cloudy summer nights of an oceanic climate this gives back much less than it does in a dry one.",
+   "site_prerequisites": "A roof or piece of ground with an open view of the sky, and clear nights in the season you want cooling: under cloudy nights it gives much less.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": "shared-roof",
@@ -23519,7 +23549,7 @@
     "name": "Refroidissement radiatif nocturne",
     "description": "Un panneau tourné vers le ciel ouvert, le long duquel passe de l’eau ou de l’air la nuit. La surface perd de la chaleur en la rayonnant vers le haut, et par nuit claire elle peut descendre sous la température de l’air ambiant ; l’eau ou l’air ramène ce froid dans la maison. Elle rafraîchit la maison pour le seul coût de faire circuler l’eau ou l’air, sans compresseur. Il faut un ciel dégagé : les nuages renvoient le rayonnement vers le sol.",
     "lifespan": "Celle du panneau et de sa boucle de circulation ; le ciel, lui, ne s’use pas",
-    "site_prerequisites": "Une surface de toiture ou de terrain avec une vue dégagée sur le ciel, et un climat aux nuits claires pendant la saison où l’on cherche à rafraîchir. Sous les nuits d’été nuageuses d’un climat océanique, le rendement est bien moindre que sous un climat sec.",
+    "site_prerequisites": "Un toit ou un bout de terrain avec une vue dégagée sur le ciel, et des nuits claires pendant la saison à rafraîchir : sous des nuits nuageuses, l’effet est bien moindre.",
     "build_note": "un panneau, une boucle de circulation et une régulation qui ne la fait tourner que la nuit",
     "choose_if": "vos nuits d’été sont le plus souvent dégagées et vous voulez rafraîchir grâce au ciel nocturne.",
     "desc_cut": [
@@ -23566,13 +23596,13 @@
    "daily_life": "occasional",
    "choose_if": "you want cooler rooms under a sunny roof, from a coating you can make yourself and wash off before winter.",
    "cost": "low",
-   "lifespan": "The painted coating lasts a summer: heavy rain can wash it off, and it is cleaned off afterwards. A reflective covering lasts as long as the roof, its reflectance dropping as it weathers and collects dirt, most of it in the first years",
+   "lifespan": "The paint lasts a summer: heavy rain can wash it off, and the rest is cleaned off afterwards. A covering lasts as long as the roof, reflecting less as it ages and gets dirty.",
    "lifespan_band": "under 5 years",
    "renting": "lasting",
    "embodied_carbon": "low",
    "footprint": "low",
    "dispatchability": "None",
-   "site_prerequisites": "A reflective covering is best decided when the roof is being replaced; the painted coating goes on an existing roof and comes off after summer, so it keeps the winter gain. Less summer gain also means less winter gain (which might be an issue in heating-dominated climates). Also watch out for local rules on permitted roof colours.",
+   "site_prerequisites": "A reflective covering is best chosen when the roof is being replaced; the paint goes on an existing roof and comes off after summer, so it keeps the winter sun’s heat. A covering that stays also turns away heat in winter. Check the local rules on roof colours.",
    "new_build_only": false,
    "flat_feasible": false,
    "flat_blocker": "structure",
@@ -23646,8 +23676,8 @@
    "fr": {
     "name": "Toiture réfléchissante (à fort albédo)",
     "description": "Une surface claire et réfléchissante sur le toit. Ce peut être un enduit blanc fait maison, passé sur un toit existant pour l’été et lavé ensuite : la version notée ici. Ou une couverture réfléchissante choisie quand on refait le toit de toute façon, sans surcoût, et qui dure autant que le toit. Elle renvoie l’essentiel de la lumière du soleil vers le ciel au lieu de l’absorber. Moins de chaleur atteint les pièces en dessous, et le dernier étage reste plus frais en été.",
-    "lifespan": "L’enduit tient un été : une forte pluie peut l’emporter, et on le lave ensuite. Une couverture réfléchissante dure autant que le toit, son pouvoir réfléchissant baissant à mesure qu’elle vieillit et s’encrasse, surtout dans les premières années",
-    "site_prerequisites": "Une couverture réfléchissante se décide de préférence lors d’une réfection de toiture ; l’enduit se passe sur un toit existant et s’enlève après l’été, ce qui préserve les apports d’hiver. Moins d’apports solaires l’été, c’est aussi moins d’apports l’hiver (ce qui peut poser problème sous un climat où le chauffage domine). Attention aussi aux règles locales sur les couleurs de toiture autorisées.",
+    "lifespan": "L’enduit tient un été : une forte pluie peut l’emporter, et le reste se lave ensuite. Une couverture dure autant que le toit, en réfléchissant moins à mesure qu’elle vieillit et s’encrasse.",
+    "site_prerequisites": "Une couverture réfléchissante se choisit plutôt lors d’une réfection ; l’enduit se passe sur un toit existant et s’enlève après l’été, ce qui garde la chaleur du soleil d’hiver. Une couverture à demeure renvoie aussi la chaleur en hiver. Vérifiez les règles locales sur les couleurs de toit.",
     "build_note": "un enduit préparé et passé chaque été ; ou un choix de matériau fait au moment de refaire la toiture",
     "choose_if": "vous voulez des pièces plus fraîches sous un toit en plein soleil, avec un enduit que vous pouvez faire vous-même et laver avant l’hiver.",
     "desc_cut": [
@@ -23700,7 +23730,7 @@
    "embodied_carbon": "low",
    "footprint": "low",
    "dispatchability": "None",
-   "site_prerequisites": "An accessible roof space with room for an air gap in front of the foil. The source is explicit that where summer heat gain through the attic is small the benefit shrinks with it, which is the case in a mild oceanic summer.",
+   "site_prerequisites": "An attic you can get into, with room for an air gap in front of the foil. Where the attic brings in little summer heat, it brings little benefit.",
    "new_build_only": false,
    "flat_feasible": false,
    "flat_blocker": "structure",
@@ -23740,7 +23770,7 @@
     "name": "Écran radiant en combles",
     "description": "Une feuille brillante fixée sous le toit, face à une lame d’air. Elle renvoie la chaleur qu’un toit chaud rayonne vers le bas : moins de chaleur atteint l’isolant et les pièces. Le dernier étage reste plus frais l’été. Elle ne fonctionne que face à une lame d’air et n’est pas un isolant.",
     "lifespan": "Indéfinie tant qu’il fait face à une lame d’air ; posé à plat sur l’isolant il s’empoussière et cesse de réfléchir, raison pour laquelle cette position est déconseillée",
-    "site_prerequisites": "Des combles accessibles et la place pour une lame d’air devant le film. La source dit explicitement que là où les apports de chaleur estivaux par les combles sont faibles, le bénéfice diminue d’autant : c’est le cas sous un été océanique tempéré.",
+    "site_prerequisites": "Des combles accessibles et la place pour une lame d’air devant le film. Là où les combles font entrer peu de chaleur l’été, le bénéfice est faible.",
     "build_note": "agrafer le film sur les chevrons ou sous la couverture, en gardant la lame d’air",
     "choose_if": "vous voulez un étage plus frais pour le prix d’un film sous la toiture.",
     "desc_cut": [
@@ -23793,7 +23823,7 @@
    "embodied_carbon": "low",
    "footprint": "low",
    "dispatchability": "Continuous process",
-   "site_prerequisites": "A roof built with a ventilable space, soffits that can take an inlet, and a ridge or upper outlet. The source recommends the opposite, an unvented assembly, where wind-driven rain or wildfire embers are a real risk, since the same openings let those in.",
+   "site_prerequisites": "A roof with a space that can be ventilated, eaves that can take an inlet, and an outlet at the top. Not where wind-driven rain or wildfire embers are a real risk: the openings let them in.",
    "new_build_only": false,
    "flat_feasible": false,
    "flat_blocker": "structure",
@@ -23833,7 +23863,7 @@
     "name": "Combles ou toiture ventilés",
     "description": "Des entrées d’air en bas, sous l’avant-toit, et des sorties en haut, au faîtage, pour que l’air traverse les combles. L’air en mouvement emporte la chaleur accumulée sous le toit et l’humidité qui s’y condenserait. Les pièces en dessous restent plus fraîches et la charpente reste sèche.",
     "lifespan": "Celle de la toiture ; ce sont les orifices qu’il faut tenir dégagés des nids, des feuilles et de l’isolant soufflé, faute de quoi le passage se referme",
-    "site_prerequisites": "Une toiture conçue avec un volume ventilable, des débords pouvant recevoir une entrée d’air et un faîtage ou une sortie haute. La source recommande l’inverse, des combles non ventilés, là où la pluie battante ou les brandons d’incendie sont un vrai risque, puisque ces mêmes ouvertures les laissent entrer.",
+    "site_prerequisites": "Une toiture avec un volume ventilable, des débords pouvant recevoir une entrée d’air et une sortie en haut. À éviter là où la pluie battante ou les brandons d’incendie sont un vrai risque : les ouvertures les laissent entrer.",
     "build_note": "entrée au débord, sortie au faîtage, et surtout pas de grilles en pignon en plus",
     "choose_if": "vos combles chauffent ou prennent l’humidité, et vous voulez traiter le problème au toit plutôt qu’aux fenêtres.",
     "desc_cut": [
@@ -23968,7 +23998,7 @@
    "embodied_carbon": "low",
    "footprint": "medium",
    "dispatchability": "On-demand/controllable",
-   "site_prerequisites": "A ventilated roof space big enough to take the air it moves, windows that open, and outdoor air that actually goes cold at night. It also needs an insulated shutter, or the opening it cuts through the ceiling leaks heat all winter.",
+   "site_prerequisites": "A ventilated attic big enough for the air it moves, windows that open, and nights that cool down. It also needs an insulated shutter, or its opening in the ceiling leaks heat all winter.",
    "new_build_only": false,
    "flat_feasible": false,
    "flat_blocker": "structure",
@@ -23997,7 +24027,7 @@
     "name": "Ventilateur extracteur de maison",
     "description": "Un gros ventilateur en plafond, utilisé les nuits d’été fenêtres ouvertes. Il aspire l’air frais de la nuit par les fenêtres ouvertes et refoule l’air chaud de la journée dans le volume de toiture. Il rafraîchit la maison la nuit, même quand il n’y a pas de vent.",
     "lifespan": "Longue, à condition d’un moteur réparable et d’un clapet qui ferme encore",
-    "site_prerequisites": "Un volume de toiture ventilé assez grand pour absorber le débit, des fenêtres qui s’ouvrent, et un air extérieur qui redescend vraiment la nuit. Il faut aussi un clapet isolé, sinon l’ouverture pratiquée dans le plafond laisse fuir la chaleur tout l’hiver.",
+    "site_prerequisites": "Des combles ventilés assez grands pour l’air déplacé, des fenêtres qui s’ouvrent et des nuits fraîches. Il faut aussi un clapet isolé, sinon son ouverture dans le plafond laisse fuir la chaleur tout l’hiver.",
     "build_note": "découper et chevêtrer une ouverture de plafond, poser l’appareil et un clapet isolé",
     "choose_if": "vous voulez un rafraîchissement nocturne qui fonctionne même les nuits sans vent, quand ouvrir les fenêtres ne suffit pas.",
     "desc_cut": [
@@ -24278,7 +24308,7 @@
    "embodied_carbon": "medium",
    "footprint": "low",
    "dispatchability": "On-demand/controllable",
-   "site_prerequisites": "A gas supply or room for a bottle, and extraction above the hob: this is the one appliance in the house that burns fuel in the room people are standing in",
+   "site_prerequisites": "A gas supply or room for a bottle, and extraction above the hob: it burns gas in the room you are standing in.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": null,
@@ -24307,7 +24337,7 @@
     "name": "Cuisinière à gaz",
     "description": "Une table de cuisson ou une cuisinière à brûleurs gaz. Le gaz du réseau ou d’une bouteille brûle à chaque brûleur, et la flamme chauffe directement la casserole. Elle chauffe aussitôt, réagit instantanément et fonctionne pendant une coupure de courant. Mais brûler du gaz à l’intérieur remplit la pièce de fumées : il faut une bonne ventilation au-dessus.",
     "lifespan": "Longue ; ce sont les brûleurs et les allumeurs qui lâchent, et ils se remplacent",
-    "site_prerequisites": "Une alimentation en gaz ou la place pour une bouteille, et une extraction au-dessus de la table : c’est le seul appareil de la maison qui brûle du combustible dans la pièce où l’on se tient",
+    "site_prerequisites": "Une alimentation en gaz ou la place pour une bouteille, et une extraction au-dessus de la table : elle brûle du gaz dans la pièce où l’on se tient.",
     "build_note": "le raccordement reste affaire d’installateur, même quand l’appareil se pose sans travaux",
     "regulation_fr": "Les appareils à gaz doivent être installés et mis en service par un professionnel qualifié. Un diagnostic gaz est dû à la vente ou à la location lorsque l’installation a plus de 15 ans.",
     "choose_if": "vous voulez une flamme réglable instantanément, qui cuit pendant une coupure de courant, et pouvez ventiler au-dessus.",
@@ -25313,7 +25343,7 @@
    "embodied_carbon": "medium",
    "footprint": "medium",
    "dispatchability": "On-demand/controllable",
-   "site_prerequisites": "Needs a sufficient volume of unheated air to draw from (a garage or cellar is the usual answer) or ducting to outside; it cools that space, which is a benefit in summer and a cost in winter",
+   "site_prerequisites": "A large enough unheated space to draw air from, usually a garage or cellar, or a duct to outside. It cools that space: welcome in summer, a cost in winter.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": null,
@@ -25342,7 +25372,7 @@
     "name": "Chauffe-eau thermodynamique",
     "description": "Un chauffe-eau avec une petite pompe à chaleur au-dessus du ballon. Elle prend la chaleur de l’air ambiant et la transfère à l’eau, en donnant deux à trois fois et demie plus de chaleur que l’électricité consommée. Il faut une grande pièce non chauffée ou une gaine vers l’extérieur, et la pièce où il puise l’air se refroidit.",
     "lifespan": "10-15 ans, en suivant la pompe a chaleur plutot que le ballon",
-    "site_prerequisites": "Necessite un volume d'air non chauffe suffisant (garage ou cave, en general) ou un raccordement sur l'exterieur ; refroidit le local dans lequel elle puise, ce qui est un benefice en ete et un cout en hiver",
+    "site_prerequisites": "Un local non chauffé assez grand où puiser l’air, en général un garage ou une cave, ou une gaine vers l’extérieur. Il refroidit ce local : un avantage en été, un coût en hiver.",
     "build_note": "pose d'appareil, electricite, et une source d'air a organiser",
     "efficiency_note": "achete toujours chaque unite d'electricite, mais deplace deux a trois fois et demie plus de chaleur avec",
     "choose_if": "vous voulez de l’eau chaude électrique pour un tiers de la consommation, et avez un local non chauffé pour l’appareil.",
@@ -25460,7 +25490,7 @@
    "name": "Electrically heated table (kotatsu)",
    "subfunction_id": "FN-02.15",
    "function_id": "FN-02",
-   "summary": "A low table with a heat source underneath and a thick blanket draped over it, as in the Japanese kotatsu. The blanket traps the warmth around the legs of whoever sits there. A little heat keeps people warm while the rest of the room can stay cool.",
+   "summary": "A low table with a heat source underneath and a thick blanket draped over it, as in the Japanese kotatsu. The blanket traps the warmth around the legs of whoever sits there. A little heat keeps people warm while the rest of the room can stay cool. In a test with 11 people in an 11 °C room, a kotatsu drawing 91 W felt like air 8 °C warmer.",
    "slug": "electrically-heated-table",
    "slug_fr": "table-chauffante-kotatsu",
    "inputs": [
@@ -25544,11 +25574,17 @@
      "tier": "B",
      "url": "https://solar.lowtechmagazine.com/2024/12/how-to-build-an-electrically-heated-table/",
      "lang": null
+    },
+    {
+     "name": "Indication and Evaluation of Thermal Effect of KOTATSU on the Human Body, Journal of the Human-Environment System 1(1) (abstract)",
+     "tier": "B",
+     "url": "https://www.jstage.jst.go.jp/article/jhes/1/1/1_1_1_073/_article/-char/en",
+     "lang": null
     }
    ],
    "fr": {
     "name": "Table chauffante (kotatsu)",
-    "description": "Une table basse avec une source de chaleur en dessous et une épaisse couverture posée dessus, comme le kotatsu japonais. La couverture garde la chaleur autour des jambes de ceux qui s’y assoient. Un peu de chaleur suffit à tenir les personnes au chaud pendant que le reste de la pièce reste frais.",
+    "description": "Une table basse avec une source de chaleur en dessous et une épaisse couverture posée dessus, comme le kotatsu japonais. La couverture garde la chaleur autour des jambes de ceux qui s’y assoient. Un peu de chaleur suffit à tenir les personnes au chaud pendant que le reste de la pièce reste frais. Lors d’un essai avec 11 personnes dans une pièce à 11 °C, un kotatsu de 91 W équivalait à un air plus chaud de 8 °C.",
     "lifespan": "La table dure plus longtemps que le chauffage ; le film chauffant et le thermostat sont les pieces a remplacer, environ 10 ans",
     "site_prerequisites": "Une table autour de laquelle on s'assoit deja, et une prise. Convient en location, rien n'etant fixe au bati",
     "build_note": "film chauffant, thermostat et cablage sous une table existante",
@@ -25592,7 +25628,7 @@
     "build_skill": "Intermediate",
     "burden": 3,
     "build_note": "PV panel, heating element and a mass to store it in",
-    "efficiency_note": "radiates to whatever is near it, so more escapes to the room than from a source held against the body, but the stored heat arrives in the evening when it is wanted"
+    "efficiency_note": "more heat escapes to the room than from a source held against the body, but it arrives in the evening, when it is wanted"
    },
    "benchmark": false,
    "power": "Passive",
@@ -25662,7 +25698,7 @@
     "lifespan": "25 ans pour le panneau ; c'est l'element chauffant qui lache en premier",
     "site_prerequisites": "Un endroit ou le panneau recoit le soleil d'hiver, ce qui est la difficulte dans la saison ou l'on veut la chaufferette. Un balcon ou une fenetre au sud peuvent suffire pour 100 W",
     "build_note": "panneau photovoltaique, element chauffant et une masse pour stocker",
-    "efficiency_note": "rayonne vers tout ce qui l'entoure, donc davantage s'echappe vers la piece qu'avec une source tenue contre le corps, mais la chaleur stockee arrive le soir, au moment ou on la veut",
+    "efficiency_note": "davantage de chaleur part dans la pièce qu’avec une source tenue contre le corps, mais elle arrive le soir, quand on la veut",
     "choose_if": "vous avez des journées ensoleillées et voulez de la chaleur le soir sans feu, ni combustible, ni prise.",
     "desc_cut": [
      134,
@@ -25723,7 +25759,7 @@
    "embodied_carbon": "medium",
    "footprint": "medium",
    "dispatchability": "On-demand/controllable",
-   "site_prerequisites": "A plumbed supply and drain, and a socket. A countertop model needs neither and will run from a tap adapter, which is what makes the appliance route possible in a rented flat; it holds about half the load of a full-size machine",
+   "site_prerequisites": "A water supply, a drain and a socket. A countertop model holds about half as much and needs no plumbing: it fills from an adapter on the tap, so it suits a rented flat.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": null,
@@ -25752,7 +25788,7 @@
     "name": "Lave-vaisselle",
     "description": "Une machine qui fait recirculer une petite charge d'eau chaude dans des bras de lavage, si bien que les mêmes litres nettoient chaque pièce plusieurs fois avant d'être évacués. C'est cette recirculation qui lui fait battre le robinet. Une machine pleine grandeur en programme éco consomme 9 à 10 litres et environ 0,7 à 0,95 kWh par cycle, l'un comme l'autre mesurés selon un essai normalisé.",
     "lifespan": "10 à 13 ans, la pompe, le joint de porte et l'électronique étant les pannes habituelles ; c'est la disponibilité des pièces détachées qui fixe la limite pratique, pas la carrosserie",
-    "site_prerequisites": "Une arrivée d'eau, une évacuation et une prise. Un modèle posable ne demande ni l'une ni l'autre et fonctionne avec un adaptateur sur robinet, ce qui rend l'appareil envisageable en location ; il accueille environ la moitié de la charge d'une machine pleine grandeur",
+    "site_prerequisites": "Une arrivée d’eau, une évacuation et une prise. Un modèle posable contient environ moitié moins et se passe de plomberie : il se remplit par un adaptateur sur le robinet, ce qui convient en location.",
     "build_note": "acheté et raccordé, pas construit",
     "efficiency_note": "fait recirculer une seule charge d'eau sur tout le cycle : 9 à 10 litres nettoient ce qu'un évier demande 33 litres ou plus pour faire",
     "choose_if": "vous voulez le moins d’eau et d’effort par vaisselle.",
@@ -25803,7 +25839,7 @@
     "build_skill": "None",
     "burden": 0,
     "build_note": "nothing to build; two basins",
-    "efficiency_note": "water is reused only within a basin, so it takes several times a machine's charge for the same load, and the spread between a careful and a careless wash is large"
+    "efficiency_note": "the same load takes several times a machine’s water, and a careful wash uses far less than a careless one"
    },
    "benchmark": false,
    "power": "Passive",
@@ -25851,7 +25887,7 @@
     "lifespan": "Indéfinie ; deux bassines",
     "site_prerequisites": "Un évier ou deux bassines, et de l'eau chaude venue de quelque part. Rien n'est fixé au bâtiment, donc cela fonctionne partout",
     "build_note": "rien à construire ; deux bassines",
-    "efficiency_note": "l'eau n'est réutilisée qu'à l'intérieur d'une bassine : il faut donc plusieurs fois la charge d'une machine pour la même vaisselle, et l'écart entre un lavage soigneux et un lavage négligent est considérable",
+    "efficiency_note": "la même vaisselle prend plusieurs fois l’eau d’une machine, et un lavage soigneux en consomme bien moins qu’un lavage négligent",
     "choose_if": "vous n’avez pas de lave-vaisselle ou n’en voulez pas, et voulez l’eau de rinçage pour le jardin.",
     "desc_cut": [
      94,
@@ -25906,13 +25942,13 @@
    "daily_life": "way of living",
    "choose_if": "you live in a flat with nowhere to compost and want waste turned odourless in days.",
    "cost": "low",
-   "lifespan": "The larvae bin is the wearing part and the rest is joinery. The Boulogne-Billancourt build used a PLA bin that cracked at the folds inside the four months; the report's own recommendation is stainless steel, which would outlast the toilet around it",
+   "lifespan": "The larvae bin wears out first. In the one build measured, a PLA bin cracked within four months; its report recommends stainless steel.",
    "lifespan_band": "15 to 30 years",
    "renting": "movable",
    "embodied_carbon": "low",
    "footprint": "medium",
    "dispatchability": "Continuous process",
-   "site_prerequisites": "A room that stays above roughly 20 C, or the larvae go dormant and the bin stops working. The experiment saw exactly that in October. A separate container for the diverted urine, and somewhere for the finished substrate to go. No plumbing, no drain and no supply, but the bin sets the fixture's footprint rather than the pan: in the flat it ran, the bin's length decided where the toilet could be, and it ended up next to the kitchen",
+   "site_prerequisites": "A room that stays above about 20 °C, or the larvae go dormant. A container for the urine and a use for what the bin produces. No plumbing or drain, but the bin is long and decides where the toilet can go.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": null,
@@ -25968,8 +26004,8 @@
    "fr": {
     "name": "Toilettes vivantes (à séparation d'urine, traitées par les larves)",
     "description": "Des toilettes sèches qui séparent l’urine et laissent des larves de mouche manger les matières dans leur propre bac. En quelques jours plutôt qu’en plusieurs mois, les larves transforment les déchets en une matière fine et sans odeur. Elles conviennent à un appartement, où l’on ne peut pas composter, mais les larves ralentissent dans une pièce froide.",
-    "lifespan": "Le bac à larves est la pièce d'usure, le reste est de la menuiserie. La réalisation de Boulogne-Billancourt utilisait un bac en PLA qui s'est fissuré aux pliures en quatre mois ; le rapport recommande lui-même l'inox, qui survivrait à la toilette qui l'entoure",
-    "site_prerequisites": "Une pièce qui reste au-dessus de 20 C environ, sans quoi les larves entrent en dormance et le bac cesse de fonctionner : l'expérience l'a constaté dès octobre. Un récipient séparé pour l'urine détournée, et une destination pour le substrat fini. Ni plomberie, ni évacuation, ni alimentation, mais c'est le bac et non la cuvette qui fixe l'encombrement : dans l'appartement concerné, sa longueur a décidé de l'emplacement des toilettes, qui ont fini à côté de la cuisine",
+    "lifespan": "Le bac à larves s’use en premier. Dans la seule réalisation suivie, un bac en PLA s’est fissuré en quatre mois ; son rapport recommande l’inox.",
+    "site_prerequisites": "Une pièce qui reste au-dessus de 20 °C environ, sinon les larves entrent en dormance. Un récipient pour l’urine et un usage pour ce que le bac produit. Ni plomberie ni évacuation, mais le bac est long et décide de l’emplacement des toilettes.",
     "build_note": "deux boîtes opaques, un textile respirant, des tasseaux et de la sciure ; le tutoriel annonce 45 minutes et une dizaine d'euros pour le bac, larves non comprises",
     "regulation_fr": "Les toilettes sèches sont expressément autorisées (arrêté du 7 septembre 2009 modifié) mais doivent être déclarées au SPANC, et les sous-produits compostés sur la parcelle, sans rejet ni nuisance pour le voisinage. En appartement, cette dernière condition est toute la difficulté, et c'est précisément ce à quoi ce dispositif répond : la transformation a lieu dans le bac et non dans un tas à l'extérieur. Reste à savoir où part le substrat une fois mûr, et cela demeure le problème du foyer",
     "choose_if": "vous vivez en appartement sans endroit pour composter et voulez des déchets rendus inodores en quelques jours.",
@@ -26024,7 +26060,7 @@
     "build_skill": "Basic",
     "burden": 3,
     "build_note": "misters and tubing onto an enclosure that already exists; the tutorial's two-day estimate is almost entirely the insulated tank",
-    "efficiency_note": "The measured 2 to 5 litres a shower is below the recirculating row's own published figure, so on the numbers alone this would rank first. It does not, because that is one four-month installation against a manufacturer's claim, and neither is a test standard. The sub-function's basis places mist second and it stays there; if a measured comparison ever appears, this is the row to revisit"
+    "efficiency_note": "2 to 5 litres a shower, measured over four months in one home; ranked second because that is one home, against a maker’s figure for the first"
    },
    "benchmark": false,
    "power": "Passive",
@@ -26041,7 +26077,7 @@
    "embodied_carbon": "low",
    "footprint": "low",
    "dispatchability": "Continuous process",
-   "site_prerequisites": "A pressurised feed, because a mist needs pressure that a gravity tank will not give. A drain and a sloped floor or tray. Nothing structural is touched, so it goes into an existing enclosure",
+   "site_prerequisites": "Water under pressure (a raised tank is not enough for a mist), a drain, and a sloped floor or tray. It fits in an existing shower.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": null,
@@ -26116,9 +26152,9 @@
     "name": "Douche brumisante",
     "description": "Une douche qui mouille le corps d’une fine brume au lieu d’un jet, alimentée par un petit réservoir d’eau très chaude. La brume couvre la peau avec une fraction de l’eau : une douche complète prend 2 à 5 litres au lieu de 60 à 80, et bien moins d’énergie. Elle dure plus longtemps et finit froide quand le réservoir est vide.",
     "lifespan": "Les brumisateurs sont la pièce d'usure : ils s'entartrent en eau dure, se dévissent et coûtent très peu. Le ballon est un chauffe-eau et dure comme tel",
-    "site_prerequisites": "Une alimentation sous pression, car une brume exige une pression qu'un réservoir gravitaire ne donnera pas. Une évacuation et un sol en pente ou un receveur. Rien de structurel n'est touché : cela s'installe dans une cabine existante",
+    "site_prerequisites": "De l’eau sous pression (un réservoir en hauteur ne suffit pas pour une brume), une évacuation, et un sol en pente ou un receveur. Elle s’installe dans une douche existante.",
     "build_note": "des brumisateurs et des tuyaux sur une cabine qui existe déjà ; les deux jours annoncés par le tutoriel sont presque entièrement consacrés au ballon isolé",
-    "efficiency_note": "Les 2 à 5 litres mesurés par douche sont inférieurs au chiffre publié par la douche à recirculation : sur les seuls nombres, cette fiche serait première. Elle ne l'est pas, parce qu'il s'agit d'une installation unique suivie quatre mois face à une annonce de fabricant, et qu'aucune des deux n'est un essai normalisé. La base de la sous-fonction place la brumisation en deuxième et elle y reste ; si une comparaison mesurée paraît un jour, c'est cette fiche qu'il faudra revoir",
+    "efficiency_note": "2 à 5 litres par douche, mesurés pendant quatre mois dans un seul logement ; classée deuxième parce que c’est un seul logement, face à un chiffre de fabricant pour la première",
     "choose_if": "vous voulez la douche qui consomme le moins d’eau et d’énergie, pour peu d’argent.",
     "desc_cut": [
      119,
@@ -26164,13 +26200,13 @@
    "daily_life": "way of living",
    "choose_if": "you want to sleep warm, in the dark and quiet, in an unheated bedroom.",
    "cost": "low",
-   "lifespan": "Joinery, so it lasts as long as the furniture does. The one failure reported was the mattress rather than the bed: hemp wool compacted over a few weeks and had to be re-lofted",
+   "lifespan": "As long as furniture lasts. The one failure reported was the mattress: its hemp wool packed down in a few weeks and had to be fluffed up.",
    "lifespan_band": "30 years or more",
    "renting": "movable",
    "embodied_carbon": "low",
    "footprint": "medium",
    "dispatchability": "None",
-   "site_prerequisites": "Floor area for the alcove and enough headroom to sit up in it. Nothing is fixed to the building's structure, which is what puts it within reach of a tenant as well as an owner",
+   "site_prerequisites": "Floor space for the alcove and enough height to sit up in it. Nothing is fixed to the building, so a tenant can have one.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": null,
@@ -26219,8 +26255,8 @@
    "fr": {
     "name": "Lit-clos à rideau isolant",
     "description": "Un lit fermé comme une armoire, clos par un rideau par temps froid. Seul le petit volume autour du dormeur doit rester chaud, et sa propre chaleur y suffit, sans chauffage. La chambre peut rester fraîche toute la nuit, et le lit clos est aussi sombre et silencieux.",
-    "lifespan": "De la menuiserie : cela dure aussi longtemps que le meuble. La seule défaillance rapportée concerne le matelas et non le lit, la laine de chanvre s'étant tassée en quelques semaines et ayant dû être regonflée",
-    "site_prerequisites": "De la surface au sol pour l'alcôve et assez de hauteur pour s'y asseoir. Rien n'est fixé à la structure du bâtiment, ce qui le met à la portée d'un locataire autant que d'un propriétaire",
+    "lifespan": "Aussi longtemps qu’un meuble. La seule défaillance rapportée est celle du matelas : sa laine de chanvre s’est tassée en quelques semaines et il a fallu la regonfler.",
+    "site_prerequisites": "De la place au sol pour l’alcôve et assez de hauteur pour s’y asseoir. Rien n’est fixé au bâtiment : un locataire peut en avoir un.",
     "build_note": "un cadre et un rideau ; de la menuiserie, pas un système",
     "choose_if": "vous voulez dormir au chaud, dans le noir et le calme, dans une chambre non chauffée.",
     "desc_cut": [
@@ -26268,7 +26304,7 @@
    "embodied_carbon": "low",
    "footprint": "medium",
    "dispatchability": "None",
-   "site_prerequisites": "An accessible flat outdoor surface with clear sky to the south for most of the day, and a building prepared to allocate it. The second is the real prerequisite: the technical bar here is nearly nothing and the collective decision is the whole of the difficulty",
+   "site_prerequisites": "A flat outdoor surface people can reach, with open sky to the south most of the day, and a building that agrees to give it over. The agreement is the hard part.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": "shared-roof",
@@ -26297,7 +26333,7 @@
     "name": "Terrasse solaire partagée",
     "description": "Un toit ou une terrasse partagés dans un immeuble, réservés à des équipements solaires : cuiseur, four, séchoir. Chaque foyer y monte ses plats ou son linge et les laisse au soleil, sur des équipements que l’immeuble possède en commun. Les foyers sans espace extérieur ensoleillé ont un endroit où laisser des choses au soleil pendant des heures, et le coût des équipements est partagé par tout l’immeuble.",
     "lifespan": "Aussi longtemps que la terrasse. Ce qui s'y installe relève d'autres fiches et d'autres durées de vie",
-    "site_prerequisites": "Une surface extérieure plane et accessible, dégagée vers le sud une grande partie de la journée, et un immeuble disposé à l'attribuer. C'est le second point le vrai prérequis : la barrière technique est presque nulle et la décision collective fait toute la difficulté",
+    "site_prerequisites": "Une surface extérieure plane et accessible, dégagée au sud une grande partie de la journée, et un immeuble qui accepte de la céder à cet usage. L’accord est le plus difficile.",
     "build_note": "rien n'est construit : une surface est attribuée puis équipée",
     "regulation_fr": "Dans une copropriété, affecter une partie commune (un toit, une terrasse partagée) à des équipements relève d'une décision de l'assemblée générale, quelle que soit la technique et si modeste soit-elle. C'est ce vote, et non le matériel, qui constitue le vrai coût de cette solution",
     "choose_if": "vous vivez en immeuble et voulez un endroit ensoleillé pour des équipements solaires, au coût partagé.",
@@ -26462,7 +26498,7 @@
    "embodied_carbon": "low",
    "footprint": "high",
    "dispatchability": "None",
-   "site_prerequisites": "The lime, hemp and sand are brought in, so little depends on the site's own soil; what matters is a build season that ends at least two months before the first frost, and heating and ventilation through the first one to two years while the walls dry.",
+   "site_prerequisites": "Lime, hemp and sand are brought in, so the soil matters little. The build must end at least two months before the first frost, and the house be heated and aired for one to two years while the walls dry.",
    "new_build_only": true,
    "flat_feasible": false,
    "flat_blocker": "structure",
@@ -26497,7 +26533,7 @@
     "name": "Kerterre (petit bâtiment en chanvre et chaux)",
     "description": "Un petit bâtiment rond sculpté à la main avec du chanvre trempé dans la chaux, sans ossature ni coffrage. Il peut servir d’abri de jardin ou être l’une des petites constructions qui forment un foyer. Le mur monte à la main et se referme en toit, et la chaux durcit en séchant. Une kerterre de base fait environ 3 m de diamètre et coûte environ 500 € de matériaux. Les murs mettent un à deux ans à sécher.",
     "lifespan": "La plus ancienne kerterre, en Bretagne, a plus de 20 ans et ne présente ni fuite ni fissure signalée, bien qu’elle ne soit ni habitée ni entretenue (FAQ kerterre.org ; 18h39, 2020).",
-    "site_prerequisites": "La chaux, le chanvre et le sable sont apportés, le sol du terrain compte donc peu ; ce qui compte, c’est un chantier achevé au moins deux mois avant les premières gelées, puis chauffage et aération pendant les un à deux premières années, le temps que les murs sèchent.",
+    "site_prerequisites": "La chaux, le chanvre et le sable sont apportés : le sol compte peu. Le chantier doit finir au moins deux mois avant les premières gelées, puis la maison être chauffée et aérée un à deux ans, le temps que les murs sèchent.",
     "build_note": "chanvre trempé dans la chaux, sculpté à la main, sans ossature",
     "regulation_fr": "La taille décide de la formalité. Une construction de 5 m² ou moins d’emprise au sol et de surface de plancher n’en demande aucune (Code de l’urbanisme, art. R421-2) ; au-delà de 5 m² et jusqu’à 20 m², une déclaration préalable (art. R421-9) ; au-delà, un permis de construire (art. R*421-1). Le zonage du PLU de la commune s’applique toujours : hors zone constructible, un logement neuf est généralement refusé.",
     "choose_if": "vous voulez construire à la main de petites pièces ou un abri, à peu de frais, sans ossature ni moule.",
@@ -27315,7 +27351,7 @@
      "maker": "Low-tech Lab",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:Low-tech_Lab",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: an insulating skirt for a pot",
+     "line": "Background: the research behind pot skirts",
      "level": "hard",
      "draft": true
     }
@@ -27323,7 +27359,7 @@
    "tutorial_lines_fr": {
     "https://wiki.lowtechlab.org/wiki/Jupe_isolante_pour_casserole": "Fabrication complète : une jupe isolante pour casserole",
     "https://wiki.lowtechlab.org/wiki/Jupe_isolante_de_casserole_ou_bouilloire": "Fabrication complète : une jupe isolante pour casserole",
-    "https://wiki.lowtechlab.org/wiki/Jupe_isolante": "Fabrication complète : une jupe isolante pour casserole"
+    "https://wiki.lowtechlab.org/wiki/Jupe_isolante": "Pour comprendre : la recherche sur les jupes isolantes"
    },
    "tutorial_status": null,
    "sources": [
@@ -27579,7 +27615,7 @@
    "name": "Insulated cool box",
    "subfunction_id": "FN-10.1",
    "function_id": "FN-10",
-   "summary": "A well-insulated box that keeps already-cold food cold with ice or frozen packs. It makes no cold of its own: it carries it, from a freezer, a winter night or a shop. Its place in a low-tech home is the power cut: a fridge keeps food safe for about four hours without power, and a cool box with enough ice keeps it at 4 °C or below well beyond.",
+   "summary": "A well-insulated box that keeps already-cold food cold with ice or frozen packs. It makes no cold of its own: it carries it, from a freezer, a winter night or a shop. Its place in a low-tech home is the power cut: a closed fridge keeps food safe for up to four hours without power, and a cool box with enough ice keeps it at 4 °C or below well beyond.",
    "slug": "insulated-cool-box",
    "slug_fr": "glaciere-isolee",
    "inputs": [
@@ -27668,7 +27704,7 @@
    ],
    "fr": {
     "name": "Glacière isolée",
-    "description": "Une boîte bien isolée qui garde au froid des aliments déjà froids, avec de la glace ou des pains de glace. Elle ne produit pas de froid : elle le transporte, depuis un congélateur, une nuit d’hiver ou un magasin. Sa place dans une maison low-tech, c’est la coupure de courant : un réfrigérateur garde les aliments sûrs environ quatre heures sans électricité, une glacière assez chargée en glace les garde à 4 °C ou moins bien au-delà.",
+    "description": "Une boîte bien isolée qui garde au froid des aliments déjà froids, avec de la glace ou des pains de glace. Elle ne produit pas de froid : elle le transporte, depuis un congélateur, une nuit d’hiver ou un magasin. Sa place dans une maison low-tech, c’est la coupure de courant : un réfrigérateur fermé garde les aliments sûrs jusqu’à quatre heures sans électricité, une glacière assez chargée en glace les garde à 4 °C ou moins bien au-delà.",
     "lifespan": "Des décennies si le joint du couvercle est entretenu.",
     "site_prerequisites": "Une source de glace ou de pains de glace.",
     "build_note": "une boîte isolée, achetée ou construite",
@@ -27755,7 +27791,7 @@
      "maker": "yann",
      "maker_url": "https://wiki.lowtechlab.org/wiki/Utilisateur:Ygrekel",
      "site": "Low-tech Lab wiki",
-     "line": "Full build: a wood-fired pasteuriser",
+     "line": "Another design: a wood-fired pasteuriser for juice",
      "time": [
       1,
       "day"
@@ -27768,7 +27804,7 @@
     }
    ],
    "tutorial_lines_fr": {
-    "https://wiki.lowtechlab.org/wiki/Pasteurisateur_au_feu_de_bois": "Fabrication complète : un pasteurisateur au feu de bois"
+    "https://wiki.lowtechlab.org/wiki/Pasteurisateur_au_feu_de_bois": "Autre modèle : un pasteurisateur à jus au feu de bois"
    },
    "tutorial_status": null,
    "sources": [
@@ -28170,7 +28206,7 @@
    "embodied_carbon": "medium",
    "footprint": "medium",
    "dispatchability": "Continuous process",
-   "site_prerequisites": "A floor that can be raised or dug: in a screed, or between the joists of a timber floor. Easiest in a new build or when a floor is being redone anyway, and usually limited to the ground floor",
+   "site_prerequisites": "A floor that can be raised or dug, in a screed or between the joists of a timber floor. Easiest in a new build or when a floor is redone, and usually on the ground floor only.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": null,
@@ -28213,7 +28249,7 @@
     "name": "Plancher chauffant basse température",
     "description": "Des tuyaux en plastique posés en boucles dans ou sous le sol, où circule l’eau tiède d’une pompe à chaleur, d’une chaudière ou d’un capteur solaire. Tout le sol devient radiateur : sa surface est si grande qu’une eau à peine plus chaude que la pièce suffit à la chauffer. C’est l’émetteur qui se contente de l’eau la moins chaude, ce qui convient le mieux à une pompe à chaleur ou à un capteur solaire, et il laisse les murs libres.",
     "lifespan": "Aussi longtemps que le sol, où les tuyaux sont noyés ; ce sont le collecteur et ses vannes qu’on entretient",
-    "site_prerequisites": "Un sol qu’on peut rehausser ou creuser : dans une chape, ou entre les solives d’un plancher bois. Plus simple en construction neuve ou quand on refait un sol, et en général limité au rez-de-chaussée",
+    "site_prerequisites": "Un sol qu’on peut rehausser ou creuser, dans une chape ou entre les solives d’un plancher bois. Plus simple en construction neuve ou quand on refait un sol, et en général au rez-de-chaussée seulement.",
     "build_note": "des boucles de tuyau dans le sol et un collecteur ; la chape est le gros du travail",
     "efficiency_note": "la température d’eau la plus basse de tous les émetteurs, là où la source rend le mieux",
     "choose_if": "vous posez ou refaites un sol et voulez que la source de chaleur tourne à sa plus basse température.",
@@ -28343,7 +28379,7 @@
    "name": "Radiator reflector panels",
    "subfunction_id": "FN-02.3",
    "function_id": "FN-02",
-   "summary": "A sheet of reflective insulation cut to size and taped to the wall behind a radiator. It turns back the heat the radiator sends into the wall behind it, so less of it leaves through that wall. A cheap fix that fits in minutes and comes off when you leave, worth it only on an outside wall that has no insulation.",
+   "summary": "A sheet of reflective insulation cut to size and taped to the wall behind a radiator. It turns back the heat the radiator sends into the wall behind it, so less of it leaves through that wall. A cheap fix that fits in minutes and comes off when you leave, worth it only on an outside wall that has no insulation. In a test chamber, foil behind a radiator cut the room’s energy use by up to 6%.",
    "slug": "radiator-reflector-panels",
    "slug_fr": "panneaux-reflecteurs-pour-radiateur",
    "inputs": [],
@@ -28412,11 +28448,17 @@
      "tier": "B",
      "url": "https://www.smartenergygb.org/smart-living/smart-energy-tips/radiator-panels",
      "lang": null
+    },
+    {
+     "name": "D. J. Harris, Use of metallic foils as radiation barriers to reduce heat losses from buildings, Applied Energy 52(4), 1995 (abstract)",
+     "tier": "A",
+     "url": "https://ideas.repec.org/a/eee/appene/v52y1995i4p331-339.html",
+     "lang": null
     }
    ],
    "fr": {
     "name": "Panneaux réflecteurs pour radiateur",
-    "description": "Une feuille d’isolant réfléchissant coupée à la taille et collée au mur derrière un radiateur. Elle renvoie la chaleur que le radiateur envoie dans le mur derrière lui, et moins de chaleur s’échappe par ce mur. Une solution bon marché, posée en quelques minutes et retirée au départ, qui ne vaut la peine que sur un mur extérieur non isolé.",
+    "description": "Une feuille d’isolant réfléchissant coupée à la taille et collée au mur derrière un radiateur. Elle renvoie la chaleur que le radiateur envoie dans le mur derrière lui, et moins de chaleur s’échappe par ce mur. Une solution bon marché, posée en quelques minutes et retirée au départ, qui ne vaut la peine que sur un mur extérieur non isolé. Dans une chambre d’essai, une feuille réfléchissante derrière un radiateur a réduit la consommation de la pièce de 6 % au plus.",
     "lifespan": "Tant que la colle tient ; rien ne s’use",
     "site_prerequisites": "Un radiateur contre un mur extérieur non isolé. Inutile sur un mur isolé, ou entre deux pièces chauffées",
     "build_note": "coupé à la taille et collé derrière le radiateur",
@@ -28477,7 +28519,7 @@
    "embodied_carbon": "medium",
    "footprint": "low",
    "dispatchability": "Weather/time-dependent",
-   "site_prerequisites": "A sunny balcony railing, wall or flat roof, unshaded: partial shade can cut the output by more than half. A socket nearby, on its own (no multi-plug), and the landlord's or the building's agreement for anything fixed outside",
+   "site_prerequisites": "A sunny balcony rail, wall or flat roof: even partial shade can cut the output by more than half. A wall socket of its own, no extension block, and the owner’s or building’s agreement for anything fixed outside.",
    "new_build_only": false,
    "flat_feasible": true,
    "flat_blocker": null,
@@ -28506,7 +28548,7 @@
     "name": "Kit solaire de balcon à brancher",
     "description": "Un ou deux panneaux solaires sur un balcon, un mur ou un toit plat, avec un petit onduleur qui se branche sur une prise ordinaire. L’onduleur transforme le courant des panneaux en courant du logement et l’envoie par la prise : ce qui fonctionne dans la maison l’utilise d’abord, et prend moins au réseau. De l’électricité solaire sans toit ni électricien ; en Allemagne, un panneau de 400 W orienté au sud produit environ 280 kWh par an. Sans le réseau, il ne produit rien, donc rien pendant une coupure.",
     "lifespan": "Les panneaux plusieurs décennies ; le micro-onduleur est la pièce qui lâche en premier",
-    "site_prerequisites": "Une rambarde, un mur ou un toit plat ensoleillé, sans ombre : une ombre partielle peut diviser la production par plus de deux. Une prise à proximité, seule (pas de multiprise), et l’accord du propriétaire ou de la copropriété pour ce qui est fixé dehors",
+    "site_prerequisites": "Une rambarde, un mur ou un toit plat au soleil : même une ombre partielle peut diviser la production par plus de deux. Une prise murale pour lui seul, sans multiprise, et l’accord du propriétaire ou de la copropriété pour ce qui est fixé dehors.",
     "build_note": "s’achète en kit ; le fixer solidement à la rambarde est le vrai travail",
     "efficiency_note": "le courant sert dans le logement au moment où il est produit, sans batterie entre les deux",
     "regulation_fr": "En France, des panneaux qui alimentent seulement le logement se déclarent au gestionnaire du réseau (Enedis) en signant une convention d’autoconsommation sans injection (CACSI) avant la mise en service, avec un dispositif qui empêche le courant de repartir sur le réseau, sauf si la production reste toujours inférieure à la consommation. Des panneaux fixés au bâtiment demandent aussi une déclaration préalable en mairie. La page du gouvernement ne cite pas les kits à brancher.",

@@ -3,6 +3,7 @@
 // The pages' part of the catalogue; the system check's figures load with the builder
 // (vite.config.js, catalogueViews).
 import { upkeepLevel } from './tradeoffs.js'
+import { feedsTheWays } from './ways.js'
 import raw from 'virtual:catalogue-core'
 
 export const catalogue = raw
@@ -20,8 +21,14 @@ const groupBy = (arr, key) => {
   return out
 }
 export const subsByFunction = groupBy(raw.subfunctions, 'function_id')
-export const solsBySubfunction = groupBy(raw.solutions, 'subfunction_id')
-export const solsByFunction = groupBy(raw.solutions, 'function_id')
+// The ways to meet each need: without what only feeds them (ways.js).
+const FEEDERS = feedsTheWays(raw.solutions)
+const WAYS = raw.solutions.filter((s) => !FEEDERS.has(s.id))
+export const solsBySubfunction = groupBy(WAYS, 'subfunction_id')
+export const solsByFunction = groupBy(WAYS, 'function_id')
+// The options beside one solution, itself included; none for what only feeds them.
+export const feedsTheWaysOf = (sol) => FEEDERS.has(sol.id)
+export const waysBeside = (sol) => (FEEDERS.has(sol.id) ? [] : solsBySubfunction[sol.subfunction_id] || [])
 
 // IO producers and consumers, from the flat io_index.
 export const producersByIo = {}
@@ -304,9 +311,12 @@ export function tEnum(value, lang = CURRENT_LANG) {
 }
 
 // Chaining suggestions for the builder: dir 'out' gives solutions that consume `io`, dir 'in'
-// those that produce it. Tier 1 is the same function, a different sub-function; tier 2 a
-// different function; the same sub-function is excluded. Sorted by tier, then build rank.
-// Unfiltered: the caller applies visibleSolutions.
+// those that produce it. Tier 1 is the same function, tier 2 a different one. Sorted by tier, then
+// build rank. Unfiltered: the caller applies visibleSolutions.
+// The same sub-need used to be left out, as a rival. But what takes a resource is next in line for
+// it, wherever it is filed: the operator's network offered none of the boxes it feeds, a stove no
+// haybox (Eric, 2026-12-01). Only a circle is left out: each making what the other takes, with
+// neither passing on what it takes (a motor turning the generator that powers it).
 export function suggestChain({ io, dir, sourceSolId, excludeIds = [], placedIds = [] }) {
   const src = solById[sourceSolId]
   // A warned input is offered only to link a card the reader has already placed.
@@ -314,21 +324,18 @@ export function suggestChain({ io, dir, sourceSolId, excludeIds = [], placedIds 
   const pool = [...((dir === 'out' ? consumersByIo[io] : producersByIo[io]) || []), ...warned]
   const exclude = new Set([sourceSolId, ...excludeIds])
   const rank = (s) => s.ratings?.build ?? 9
-  // A card that takes and gives the same resource (a pot skirt on cooking heat, a battery on
-  // power) sits beside its suppliers in the same sub-need: there they are the answer, not rivals
-  // (a user's session, 2026-11-03: the skirt's cooking heat offered nothing).
-  const passThrough = !!src && src.inputs.some((i) => i.io === io) && src.outputs.some((o) => o.io === io)
-  const tier = (s) => {
-    if (src && s.function_id === src.function_id)
-      return s.subfunction_id === src.subfunction_id ? (passThrough ? 1 : 0) : 1 // 0 = same sub-fn (drop)
-    return 2
-  }
+  const has = (list, id) => list.some((i) => i.io === id)
+  const passesOn = (s) => s.inputs.some((i) => has(s.outputs, i.io))
+  const feeds = (a, b) => a.outputs.some((o) => has(b.inputs, o.io))
+  const circle = (s) => src && src.subfunction_id === s.subfunction_id
+    && feeds(src, s) && feeds(s, src) && !passesOn(src) && !passesOn(s)
+  const tier = (s) => (src && s.function_id === src.function_id ? 1 : 2)
   const seen = new Set()
   return pool
     .map((id) => solById[id])
     .filter((s) => s && !exclude.has(s.id))
     .filter((s) => (seen.has(s.id) ? false : seen.add(s.id)))
+    .filter((s) => !circle(s))
     .map((s) => ({ sol: s, tier: tier(s) }))
-    .filter((x) => x.tier !== 0)
     .sort((a, b) => a.tier - b.tier || rank(a.sol) - rank(b.sol))
 }

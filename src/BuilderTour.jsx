@@ -146,7 +146,7 @@ export default function BuilderTour() {
         <figcaption className="bt-cap">
           <span className="bt-n">{n}/4</span>
           <span className="bt-cap-text">{caption}</span>
-          <button type="button" className="bt-pause" aria-pressed={paused}
+          <button type="button" className="bt-pause"
                   onClick={() => setPaused((p) => !p)}>
             {paused ? T.play : T.pause}
           </button>

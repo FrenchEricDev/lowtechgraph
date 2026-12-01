@@ -37,6 +37,8 @@ import { tradeoffs, fitFacts } from '../src/tradeoffs.js'
 // same mark drawn by the same code. Decorative (aria-hidden) in both.
 import { needIconSvg } from '../src/illustrations/needIcons.js'
 import { siteCounts, ABOUT_STEPS, ABOUT_DIFFS } from '../src/siteCounts.js'
+import { feedsTheWays } from '../src/ways.js'
+import { HOME_SYSTEMS } from '../src/homeSystems.js'
 import { FEEDBACK_EMAIL } from '../src/platform.js'
 import { buildLlms } from './llms.mjs'
 import { pageMarkdown } from './to-markdown.mjs'
@@ -79,8 +81,11 @@ const COUNTS = siteCounts(cat)
 // alphabetical in the page's language, as in the app
 const subsOf = (fid, lang) => cat.subfunctions.filter((s) => s.function_id === fid)
   .sort((a, b) => tName(a, lang).localeCompare(tName(b, lang), lang, { sensitivity: 'base' }))
-const solsOfSub = (sid) => cat.solutions.filter((s) => s.subfunction_id === sid)
-const solsOfFn = (fid) => cat.solutions.filter((s) => s.function_id === fid)
+// The ways to meet each need, as the app counts them (ways.js).
+const FEEDERS = feedsTheWays(cat.solutions)
+const solsOfSub = (sid) => cat.solutions.filter((s) => s.subfunction_id === sid && !FEEDERS.has(s.id))
+const solsOfFn = (fid) => cat.solutions.filter((s) => s.function_id === fid && !FEEDERS.has(s.id))
+const waysBeside = (sol) => (FEEDERS.has(sol.id) ? [] : solsOfSub(sol.subfunction_id))
 
 // --- language helpers: mirror catalogue.js so pages read like the app --------
 const slugOf = (e, lang) => (lang === 'fr' ? e?.slug_fr : e?.slug) || e?.slug || ''
@@ -256,7 +261,7 @@ function badgeLine(sol) {
 // so the page says what the buckets are instead of claiming a comparison that has no set.
 function compareLine(sol) {
   const sub = subById[sol.subfunction_id]
-  const n = solsOfSub(sol.subfunction_id).length
+  const n = waysBeside(sol).length
   if (n <= 1 || !sub) return `<p class="pr-note">${esc(ui.solutionPage.factsRelativeNote)}</p>`
   // Matches the app's strip, which stopped carrying the three rank cells on 2026-08-27:
   // every one of those numbers is in the comparison table lower down, for every option
@@ -278,9 +283,9 @@ function compareLine(sol) {
 // as text rather than dots: a crawler or an LLM reads words. Site and rules notes are left to
 // each option's own page, where they are already printed in full.
 function comparisonBlock(sol, lang) {
-  const sibs = solsOfSub(sol.subfunction_id)
+  const sibs = waysBeside(sol)
   if (sibs.length <= 1) {
-    return `<h2>${esc(ui.ranking.headingSingle)}</h2><p>${esc(ui.ranking.onlyOption)}</p>`
+    return `<h2>${esc(ui.ranking.headingSingle)}</h2><p>${esc(FEEDERS.has(sol.id) ? ui.ranking.feedsWays : ui.ranking.onlyOption)}</p>`
   }
   const C = ui.comparison
   const Lx = (e, f) => L(e, f, lang)
@@ -541,20 +546,28 @@ function homeBody(lang) {
   for (const s of cat.solutions) for (const t of s.tutorials || []) if (t.site && !HOSTS.has(t.site)) by.set(t.site, (by.get(t.site) || 0) + 1)
   const top = [...by.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6)
     .map(([site]) => esc(site === 'Low-tech Lab wiki' ? 'Low-tech Lab' : site))
+  // The example homes, as the app shows them (F21-a, 2026-11-30), in the same order: the search, the tour,
+  // the goals and examples, the whole homes, why. The search form works before the app arrives: it opens
+  // the search page, which the app then fills.
+  const systems = HOME_SYSTEMS.map((id) => guides.find((g) => g.id === id)).filter(Boolean).map((g) =>
+    `<a class="home-system" href="${esc(pathOf('guide', g, lang))}"><div class="guide-thumb-reserve" aria-hidden="true"></div>`
+    + `<span class="door-title">${esc((g[lang] || g.en || {}).door)}</span> <span class="door-sub">${esc(fill(H.systemsCount, { n: (g.solutions || []).length }))}</span></a>`)
   return `
-    <div class="is-home">
+    <div class="view is-home">
     <h1 class="home-title">${esc(H.title)}</h1>
     <p class="home-tagline">${esc(H.tagline || H.intro)}</p>
-    <div class="home-start">
-      <section class="home-doors"><h2>${esc(H.startHeading)}</h2><div class="door-grid">${guides.map(door).join('')}</div><a class="link home-doors-all" href="${esc(pathOf('guides', null, lang))}">${esc(H.doorGuides)} →</a></section>
-      <section class="home-examples"><h2>${esc(H.examplesHeading)}</h2><div class="home-house-reserve" aria-hidden="true"></div></section>
-    </div>
-    </div>
-    <section class="home-sec"><h2>${esc(ui.siteTour.heading)}</h2>
+    <form class="home-search" role="search" aria-label="${esc(ui.notFound.searchLabel)}" action="${esc(segPath(lang, SEG[lang].search))}"><input type="search" name="q" placeholder="${esc(H.searchPlaceholder)}" aria-label="${esc(ui.app.searchOpenLabel)}"><button type="submit" class="btn">${esc(H.searchButton)}</button></form>
+    <section class="home-sec"><div class="home-sec-head"><h2>${esc(ui.siteTour.heading)}</h2></div>
       <ol class="sr-only">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<li>${esc(ui.siteTour['s' + n])}</li>`).join('')}</ol>
       <div class="home-frame home-tour-frame"><div class="st-reserve" aria-hidden="true"></div>
       <div class="st-actions">${[['needs', H.pathCompareGo, 'btn'], ['tree', H.pathFitGo, 'btn secondary'], ['people', H.pathTeachGo, 'btn secondary']]
         .map(([view, label, cls]) => `<a class="${cls}" href="${esc(pathOf(view, null, lang))}">${esc(label)}</a>`).join('')}</div></div></section>
+    <div class="home-start">
+      <section class="home-doors"><h2>${esc(H.startHeading)}</h2><div class="door-grid">${guides.map(door).join('')}</div><a class="link home-doors-all" href="${esc(pathOf('guides', null, lang))}">${esc(H.doorGuides)} →</a></section>
+      <section class="home-examples"><h2>${esc(H.examplesHeading)}</h2><div class="home-house-reserve" aria-hidden="true"></div></section>
+    </div>
+    ${systems.length ? `<section class="home-sec"><h2>${esc(H.systemsHeading)}</h2><p class="home-sec-lede">${esc(H.systemsLede)}</p><div class="home-systems">${systems.join('')}</div><a class="link home-doors-all" href="${esc(pathOf('guides', null, lang))}#homes">${esc(H.systemsAll)} →</a></section>` : ''}
+    </div>
     <section class="home-sec is-why"><h2>${esc(H.whyHeading)}</h2><p class="home-frame home-why">${esc(ui.why.lede.replace(/\.$/, ''))}… ${link(pathOf('why', null, lang), H.readMore)}</p></section>
     <div class="home-foot"><p class="home-sources">${esc(fill(H.sourcesBody, { names: '' })).replace(/\.$/, '')}${top.join(' · ')}.</p></div>`
 }
@@ -996,14 +1009,14 @@ function metaDesc(kind, entity, lang, own) {
   let extra = ''
   if (kind === 'function') {
     const subs = cat.subfunctions.filter((s) => s.function_id === entity.id).length
-    const count = cat.solutions.filter((s) => s.function_id === entity.id).length
+    const count = solsOfFn(entity.id).length
     extra = fill(P.descFunction, {
       name, subs, count,
       wordSub: plural(subs, P.wordSubOne, P.wordSubMany),
       wordOption: plural(count, P.wordOptionOne, P.wordOptionMany),
     })
   } else if (kind === 'subfunction') {
-    const count = cat.solutions.filter((s) => s.subfunction_id === entity.id).length
+    const count = solsOfSub(entity.id).length
     extra = fill(P.descSubfunction, {
       name, count,
       parent: tName(fnById[entity.function_id], lang),

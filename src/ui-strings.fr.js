@@ -815,6 +815,7 @@ export const fr = {
   ranking: {
     headingSingle: 'En bref',
     onlyOption: 'La seule option cataloguée pour ce besoin à ce jour, il n’y a donc rien à quoi la comparer.',
+    feedsWays: 'Ne suffit pas à répondre à ce besoin : les autres options s’y raccordent.',
     heading: 'Comment cette solution se compare-t-elle aux autres pour le même besoin ?',
     compareIntro: 'Une des {n} façons de répondre à ce besoin.',
     compareRelative: 'Le coût, le carbone, l’emprise et les classements sont relatifs aux autres solutions répondant au même besoin, pas absolus.',
@@ -1170,7 +1171,7 @@ export const fr = {
     families: { water: 'Eau', electricity: 'Électricité', heat: 'Chaleur', fuel: 'Combustible',
                 cooling: 'Rafraîchissement', hotwater: 'Eau chaude sanitaire',
                 cooking: 'Chaleur de cuisson', personal: 'Chaleur pour les personnes',
-                flue: 'Chaleur des fumées', reject: 'Eau de rejet' },
+                flue: 'Chaleur des fumées', reject: 'Eau de rejet', greywater: 'Eaux grises' },
     verdicts: {
       green: 'Devrait tenir',
       yellow: 'Limite',
@@ -1223,6 +1224,10 @@ export const fr = {
     householdNeed: 'Ce dont le foyer a besoin lui-même',
     spareLabel: 'Inutilisé',
     spareReads: '{low} à {high} {unit} inutilisés.',
+    greyMade: 'Votre système en produit {low} à {high} {unit} : l’eau des douches et des lavages en ressort en eaux grises.',
+    greyTreated: 'Dont {low} à {high} {unit} peuvent être traités pour resservir.',
+    greyUsed: 'Les chasses d’eau utilisent {low} à {high} {unit} d’eau déjà utilisée.',
+    greyUnmeasured: 'Nous n’avons pas de chiffre pour l’eau grise prélevée par : {names}.',
     showSources: 'Sources de ces calculs',
     hideSources: 'Masquer les sources',
     assumedIntro: 'Ce que nous avons suppose :',

@@ -93,18 +93,6 @@ const BASE = `
     <!-- ground -->
     <line class="dr-line fat" x1="30" y1="448" x2="812" y2="448"/>
     ${earth()}
-    <!-- dimensions -->
-    <line class="dr-line hair" x1="150" y1="504" x2="690" y2="504"/>
-    <line class="dr-line hair" x1="144" y1="498" x2="156" y2="510"/>
-    <line class="dr-line hair" x1="684" y1="498" x2="696" y2="510"/>
-    <line class="dr-line hair" x1="150" y1="452" x2="150" y2="510"/>
-    <line class="dr-line hair" x1="690" y1="452" x2="690" y2="510"/>
-    <text class="dr-num" x="420" y="500" text-anchor="middle">9.00</text>
-    <line class="dr-line hair" x1="86" y1="186" x2="86" y2="448"/>
-    <line class="dr-line hair" x1="80" y1="192" x2="92" y2="180"/>
-    <line class="dr-line hair" x1="80" y1="454" x2="92" y2="442"/>
-    <line class="dr-line hair" x1="82" y1="186" x2="146" y2="186"/>
-    <text class="dr-num" x="80" y="320" text-anchor="middle" transform="rotate(-90 80 320)">5.20</text>
     <!-- orientation -->
     <text class="dr-txt" x="112" y="474">N</text>
     <text class="dr-txt" x="722" y="474">S</text>
@@ -578,6 +566,7 @@ const KL = {
   shelf: () => `<path class="ov-line" d="M624,356 H670"/><path class="ov-line hair" d="M626,356 V362 L632,356 M668,356 V362 L662,356"/>`,
   router: () => `${KL.shelf()}
     <path class="ov-line" d="M627,348 h15 v8 h-15 z"/><path class="ov-line hair" d="M630,348 V340 M636,348 V340"/>
+    <path class="ov-line hair" d="M630,336 q3,-3 6,0 M627.5,333.5 q5.5,-5.5 11,0 M625,331 q8,-8 16,0"/>
     <circle class="ov-num" cx="632" cy="352" r="0.9"/><circle class="ov-num" cx="635" cy="352" r="0.9"/><circle class="ov-num" cx="638" cy="352" r="0.9"/>`,
   radio: () => `${KL.shelf()}
     <path class="ov-line" d="M646,344 h20 v12 h-20 z"/><circle class="ov-line hair" cx="652" cy="350" r="3.5"/>
@@ -1363,15 +1352,55 @@ const KZ2 = {
     <path class="ov-line" d="M150,410 h18 v18 h-18 z"/>
     <path class="ov-line hair" d="M168,419 H300 Q340,419 360,400 L440,330"/>
     ${arrow(240, 419, 1, 0, k * 0.6)}${arrow(430, 338, 1, -1, k * 0.6)}`,
-  // seven services, one drawing: a line arriving at the edge of the sheet, because what matters
-  // about a mains connection in a section is that it comes from somewhere else
-  mains: (k) => `
-    <path class="ov-line" d="M18,214 H150 M18,246 H150 M18,278 H150"/>
-    <path class="ov-line" d="M18,394 H92 V448 M18,426 H120"/>
-    <path class="ov-line hair" d="M40,206 h18 v16 h-18 z M40,238 h18 v16 h-18 z M40,270 h18 v16 h-18 z"/>
-    ${arrow(153, 214, 1, 0, k * 0.6)}${arrow(153, 246, 1, 0, k * 0.6)}${arrow(153, 278, 1, 0, k * 0.6)}
-    ${arrow(123, 426, 1, 0, k * 0.6)}
-    <path class="ov-dash" d="M26,180 V460"/>`,
+  // the public services, each as it reaches the house (Eric, 2026-12-01: one drawing for all seven,
+  // lines at the edge of the sheet, told a reader nothing). Under the ground and under the footing,
+  // at depths of their own, so a system's sheet can hold them together.
+  power: (k) => `
+    <path class="ov-line" d="M30,486 H131 V412"/>${arrow(96, 486, 1, 0, k)}
+    <path class="ov-line" d="M118,382 h30 v30 h-30 z"/><path class="ov-line hair" d="M135,386 l-5,11 h6 l-5,11"/>
+    <path class="ov-line" d="M131,382 V272 H150"/><path class="ov-hide" d="M150,272 H168"/>
+    <path class="ov-line" d="M169,256 h26 v32 h-26 z"/>
+    <path class="ov-line hair" d="M174,262 v8 M179,262 v8 M184,262 v8 M189,262 v8 M174,275 v8 M179,275 v8 M184,275 v8 M189,275 v8"/>
+    ${arrow(131, 330, 0, -1, k)}`,
+  fibre: (k) => `
+    <path class="ov-line" d="M30,480 H139 V232 H150"/>${arrow(96, 480, 1, 0, k)}${arrow(139, 400, 0, -1, k)}
+    <path class="ov-hide" d="M150,232 H168"/><path class="ov-line" d="M168,232 H174"/>
+    <path class="ov-line" d="M174,226 h24 v12 h-24 z"/>
+    <circle class="ov-num" cx="179" cy="232" r="1"/><circle class="ov-num" cx="184" cy="232" r="1"/><circle class="ov-num" cx="189" cy="232" r="1"/>
+    <circle class="ov-num" cx="186" cy="221" r="1.6"/>
+    <path class="ov-line hair" d="M180,216 q6,-6 12,0 M175,211 q11,-11 22,0 M170,206 q16,-16 32,0"/>`,
+  water: (k) => `
+    <path class="ov-line" d="M30,492 H184 V424"/>${arrow(96, 492, 1, 0, k)}
+    <path class="ov-line hair" d="M178,440 l12,-8 v8 l-12,-8 z"/>
+    <circle class="ov-line" cx="184" cy="414" r="10"/><path class="ov-line hair" d="M184,414 l5,-5 M177,414 h2 M189,414 h2 M184,407 v2"/>
+    <path class="ov-line" d="M184,404 V389 H222 V377"/>${arrow(222, 371, 0, -1, k * 0.8)}`,
+  gas: (k) => `
+    <path class="ov-line" d="M30,498 H124 V448"/>${arrow(96, 498, 1, 0, k)}
+    <path class="ov-line" d="M104,414 h24 v34 h-24 z"/>
+    <path class="ov-line hair" d="M116,422 q-8,9 -3,16 q3,4 6,0 q5,-6 -3,-16 z"/>
+    <path class="ov-line" d="M128,431 H150"/><path class="ov-hide" d="M150,431 H168"/><path class="ov-line" d="M168,431 H281 V381"/>
+    ${arrow(144, 431, 1, 0, k)}
+    <path class="ov-line hair" d="M274,374 q-4,-6 0,-11 q4,5 0,11 M281,374 q-4,-6 0,-11 q4,5 0,11 M288,374 q-4,-6 0,-11 q4,5 0,11"/>`,
+  // the drain, falling all the way: gravity does most of it
+  sewer: (k) => `
+    <path class="ov-line" d="M212,402 V476 L30,484 M220,402 V484 L30,492"/>
+    <path class="ov-line" d="M74,448 V482 M98,448 V481"/><path class="ov-line" d="M70,446 h32"/>
+    ${arrow(216, 440, 0, 1, k)}${arrow(44, 487.5, -1, 0.04, k)}`,
+  bins: () => `
+    <path class="ov-tint" d="M32,398 L35,446 H57 L60,398 Z"/><path class="ov-line" d="M32,398 L35,446 H57 L60,398 Z"/>
+    <path class="ov-line" d="M29,398 Q46,386 63,398 Z"/><circle class="ov-line" cx="55" cy="443" r="5"/>
+    <path class="ov-line" d="M70,398 L73,446 H95 L98,398 Z"/><path class="ov-line" d="M67,398 Q84,386 101,398 Z"/>
+    <circle class="ov-line" cx="93" cy="443" r="5"/>`,
+  // the operator's side, in the three ways it reaches a house: a buried line, a mobile mast, a satellite
+  network: (k) => `
+    <path class="ov-line" d="M30,480 H139 V438"/>${arrow(96, 480, 1, 0, k)}
+    <path class="ov-line" d="M130,418 h20 v20 h-20 z"/>
+    <path class="ov-line" d="M50,448 L60,290 L70,448 M60,290 V276"/><path class="ov-line hair" d="M52.5,408 H67.5 M55,369 H65 M57.5,330 H62.5 M51,440 L67.5,408 M53,401 L65,369 M56,362 L62.5,330"/>
+    <circle class="ov-num" cx="60" cy="273" r="2.4"/>
+    <path class="ov-line hair" d="M68,264 q8,9 0,18 M76,257 q14,16 0,32 M84,250 q20,23 0,46"/>
+    <path class="ov-line hair" d="M52,264 q-8,9 0,18 M44,257 q-14,16 0,32"/>
+    <g transform="translate(84,74) rotate(45)"><path class="ov-line" d="M-6,-6 h12 v12 h-12 z"/><path class="ov-line hair" d="M-4,-28 h8 v19 h-8 z M-4,9 h8 v19 h-8 z M-4,-18.5 h8 M-4,18.5 h8 M6,0 h5"/>
+    <path class="ov-line hair" d="M16,-8 q6,8 0,16 M24,-13 q9,13 0,26 M32,-18 q12,18 0,36"/></g>`,
   // the tanker that empties the tank every few years: the one part of an on-site treatment that
   // leaves the site, and the reason a septic tank is not maintenance-free
   tanker: (k) => `
@@ -1382,15 +1411,20 @@ const KZ2 = {
     <circle class="ov-line hair" cx="614" cy="404" r="5"/><circle class="ov-line hair" cx="648" cy="404" r="5"/>
     <path class="ov-line hair" d="M596,376 h-10 v20 h14"/>
     ${arrow(700, 430, -1, -1, k * 0.6)}`,
-  // a mast on the north slope with what hangs off it: a small antenna for the mesh, a dish for
-  // the satellite. What matters in a section is the height and the clear line out.
+  // a mast on the north slope and its antenna: what matters is the height and the clear line out
   mast: (k) => `
     <path class="ov-line" d="M240,140 V40"/>
     <path class="ov-line hair" d="M240,140 L216,158 M240,140 L264,158"/>
     <path class="ov-line" d="M232,52 h16 M234,64 h12 M236,76 h8"/>
-    <path class="ov-line" d="M258,86 q14,-14 0,-28"/><path class="ov-line hair" d="M258,72 h-12"/>
-    <path class="ov-dash" d="M268,60 H420 M268,80 L420,140"/>
-    ${arrow(424, 60, 1, 0, k * 0.6)}${arrow(424, 141, 1, 0.4, k * 0.6)}`,
+    <path class="ov-line hair" d="M254,48 q10,10 0,20 M263,42 q16,16 0,32 M272,36 q22,22 0,44"/>
+    <path class="ov-line hair" d="M226,48 q-10,10 0,20 M217,42 q-16,16 0,32 M208,36 q-22,22 0,44"/>`,
+  // a dish on the roof with a clear line to the satellite
+  dish: () => `
+    <path class="ov-line" d="M250,137 V118"/><path class="ov-line hair" d="M240,141 L250,126 L262,132"/>
+    <path class="ov-line" d="M238,128 Q234,102 262,100 Z"/><path class="ov-line hair" d="M250,114 L240,104"/><circle class="ov-num" cx="239" cy="103" r="2"/>
+    <path class="ov-line hair" d="M226,100 q4,-10 14,-12 M217,96 q6,-17 23,-18 M208,92 q8,-23 32,-24"/>
+    <g transform="translate(120,62) rotate(14)"><path class="ov-line" d="M-6,-6 h12 v12 h-12 z"/><path class="ov-line hair" d="M-4,-28 h8 v19 h-8 z M-4,9 h8 v19 h-8 z M-4,-18.5 h8 M-4,18.5 h8 M6,0 h5"/>
+    <path class="ov-line hair" d="M16,-8 q6,8 0,16 M24,-13 q9,13 0,26 M32,-18 q12,18 0,36"/></g>`,
   /* ---- heating the person, not the room ------------------------------------------------- */
   // the oldest of them: water that has already been heated for something else, in a cover,
   // against the body
@@ -2780,12 +2814,42 @@ export const PLATES = [
     draw: (t) => annotated(t, { obj: KZ2.chimney, label: ['SOLAR CHIMNEY', 'CHEMINÉE SOLAIRE', 458, 252], notes: [] }),
   },
   {
-    id: 'SOL-079', members: ['SOL-112', 'SOL-195', 'SOL-196', 'SOL-197', 'SOL-217', 'SOL-256'], fnEn: 'Power & energy supply', fnFr: 'Production et fourniture d’énergie', en: 'Mains electricity', fr: 'Électricité du réseau', ...XE,
-    // SEVEN CONNECTIONS, ONE DRAWING, and that is the honest way to draw them: what matters
-    // about a mains supply in a section is that it comes from somewhere else and arrives at the
-    // edge of the sheet. Power, water, gas, fibre, sewer, collection -- the line is the same.
-    site: () => KZ2.mains(6),
-    draw: (t) => annotated(t, { obj: KZ2.mains, label: ['THE MAINS, AT THE SHEET EDGE', 'LES RÉSEAUX, EN LIMITE DE FEUILLE', 250, 204, 'start', [154, 213]], notes: [] }),
+    id: 'SOL-079', fnEn: 'Power & energy supply', fnFr: 'Production et fourniture d’énergie', en: 'Mains electricity', fr: 'Électricité du réseau', ...XE, zone: [18, 240, 190, 270],
+    site: () => KZ2.power(6),
+    draw: (t) => annotated(t, { obj: KZ2.power, label: ['BURIED CABLE', 'CÂBLE ENTERRÉ', 34, 504], notes: [
+      { x: 112, y: 400, en: 'METER', fr: 'COMPTEUR', a: 'end' }] }),
+  },
+  {
+    id: 'SOL-112', fnEn: 'Connectivity & communication', fnFr: 'Connectivité et communication', en: 'Fixed broadband / fibre connection', fr: 'Raccordement fibre ou haut débit fixe', ...XE, zone: [18, 240, 190, 270],
+    site: () => KZ2.fibre(6),
+    draw: (t) => annotated(t, { obj: KZ2.fibre, label: ['FIBRE OR CABLE', 'FIBRE OU CÂBLE', 34, 498], notes: [
+      { x: 206, y: 236, en: 'BOX', fr: 'BOX' }] }),
+  },
+  {
+    id: 'SOL-195', fnEn: 'Water supply and hot water', fnFr: 'Eau et eau chaude', en: 'Mains water', fr: 'Eau du réseau', ...XE, zone: [18, 350, 292, 162],
+    site: () => KZ2.water(6),
+    draw: (t) => annotated(t, { obj: KZ2.water, label: ['WATER MAIN', 'RÉSEAU D’EAU', 34, 508], notes: [] }),
+  },
+  {
+    id: 'SOL-196', fnEn: 'Water supply and hot water', fnFr: 'Eau et eau chaude', en: 'Mains sewer', fr: 'Tout-à-l’égout', ...XE, zone: [18, 350, 292, 162],
+    site: () => KZ2.sewer(6),
+    draw: (t) => annotated(t, { obj: KZ2.sewer, label: ['PUBLIC SEWER', 'ÉGOUT PUBLIC', 34, 508], notes: [] }),
+  },
+  {
+    id: 'SOL-197', fnEn: 'Power & energy supply', fnFr: 'Production et fourniture d’énergie', en: 'Mains gas', fr: 'Gaz de ville', ...XE, zone: [18, 350, 292, 162],
+    site: () => KZ2.gas(6),
+    draw: (t) => annotated(t, { obj: KZ2.gas, label: ['GAS MAIN', 'GAZ', 34, 490], notes: [] }),
+  },
+  {
+    id: 'SOL-217', fnEn: 'Water supply and hot water', fnFr: 'Eau et eau chaude', en: 'Kerbside waste collection', fr: 'Collecte des déchets', ...XE, zone: [18, 350, 150, 110],
+    site: () => KZ2.bins(),
+    draw: (t) => annotated(t, { obj: KZ2.bins, label: ['WHEELED BINS', 'BACS ROULANTS', 34, 374], notes: [] }),
+  },
+  {
+    id: 'SOL-256', fnEn: 'Connectivity & communication', fnFr: 'Connectivité et communication', en: 'Operator’s network', fr: 'Réseau d’un opérateur', ...XE, zone: [18, 30, 150, 470],
+    site: () => KZ2.network(6),
+    draw: (t) => annotated(t, { obj: KZ2.network, label: ['FIXED LINE', 'LIGNE FIXE', 34, 498], notes: [
+      { x: 34, y: 238, en: 'MOBILE MAST', fr: 'ANTENNE-RELAIS' }, { x: 122, y: 58, en: 'SATELLITE', fr: 'SATELLITE' }] }),
   },
   {
     id: 'SOL-073', fnEn: 'Blackwater / sewage management', fnFr: 'Gestion des eaux noires et de l’assainissement', en: 'Periodic sludge pump-out', fr: 'Vidange périodique des boues', zone: [560, 360, 252, 140], crop: [560, 350, 256, 160],
@@ -2796,12 +2860,15 @@ export const PLATES = [
     draw: (t) => annotated(t, { obj: KZ2.tanker, label: ['SLUDGE PUMP-OUT', 'VIDANGE DES BOUES', 658, 426, 'end'], notes: [] }),
   },
   {
-    id: 'SOL-140', members: ['SOL-172'], fnEn: 'Connectivity & communication', fnFr: 'Connectivité et communication', en: 'Local mesh / long-range radio network (LoRa)', fr: 'Réseau radio maillé longue portée (LoRa)', zone: [180, 26, 280, 180], crop: [170, 26, 300, 200],
-    // A mast on the north slope and what hangs off it: a small antenna for the mesh, a dish for
-    // the satellite. In a section the useful facts are the height and the clear line out -- both
-    // of them are about where it is, not what it is.
+    id: 'SOL-140', fnEn: 'Connectivity & communication', fnFr: 'Connectivité et communication', en: 'Local mesh / long-range radio network (LoRa)', fr: 'Réseau radio maillé longue portée (LoRa)', zone: [180, 26, 280, 180], crop: [170, 26, 300, 200],
+    // A mast on the north slope and the waves around its antenna.
     site: () => KZ2.mast(6),
     draw: (t) => annotated(t, { obj: KZ2.mast, label: ['MAST AND ANTENNA', 'MÂT ET ANTENNE', 212, 112, 'end', [239, 100]], notes: [] }),
+  },
+  {
+    id: 'SOL-172', fnEn: 'Connectivity & communication', fnFr: 'Connectivité et communication', en: 'Satellite internet terminal', fr: 'Terminal internet satellite', zone: [100, 26, 260, 180], crop: [80, 26, 280, 180],
+    site: () => KZ2.dish(),
+    draw: (t) => annotated(t, { obj: KZ2.dish, label: ['DISH', 'PARABOLE', 272, 84, 'start', [262, 100]], notes: [{ x: 108, y: 112, en: 'SATELLITE', fr: 'SATELLITE' }] }),
   },
   {
     id: 'SOL-224', fnEn: 'Thermal comfort', fnFr: 'Confort thermique', en: 'Hot water bottle', fr: 'Bouillotte', ...XB,

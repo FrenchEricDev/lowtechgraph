@@ -244,7 +244,7 @@ const isNarrow = () => typeof window !== 'undefined' && !!window.matchMedia && w
 
 export default function Comparison({ sol, go, filters }) {
   const C = ui.comparison
-  const sibs = cat.solsBySubfunction[sol.subfunction_id] || []
+  const sibs = cat.waysBeside(sol)
   const [showHidden, setShowHidden] = useState(false)
   // On a phone the two halves are two tabs, one shown at a time in the same place (Eric,
   // 2026-11-19: stacked, the others ran several screens under this solution's card). A wide
@@ -259,7 +259,7 @@ export default function Comparison({ sol, go, filters }) {
     return (
       <section className="cmp-block" id="ranking">
         <h2>{ui.ranking.headingSingle}</h2>
-        <p className="muted small">{ui.ranking.onlyOption}</p>
+        <p className="muted small">{cat.feedsTheWaysOf(sol) ? ui.ranking.feedsWays : ui.ranking.onlyOption}</p>
         <div className="cmp-single"><OptionCard sol={sol} self go={go} filters={filters} /></div>
       </section>
     )

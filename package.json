@@ -18,7 +18,8 @@
     "qa:host": "node scripts/qa-host.mjs",
     "qa:markdown": "node scripts/qa-markdown.mjs",
     "qa:resilience": "node scripts/qa-resilience.mjs",
-    "qa:journeys": "node scripts/qa-journeys.mjs"
+    "qa:journeys": "node scripts/qa-journeys.mjs",
+    "qa:a11y": "node scripts/qa-a11y.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^12.11.3",

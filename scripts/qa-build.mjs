@@ -314,6 +314,32 @@ for (const required of ['/catalogue.json', '/sitemap.xml', '/robots.txt', '/llms
   }
 }
 
+// --- the static home page follows the app's (F21-a, 2026-11-30) -------------------------------
+// Its headings are the app's, in the app's order, and the same example homes: the app was reshaped on
+// 2026-11-28 and the page search engines get kept the old one for two days. Read from App.jsx's Home.
+// Not checked: the wording under each heading, or the layout.
+{
+  const src = fs.readFileSync(path.join(ROOT, 'src/App.jsx'), 'utf8')
+  const home = src.slice(src.indexOf('function Home({'), src.indexOf('function IndexSwitch'))
+  const keys = [...home.matchAll(/<h2[^>]*>\{(H\.\w+|ui\.siteTour\.heading)\}/g)].map((m) => m[1])
+  if (keys.length < 5) fail('static home', `found only ${keys.length} headings in App.jsx's Home: the check reads nothing`)
+  const { HOME_SYSTEMS } = await import('../src/homeSystems.js')
+  for (const lang of LANGS) {
+    const mod = lang === 'en' ? (await import('../src/ui-strings.js')).default : (await import('../src/ui-strings.fr.js')).fr
+    const want = keys.map((k) => (k.startsWith('H.') ? mod.home[k.slice(2)] : mod.siteTour.heading))
+    const page = fs.readFileSync(path.join(DIST, `${lang}.html`), 'utf8')
+    const body = page.slice(page.indexOf('is-home"'))
+    const got = [...body.matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map((m) => m[1].replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&'))
+    if (JSON.stringify(got.slice(0, want.length)) !== JSON.stringify(want)) {
+      fail('static home', `${lang}: headings ${JSON.stringify(got.slice(0, want.length))}, the app has ${JSON.stringify(want)}`)
+    }
+    for (const id of HOME_SYSTEMS) {
+      const g = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/guides', id, 'guide.json'), 'utf8'))
+      if (!body.includes(`href="${segPath(lang, SEG[lang].guide, g.slug[lang])}"`)) fail('static home', `${lang}: no link to ${id}`)
+    }
+  }
+}
+
 // --- report ------------------------------------------------------------------
 const total = [...problems.values()].reduce((n, l) => n + l.length, 0)
 if (!total) {
@@ -321,7 +347,7 @@ if (!total) {
     + `${pagesExpected} entity pages -- OK`)
   console.log('  checked: every internal link resolves to a built file, every catalogue')
   console.log('  entity has a page in both languages, og:image exists, the published')
-  console.log('  catalogue.json matches the bundled one.')
+  console.log('  catalogue.json matches the bundled one, the static home page follows the app.')
   console.log('  NOT checked: anything that needs the app running. Tree round-trip, the')
   console.log('  language toggle and the share table are behaviour, checked in a browser.')
   process.exit(0)

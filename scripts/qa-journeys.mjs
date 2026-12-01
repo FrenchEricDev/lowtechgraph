@@ -112,6 +112,23 @@ await journey('search, open a solution, add it to My system', ['desktop', 'phone
   await page.getByRole('group', { name: 'Rainwater harvesting and storage' }).waitFor()
 })
 
+// A card offers what takes its output, even filed under the same sub-need (Eric, 2026-12-01: the
+// operator's network offered none of the boxes it feeds, and a stove no haybox).
+await journey('a card offers what its output feeds', ['desktop', 'phone'], async (page) => {
+  for (const [slug, wanted] of [['operator-network', ['cellular-router', 'fixed-broadband-fibre-connection', 'satellite-internet-terminal']], ['wood-cookstove', ['haybox-retained-heat-cooker']]]) {
+    const s = sol(slug)
+    const to = wanted.map(sol)
+    must(s && to.every(Boolean), 'a slug moved: ' + slug)
+    await page.goto(BASE + treeLink([s.id], []))
+    await page.reload()
+    await dismissIntro(page)
+    const io = feeds(s, to[0])
+    const name = s.outputs.find((o) => o.io === io).name
+    await page.locator('.tio.out').filter({ hasText: name }).first().click()
+    for (const t of to) must((await page.locator('.picker-item').filter({ hasText: t.name }).count()) >= 1, `${s.name} does not offer ${t.name}`)
+  }
+})
+
 await journey('connecting mode: add and link from a solution page', ['desktop'], async (page) => {
   await page.goto(BASE + '/en/solution/bio-sand-filter')
   await page.getByRole('button', { name: 'Add to my system' }).first().click()
@@ -193,22 +210,46 @@ await journey('the home page tour: hide it, keep its three ways, show it again',
   await frame.locator('.st').waitFor()
 })
 
-await journey('swipe the home page drawings on a phone', ['touch'], async (page) => {
+// Real touch input through Chromium, landing on the drawing itself. The first version (2026-11-30)
+// dispatched made-up events on the carousel's frame and passed while no finger could swipe: the
+// drawing under the finger was redrawn at the first touch and the rest of the touch was lost.
+await journey('swipe the home page drawings on a phone', ['touch'], async (page, ctx) => {
+  const cdp = await ctx.newCDPSession(page)
+  const swipe = async (sel, dx, dy = 0) => {
+    const r = await page.locator(sel).first().boundingBox()
+    const x = r.x + r.width / 2, y = r.y + r.height / 3
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+    for (let k = 1; k <= 8; k++) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + dx * k / 8, y: y + dy * k / 8 }] })
+      await page.waitForTimeout(20)
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await page.waitForTimeout(400)
+  }
+  const lit = (sel, test) => page.evaluate(([sel, test]) => [...globalThis.document.querySelectorAll(sel)]
+    .findIndex((d) => (test === 'aria' ? d.hasAttribute('aria-current') : d.classList.contains('is-on'))), [sel, test])
+  const drawing = '.home-slide.is-on .home-drawing'
   await page.goto(BASE + '/en')
-  const on = () => page.evaluate(() => [...globalThis.document.querySelectorAll('.home-dot')].findIndex((d) => d.hasAttribute('aria-current')))
-  await page.locator('.home-carousel .home-slide.is-on').waitFor()
-  const swipe = (sel, dx) => page.evaluate(([sel, dx]) => {
-    const el = globalThis.document.querySelector(sel)
-    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2
-    const t = (cx) => new globalThis.Touch({ identifier: 1, target: el, clientX: cx, clientY: y })
-    el.dispatchEvent(new globalThis.TouchEvent('touchstart', { bubbles: true, touches: [t(x)], changedTouches: [t(x)] }))
-    el.dispatchEvent(new globalThis.TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [t(x + dx)] }))
-  }, [sel, dx])
-  const first = await on()
-  await swipe('.home-carousel', -150)
-  must((await on()) === first + 1, 'a left swipe did not show the next drawing')
-  await swipe('.home-carousel', 150)
-  must((await on()) === first, 'a right swipe did not go back')
+  await page.locator(drawing).evaluate((e) => e.scrollIntoView({ block: 'center' }))
+  await page.waitForTimeout(400)
+  const at = () => lit('.home-dot', 'aria')
+  must((await at()) === 0, 'the carousel does not start on its first drawing')
+  await swipe(drawing, -150)
+  must((await at()) === 1, 'a left swipe did not show the next drawing')
+  await swipe(drawing, -120, 90)
+  must((await at()) === 2, 'a slanted left swipe did not show the next drawing')
+  await swipe(drawing, 150)
+  must((await at()) === 1, 'a right swipe did not go back')
+  const top = await page.evaluate(() => globalThis.scrollY)
+  await swipe(drawing, 0, -120)
+  must((await page.evaluate(() => globalThis.scrollY)) > top, 'a vertical drag did not scroll the page')
+  must((await at()) === 1, 'a vertical drag changed the drawing')
+  must(new URL(page.url()).pathname === '/en', 'a swipe opened the solution')
+  await page.locator('.st').evaluate((e) => e.scrollIntoView({ block: 'center' }))
+  await page.waitForTimeout(600)
+  const scene = await lit('.st-dot', 'on')
+  await swipe('.st', -150)
+  must((await lit('.st-dot', 'on')) === scene + 1, 'a left swipe did not move the tour on')
 })
 
 await journey('the language switch keeps the page', ['desktop', 'phone'], async (page, ctx, size) => {

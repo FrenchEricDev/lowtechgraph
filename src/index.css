@@ -411,7 +411,10 @@ a { color: var(--accent-ink); }
 }
 #prerender h1:not(.home-title) { font-size: var(--t-xl); line-height: var(--lh-tight); letter-spacing: var(--ls-display); margin: var(--s-3) 0 var(--s-2); }
 #prerender h2 { font-size: var(--t-lg); margin: var(--s-6) 0 var(--s-3); }
-#prerender .home-doors h2 { margin-top: 0; }
+#prerender .home-doors h2, #prerender .home-examples h2 { margin-top: 0; }
+#prerender .home-sec-head h2 { margin: 0; }
+/* The room the app's hide/show icon takes beside the heading, so nothing moves when the app arrives. */
+#prerender .home-sec-head { min-height: 38px; }
 #prerender .is-home { padding-top: var(--s-2); }
 /* As the app's .crumbs: muted, not dimmed by opacity (B5), the same size, margin and leading. */
 #prerender .pr-long { margin: 0 0 var(--s-3); font-size: var(--t-sm); color: var(--muted); }

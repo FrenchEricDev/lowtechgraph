@@ -1,4 +1,19 @@
 {
+ "SOL-017": {
+  "photo": {
+   "alt": {
+    "en": "Straw packed between timber posts, with the lower part of the wall plastered in clay",
+    "fr": "De la paille serrée entre des poteaux de bois, le bas du mur enduit de terre"
+   },
+   "author": "Trociny-atakujo",
+   "h": 834,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Straw_bale_wall.JPG",
+   "src": "/photos/sol-017.jpg",
+   "w": 960
+  }
+ },
  "SOL-020": {
   "photo": {
    "alt": {
@@ -11,6 +26,66 @@
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Insulating_attic_(49525467656).jpg",
    "src": "/photos/sol-020.jpg",
+   "w": 960
+  }
+ },
+ "SOL-021": {
+  "photo": {
+   "alt": {
+    "en": "Insulation boards being fixed over the outside wall of a block of flats",
+    "fr": "Des panneaux isolants posés sur la façade d’un immeuble"
+   },
+   "author": "Cjp24",
+   "h": 720,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Insulation_boards_on_a_building_facade.jpg",
+   "src": "/photos/sol-021.jpg",
+   "w": 960
+  }
+ },
+ "SOL-025": {
+  "photo": {
+   "alt": {
+    "en": "A passive solar house being built, with tall windows along one whole side",
+    "fr": "Une maison solaire passive en construction, avec de hautes fenêtres sur tout un côté"
+   },
+   "author": "Jörg Blobelt",
+   "h": 854,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:19880412080NR_Hopfgarten_(Thüringen)_Solarhaus_am_Weinberg.jpg",
+   "src": "/photos/sol-025.jpg",
+   "w": 960
+  }
+ },
+ "SOL-027": {
+  "photo": {
+   "alt": {
+    "en": "A window with two white louvred shutters opened outwards",
+    "fr": "Une fenêtre dont les deux volets blancs à lames sont ouverts vers l’extérieur"
+   },
+   "author": "Tanya Dedyukhina",
+   "h": 720,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Porec_-_panoramio_(10).jpg",
+   "src": "/photos/sol-027.jpg",
+   "w": 960
+  }
+ },
+ "SOL-031": {
+  "photo": {
+   "alt": {
+    "en": "The outdoor unit of a heat pump on a balcony",
+    "fr": "L’unité extérieure d’une pompe à chaleur sur un balcon"
+   },
+   "author": "Wikideas1",
+   "h": 775,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Heat_pump_on_balcony.jpg",
+   "src": "/photos/sol-031.jpg",
    "w": 960
   }
  },
@@ -29,6 +104,21 @@
    "w": 745
   }
  },
+ "SOL-047": {
+  "photo": {
+   "alt": {
+    "en": "An LED bulb with its dome taken off, showing a ring of small yellow LEDs",
+    "fr": "Une ampoule LED sans son dôme : on voit ses petites LED jaunes disposées en cercle"
+   },
+   "author": "Claudionico",
+   "h": 640,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Lamp_LED_uncovered.jpg",
+   "src": "/photos/sol-047.jpg",
+   "w": 960
+  }
+ },
  "SOL-053": {
   "photo": {
    "alt": {
@@ -44,6 +134,21 @@
    "w": 960
   }
  },
+ "SOL-055": {
+  "photo": {
+   "alt": {
+    "en": "A large water tank on top of a building, with pipes running down from it",
+    "fr": "Un grand réservoir d’eau sur le toit d’un bâtiment, avec des tuyaux qui en descendent"
+   },
+   "author": "RoofTechse",
+   "h": 768,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_Old_House_Roof_Water_Tank.JPG",
+   "src": "/photos/sol-055.jpg",
+   "w": 960
+  }
+ },
  "SOL-059": {
   "photo": {
    "alt": {
@@ -56,6 +161,21 @@
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "page": "https://commons.wikimedia.org/wiki/File:DomesticSolarHeater_SouthAfrica.jpg",
    "src": "/photos/sol-059.jpg",
+   "w": 960
+  }
+ },
+ "SOL-065": {
+  "photo": {
+   "alt": {
+    "en": "A bed of reeds and grasses that treats the greywater of a hundred people",
+    "fr": "Un lit de roseaux et d’herbes qui traite les eaux grises d’une centaine de personnes"
+   },
+   "author": "SuSanA Secretariat",
+   "h": 540,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Greywater_treatment_garden_(3212482439).jpg",
+   "src": "/photos/sol-065.jpg",
    "w": 960
   }
  },
@@ -116,6 +236,51 @@
    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
    "page": "https://www.flickr.com/photos/13470115@N08/6396200661",
    "src": "/photos/sol-090.jpg",
+   "w": 960
+  }
+ },
+ "SOL-091": {
+  "photo": {
+   "alt": {
+    "en": "Water raining from a metal bucket with a pierced base, hung from a post in a garden",
+    "fr": "De l’eau tombe en pluie d’un seau de métal au fond percé, suspendu à un poteau dans un jardin"
+   },
+   "author": "Consulat de la Boirie",
+   "h": 960,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Douche_froide_(1)_(5952248490).jpg",
+   "src": "/photos/sol-091.jpg",
+   "w": 720
+  }
+ },
+ "SOL-092": {
+  "photo": {
+   "alt": {
+    "en": "A tiled shower with its panel on the wall",
+    "fr": "Une douche carrelée, avec sa colonne au mur"
+   },
+   "author": "Matti Blume",
+   "h": 960,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Silesian_Stadium,_Chorzow_(DBR45830).jpg",
+   "src": "/photos/sol-092.jpg",
+   "w": 600
+  }
+ },
+ "SOL-094": {
+  "photo": {
+   "alt": {
+    "en": "The round glass door of a washing machine, with clothes behind it",
+    "fr": "Le hublot d’un lave-linge, avec du linge derrière"
+   },
+   "author": "Dejan Krsmanovic",
+   "h": 640,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Washing_Machine_Details_-_Flickr_-_dejankrsmanovic.jpg",
+   "src": "/photos/sol-094.jpg",
    "w": 960
   }
  },
@@ -254,6 +419,21 @@
    "w": 720
   }
  },
+ "SOL-163": {
+  "photo": {
+   "alt": {
+    "en": "An induction cooktop set in a worktop, its cooking zones marked by crosses",
+    "fr": "Une plaque à induction encastrée dans un plan de travail, ses foyers marqués par des croix"
+   },
+   "author": "Stilfehler",
+   "h": 720,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:California_Kitchen_Cooktop_2.jpg",
+   "src": "/photos/sol-163.jpg",
+   "w": 960
+  }
+ },
  "SOL-166": {
   "photo": {
    "alt": {
@@ -311,6 +491,21 @@
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Worms_just_added.jpg",
    "src": "/photos/sol-182.jpg",
+   "w": 960
+  }
+ },
+ "SOL-209": {
+  "photo": {
+   "alt": {
+    "en": "A five-blade ceiling fan above a bed in a bright room",
+    "fr": "Un ventilateur de plafond à cinq pales au-dessus d’un lit, dans une chambre claire"
+   },
+   "author": "Sharon Hahn Darlin",
+   "h": 660,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bancroft_Hotel,_Berkeley,_California_-_Room_with_ceiling_fan.jpg",
+   "src": "/photos/sol-209.jpg",
    "w": 960
   }
  },

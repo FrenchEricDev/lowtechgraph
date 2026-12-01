@@ -351,7 +351,7 @@ export default function SiteTour({ actions }) {
                       aria-label={fill(S.goTo, { n: i + 1 })} onClick={() => pick(i)} />
             ))}
           </div>
-          <button type="button" className="bt-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+          <button type="button" className="bt-pause" onClick={() => setPaused((p) => !p)}>
             {paused ? T.play : T.pause}
           </button>
         </div>

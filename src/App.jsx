@@ -49,6 +49,7 @@ import { guide, guideIds, needGroups, loadHomeSystem } from './content'
 import { applyUpdateIfPending } from './sw-update'
 import buildInfo from './data/build-info.json'
 import { siteCounts, ABOUT_STEPS, ABOUT_DIFFS } from './siteCounts'
+import { HOME_SYSTEMS } from './homeSystems'
 import PeopleView, { topicOfNeed, PEOPLE, entryMeta, WhereToFindHelp } from './People.jsx'
 import './App.css'
 import { calm } from './motion.js'
@@ -845,7 +846,7 @@ function BuildIt({ sol, go, filters }) {
       fill(ui.feedback.tutorialEmailBody, { name: cat.tName(sol), id: sol.id }))
 
   if (NOT_BUILT.has(sol.tutorial_status)) {
-    const diy = cat.visibleSolutions(cat.solsBySubfunction[sol.subfunction_id] || [], filters)
+    const diy = cat.visibleSolutions(cat.waysBeside(sol), filters)
       .filter((x) => x.id !== sol.id && x.tutorials.length && !NOT_BUILT.has(x.tutorial_status))
       .slice(0, 4)
     return (
@@ -1382,9 +1383,6 @@ const TOUR_WAYS = [
 
 // Water, heat, hot water, the envelope, sanitation: one drawing each, on the same house.
 const HOME_DRAWINGS = ['SOL-053', 'SOL-126', 'SOL-059', 'SOL-124', 'SOL-069']
-// Two example homes on the home page (F21, 2026-11-28): an ordinary house and a rented flat, the two
-// most readers live in. Which ones is F10-d, still open; the rest are one link away.
-const HOME_SYSTEMS = ['power-cut-house', 'low-cost-flat']
 
 function Home({ go, lang }) {
   const H = ui.home
@@ -1409,7 +1407,7 @@ function Home({ go, lang }) {
       <h1 className="home-title">{H.title}</h1>
       {H.tagline && <p className="home-tagline">{H.tagline}</p>}
       {/* The search, on the page itself (F21): the bar's field is an icon on a phone. */}
-      <form className="home-search" role="search"
+      <form className="home-search" role="search" aria-label={ui.notFound.searchLabel}
             onSubmit={(e) => { e.preventDefault(); if (q.trim()) go({ view: 'search', q: q.trim() }) }}>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={H.searchPlaceholder}
                aria-label={ui.app.searchOpenLabel} enterKeyHint="search" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
@@ -1426,7 +1424,7 @@ function Home({ go, lang }) {
             is not fetched. In the heading row, so it covers nothing of the tour at any width. */}
         <div className="home-sec-head">
           <h2 id="tour-h">{ui.siteTour.heading}</h2>
-          <button type="button" className="st-toggle" onClick={toggleTour} aria-pressed={!tourHidden}
+          <button type="button" className="st-toggle" onClick={toggleTour}
                   aria-label={tourHidden ? ui.siteTour.show : ui.siteTour.hide} title={tourHidden ? ui.siteTour.show : ui.siteTour.hide}>
             <Glyph name={tourHidden ? 'play' : 'close'} size={18} />
           </button>
@@ -1994,7 +1992,7 @@ function TierHelp() {
 // Outside the component because the layout depends on it: no two-column grid without a rail to
 // fill.
 function railSiblings(sol, filters) {
-  const sibs = cat.visibleSolutions(cat.solsBySubfunction[sol.subfunction_id] || [], filters)
+  const sibs = cat.visibleSolutions(cat.waysBeside(sol), filters)
   return cat.subById[sol.subfunction_id] && sibs.length > 1 ? sibs : null
 }
 
@@ -2329,7 +2327,7 @@ const firstSentence = (t) => {
 function SearchAgain({ q, go }) {
   const [v, setV] = useState(q || '')
   return (
-    <form className="search-again" role="search" onSubmit={(e) => { e.preventDefault(); if (v.trim()) go({ view: 'search', q: v.trim() }) }}>
+    <form className="search-again" role="search" aria-label={ui.notFound.searchLabel} onSubmit={(e) => { e.preventDefault(); if (v.trim()) go({ view: 'search', q: v.trim() }) }}>
       <input type="search" value={v} onChange={(e) => setV(e.target.value)} aria-label={ui.app.searchOpenLabel}
              enterKeyHint="search" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
       <button type="submit" className="btn">{ui.searchPage.searchAgain}</button>

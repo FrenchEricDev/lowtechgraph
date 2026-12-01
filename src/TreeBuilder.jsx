@@ -157,7 +157,7 @@ function SolutionNode({ id, data }) {
       </div>
     )
   }
-  const alts = (cat.solsBySubfunction[s.subfunction_id] || []).length
+  const alts = cat.waysBeside(s).length
   // is-societal marks the rows that are the connection to the outside world (grid, mains,
   // sewer, kerbside collection).
   return (
@@ -209,7 +209,7 @@ function SolutionNode({ id, data }) {
               <div key={t.key}><dt>{t.label}</dt><dd>{t.word}</dd></div>
             ))}
           </dl>
-          {alts <= 1 && <p className="tnode-only">{ui.treeNode.onlyOptionForNeed}</p>}
+          {alts === 1 && <p className="tnode-only">{ui.treeNode.onlyOptionForNeed}</p>}
           <TutorialsPick sol={s} className="tnode-tut" />
         </div>
       )}
@@ -241,7 +241,7 @@ function SolutionNode({ id, data }) {
       )}
       <div className="tnode-actions">
         {/* Offered only where there is something to swap to, counted with the same filter the picker applies. */}
-        {cat.visibleSolutions(cat.solsBySubfunction[s.subfunction_id] || [], filters).length > 1 && (
+        {cat.visibleSolutions(cat.waysBeside(s), filters).length > 1 && (
           <button className="tnode-act nodrag" onClick={() => onReplace(id)}>{ui.treeNode.replace}</button>
         )}
         {/* Always a new tab, and says so: leaving the builder for the page lost the reader's
