@@ -1,4 +1,19 @@
 {
+ "SOL-002": {
+  "photo": {
+   "alt": {
+    "en": "A timber-framed village house of 1559, its red beams filled with pale panels",
+    "fr": "Une maison de village à pans de bois de 1559, aux poutres rouges remplies de panneaux clairs"
+   },
+   "author": "Roman Eisele",
+   "h": 747,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Sachsenheim_-_Ochsenbach_-_Dorfkern_-_Dorfstra%C3%9Fe_20_-_Ansicht_von_Osten_%281%29.jpg",
+   "src": "/photos/sol-002.jpg",
+   "w": 960
+  }
+ },
  "SOL-017": {
   "photo": {
    "alt": {
@@ -137,16 +152,16 @@
  "SOL-055": {
   "photo": {
    "alt": {
-    "en": "A large water tank on top of a building, with pipes running down from it",
-    "fr": "Un grand réservoir d’eau sur le toit d’un bâtiment, avec des tuyaux qui en descendent"
+    "en": "A blue barrel raised on a tall timber frame beside a wall",
+    "fr": "Un bidon bleu surélevé sur une haute structure en bois, contre un mur"
    },
-   "author": "RoofTechse",
-   "h": 768,
-   "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_Old_House_Roof_Water_Tank.JPG",
+   "author": "ENIB réservoir deau1 (Low-tech Lab wiki)",
+   "h": 797,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/R%C3%A9servoir_d%27eau",
    "src": "/photos/sol-055.jpg",
-   "w": 960
+   "w": 528
   }
  },
  "SOL-059": {
@@ -269,6 +284,21 @@
    "w": 600
   }
  },
+ "SOL-093": {
+  "photo": {
+   "alt": {
+    "en": "A washing-machine drum on a wooden pallet, driven by a bicycle chain and pedals, standing on grass",
+    "fr": "Un tambour de lave-linge sur une palette de bois, entraîné par une chaîne et un pédalier de vélo, posé dans l’herbe"
+   },
+   "author": "Mobilab Songo (Low-tech Lab wiki)",
+   "h": 541,
+   "licence": "CC BY-SA",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/Machine_%C3%A0_laver_%C3%A0_p%C3%A9dales/fr",
+   "src": "/photos/sol-093.jpg",
+   "w": 608
+  }
+ },
  "SOL-094": {
   "photo": {
    "alt": {
@@ -312,6 +342,21 @@
    "page": "https://commons.wikimedia.org/wiki/File:Cob_wall_mud_construction.jpg",
    "src": "/photos/sol-115.jpg",
    "w": 690
+  }
+ },
+ "SOL-116": {
+  "photo": {
+   "alt": {
+    "en": "A building site: walls of pale earth blocks going up, with wooden door frames and workers seen from behind",
+    "fr": "Un chantier : des murs de blocs de terre claire en construction, avec des cadres de porte en bois et des ouvriers vus de dos"
+   },
+   "author": "Dan Powell",
+   "h": 780,
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cebhomes.jpg",
+   "src": "/photos/sol-116.jpg",
+   "w": 960
   }
  },
  "SOL-126": {
@@ -389,6 +434,21 @@
    "w": 720
   }
  },
+ "SOL-135": {
+  "photo": {
+   "alt": {
+    "en": "Bicycle pedals and a chain in front of a wooden lounger, turning a small motor used as a generator, seen from above",
+    "fr": "Un pédalier et une chaîne devant un siège en bois, qui entraînent un petit moteur servant de générateur, vus d’en haut"
+   },
+   "author": "Matelow-tech (Low-tech Lab wiki)",
+   "h": 661,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/Ecosiklet",
+   "src": "/photos/sol-135.jpg",
+   "w": 560
+  }
+ },
  "SOL-136": {
   "photo": {
    "alt": {
@@ -417,6 +477,21 @@
    "page": "https://commons.wikimedia.org/wiki/File:Filtro_artesanal_de_Teresina.JPG",
    "src": "/photos/sol-148.jpg",
    "w": 720
+  }
+ },
+ "SOL-161": {
+  "photo": {
+   "alt": {
+    "en": "A blue plastic drum in an insulated wooden box, with grey pipes on both sides and gas tubing",
+    "fr": "Un bidon de plastique bleu dans une caisse en bois isolée, avec des tuyaux gris de chaque côté et un tube à gaz"
+   },
+   "author": "Low-tech Lab",
+   "h": 597,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/Biodigesteur_domestique/en",
+   "src": "/photos/sol-161.jpg",
+   "w": 960
   }
  },
  "SOL-163": {
@@ -479,6 +554,51 @@
    "w": 673
   }
  },
+ "SOL-175": {
+  "photo": {
+   "alt": {
+    "en": "A plastic bottle filled with layers of wadding and black charcoal, on a table",
+    "fr": "Une bouteille en plastique remplie de couches d’ouate et de charbon noir, sur une table"
+   },
+   "author": "EKO! (Low-tech Lab wiki)",
+   "h": 669,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/Purificateur_d%27air_DIY",
+   "src": "/photos/sol-175.jpg",
+   "w": 470
+  }
+ },
+ "SOL-177": {
+  "photo": {
+   "alt": {
+    "en": "A ram pump of brass fittings and a red extinguisher bottle, standing in a stream, fed by a long sloping pipe",
+    "fr": "Un bélier hydraulique fait de raccords en laiton et d’un extincteur rouge, dans un ruisseau, alimenté par un long tuyau en pente"
+   },
+   "author": "Low-tech Lab",
+   "h": 600,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/B%C3%A9lier_hydraulique/en",
+   "src": "/photos/sol-177.jpg",
+   "w": 800
+  }
+ },
+ "SOL-179": {
+  "photo": {
+   "alt": {
+    "en": "A large steel pressure cooker with a clamped lid, set in a metal drum heated by a pellet burner",
+    "fr": "Un grand autocuiseur en acier au couvercle vissé, posé dans un bidon métallique chauffé par un brûleur à granulés"
+   },
+   "author": "SZUMILO David (Low-tech Lab wiki)",
+   "h": 600,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/Autoclave_a_pellets",
+   "src": "/photos/sol-179.jpg",
+   "w": 800
+  }
+ },
  "SOL-182": {
   "photo": {
    "alt": {
@@ -492,6 +612,36 @@
    "page": "https://commons.wikimedia.org/wiki/File:Worms_just_added.jpg",
    "src": "/photos/sol-182.jpg",
    "w": 960
+  }
+ },
+ "SOL-187": {
+  "photo": {
+   "alt": {
+    "en": "Two tall mesh nets between posts on a hillside, above a sea of clouds",
+    "fr": "Deux hauts filets tendus entre des poteaux sur une colline, au-dessus d’une mer de nuages"
+   },
+   "author": "L'Atelier Low Tech (Low-tech Lab wiki)",
+   "h": 720,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/Attrape_Nuages/en",
+   "src": "/photos/sol-187.jpg",
+   "w": 960
+  }
+ },
+ "SOL-188": {
+  "photo": {
+   "alt": {
+    "en": "A wooden kitchen unit: shelves of jars, a window with a slatted box behind it, and slatted drawers of fruit and vegetables",
+    "fr": "Un meuble de cuisine en bois : des étagères de bocaux, une fenêtre avec un casier à claire-voie derrière, et des tiroirs à claire-voie de fruits et légumes"
+   },
+   "author": "Low-tech Lab",
+   "h": 640,
+   "licence": "CC BY-SA",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/Garde-Manger/en",
+   "src": "/photos/sol-188.jpg",
+   "w": 427
   }
  },
  "SOL-209": {
@@ -524,6 +674,21 @@
    "w": 960
   }
  },
+ "SOL-224": {
+  "photo": {
+   "alt": {
+    "en": "A flat rubber hot water bottle with a carrying strap",
+    "fr": "Une bouillotte plate en caoutchouc, avec sa lanière"
+   },
+   "author": "Museum Rotterdam",
+   "h": 638,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Groene%2C_platte_rubberen_warmwaterzak%2C_objectnr_76113-A-B.JPG",
+   "src": "/photos/sol-224.jpg",
+   "w": 960
+  }
+ },
  "SOL-225": {
   "photo": {
    "alt": {
@@ -536,6 +701,81 @@
    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Kotatsu-tastefulTN.jpg",
    "src": "/photos/sol-225.jpg",
+   "w": 960
+  }
+ },
+ "SOL-230": {
+  "photo": {
+   "alt": {
+    "en": "A wooden arm hung on a shower rail, carrying a thin hose with a small mist nozzle",
+    "fr": "Un bras en bois suspendu à une barre de douche, qui porte un fin tuyau et une petite buse de brumisation"
+   },
+   "author": "BIOSPHERE EXPERIENCE (Low-tech Lab wiki)",
+   "h": 751,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/Sciences_Participatives_:_La_douche_%C3%A0_brumisation",
+   "src": "/photos/sol-230.jpg",
+   "w": 550
+  }
+ },
+ "SOL-231": {
+  "photo": {
+   "alt": {
+    "en": "A carved wooden box bed in a museum, with white bedding and a short curtain in its opening",
+    "fr": "Un lit clos en bois sculpté dans un musée, avec une literie blanche et un court rideau dans son ouverture"
+   },
+   "author": "Moreau.henri",
+   "h": 780,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:256_Plouigneau_mus%C3%A9e.jpg",
+   "src": "/photos/sol-231.jpg",
+   "w": 960
+  }
+ },
+ "SOL-236": {
+  "photo": {
+   "alt": {
+    "en": "A small triangular house in Madeira, its thatched roof coming down almost to the ground",
+    "fr": "Une petite maison triangulaire à Madère, dont le toit de chaume descend presque jusqu’au sol"
+   },
+   "author": "H. Zell",
+   "h": 675,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Traditional_farmhouse_-_Santana_03.jpg",
+   "src": "/photos/sol-236.jpg",
+   "w": 960
+  }
+ },
+ "SOL-242": {
+  "photo": {
+   "alt": {
+    "en": "A saucepan of steaming water on a hob, its side wrapped in a sleeve of foil",
+    "fr": "Une casserole d’eau fumante sur une plaque, le côté enveloppé d’un manchon d’aluminium"
+   },
+   "author": "Paul (Low-tech Lab wiki)",
+   "h": 743,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/Jupe_isolante_pour_casserole",
+   "src": "/photos/sol-242.jpg",
+   "w": 960
+  }
+ },
+ "SOL-243": {
+  "photo": {
+   "alt": {
+    "en": "A black tub of kitchen scraps set in a red box, with a wooden ramp the larvae climb to leave it",
+    "fr": "Un bac noir de déchets de cuisine dans une caisse rouge, avec une rampe en bois que les larves montent pour en sortir"
+   },
+   "author": "Low-tech Lab",
+   "h": 512,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/Elevage_de_Mouches_Soldats_Noires",
+   "src": "/photos/sol-243.jpg",
    "w": 960
   }
  },

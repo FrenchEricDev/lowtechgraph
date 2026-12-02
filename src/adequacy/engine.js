@@ -1050,9 +1050,16 @@ export function assess(graph, scenario, data) {
               continue
             }
             const moved = [Math.min(availLo, capacity[0]), Math.min(availHi, capacity[1])]
+            // What a small filter cannot pass stays where it was when something else drinks from the same
+            // water directly: a counter-top filter on the rain tank does not cap the shower the tank feeds
+            // (2026-12-01, found when the ceramic filter's figure was corrected).
+            const ids = new Set(bands.map((b) => b.item.nodeId))
+            const direct = feeds.filter((i) => i !== GREY && edges.some((e) => (e.ios || []).includes(i) && !ids.has(e.to)
+              && nodes.some((n) => n.id === e.to && takes(n, i) && !conduitIos.has(n.sol + '|' + i))))
+            if (direct.length) pool[direct[0]] = [availLo - moved[0], availHi - moved[1]]
             // Binding at either end of the range: the pessimistic case counts too (Eric,
             // 2026-10-20: two filters limited the low end long before the high one).
-            if (moved[1] < availHi || moved[0] < availLo) {
+            if (!direct.length && (moved[1] < availHi || moved[0] < availLo)) {
               capacityClamped.add(fam)
               // Which distinct solutions are binding, since a bigger roof changes nothing when
               // a filter caps the flow.

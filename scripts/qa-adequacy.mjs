@@ -2539,6 +2539,22 @@ check('a membrane treats no more greywater than reaches it, and adds nothing to 
   eq(dry.families.water.supply.annual[1], none.families.water.supply.annual[1], 'no treated water is supply')
 })
 
+check('a gravity filter passes litres an hour, not a house full of water', () => {
+  // SOL-148 read 60-180 L/h until 2026-12-01: a pressurised filter's litres a minute.
+  const k = data.coefficients.find((c) => c.solution_id === 'SOL-148' && c.kind === 'CAPACITY')
+  if (k.high > 5) throw new Error('ceramic filter at ' + k.high + ' ' + k.unit)
+  const w = linked([['r', 'SOL-053'], ['f', 'SOL-148'], ['s', 'SOL-091']], [['r', 'f', 'IO-16'], ['f', 's', 'IO-09']], BIG).families.water
+  has(w.clampedBy || [], 'SOL-148', 'it sets the limit when everything goes through it')
+})
+
+check('a counter-top filter does not cap what the tank feeds directly', () => {
+  const nodes = [['r', 'SOL-053'], ['f', 'SOL-148'], ['s', 'SOL-091']]
+  const both = linked(nodes, [['r', 'f', 'IO-16'], ['r', 's', 'IO-16'], ['f', 'dest-home', 'IO-09']], BIG).families.water
+  const none = linked([['r', 'SOL-053'], ['s', 'SOL-091']], [['r', 's', 'IO-16']], BIG).families.water
+  near(both.supply.annual[1], none.supply.annual[1], 'the rain is all there')
+  eq(both.clampedBy, null, 'and the filter is not named as the limit')
+})
+
 check('what takes greywater with no figure leaves the rest unsaid', () => {
   const g = linked([['r', 'SOL-053'], ['s', 'SOL-091'], ['c', 'SOL-152']], [['r', 's', 'IO-16'], ['s', 'c', 'IO-10']], BIG).families.greywater
   eq(g.spare, null, 'no spare claimed')
