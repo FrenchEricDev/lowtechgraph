@@ -2639,10 +2639,12 @@ check('every card that takes raw water can also run on the mains, treatment asid
 // two: `not-a-flow` shipped with no sentence, so the panel silently dropped a reason
 // that does fire, while `dry-year-binds` sat declared and never emitted. Neither was
 // visible by reading either file alone.
-check('the mains linked straight to a solar diverter warns; through an inverter it does not', () => {
+check('the mains or a generator linked straight to a solar diverter warns; through an inverter it does not', () => {
   const nodes = [{ id: 'm', sol: 'SOL-079' }, { id: 'i', sol: 'SOL-082' }, { id: 'd', sol: 'SOL-193' }, { id: 'p', sol: 'SOL-076' }]
   const direct = unsuitedFeedWarnings(nodes, [{ from: 'm', to: 'd', ios: ['IO-03'] }, { from: 'i', to: 'd', ios: ['IO-03'] }])
   if (direct.get('d') !== 'mainsOnDiverterWarning') throw new Error('mains into the diverter not flagged')
+  const gen = unsuitedFeedWarnings([{ id: 'g', sol: 'SOL-083' }, { id: 'd', sol: 'SOL-193' }], [{ from: 'g', to: 'd', ios: ['IO-03'] }])
+  if (gen.get('d') !== 'generatorOnDiverterWarning') throw new Error('generator into the diverter not flagged')
   const ok = unsuitedFeedWarnings(nodes, [{ from: 'p', to: 'i', ios: ['IO-18'] }, { from: 'i', to: 'd', ios: ['IO-03'] }, { from: 'm', to: 'i', ios: ['IO-03'] }])
   if (ok.size) throw new Error('flagged a link that is not the mains straight into the diverter')
 })

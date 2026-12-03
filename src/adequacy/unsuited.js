@@ -1,12 +1,14 @@
 /*
  * Links a card can take but should not, by where the resource comes from rather than what it is.
- * A solar diverter takes AC from an inverter, but never from the mains: its job is to send the
+ * A solar diverter takes AC from an inverter, but never from the mains or a generator: its job is to send the
  * house's own surplus to the water heater, and grid power is what it avoids (Eric, 2026-12-02).
  * Such a link is not suggested; a reader who makes it anyway keeps it, with a warning on the card.
  * `warning` is the key of the card's text under ui.treeNode.
  */
 export const UNSUITED_FEEDS = [
   { from: 'SOL-079', to: 'SOL-193', io: 'IO-03', warning: 'mainsOnDiverterWarning' },
+  // The same with a backup generator: its fuel would heat the water (Eric, 2026-12-03).
+  { from: 'SOL-083', to: 'SOL-193', io: 'IO-03', warning: 'generatorOnDiverterWarning' },
 ]
 
 export const isUnsuitedFeed = (fromSol, toSol, io) =>

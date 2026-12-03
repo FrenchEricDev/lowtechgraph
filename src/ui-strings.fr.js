@@ -1500,6 +1500,7 @@ export const fr = {
     rawWaterWarning: 'Cette eau n’est pas traitée. En France, l’hygiène corporelle relève de l’eau potable, et l’eau stockée projetée par une douche peut porter des légionelles.',
     rawWaterWarningMixed: 'L’eau venant de {from} n’est pas traitée ; l’autre eau qui arrive ici l’est. En France, l’hygiène corporelle relève de l’eau potable, et l’eau stockée projetée par une douche peut porter des légionelles.',
     mainsOnDiverterWarning: 'Un routeur chauffe l’eau avec votre propre surplus solaire, pas avec le courant du réseau. Reliez-le plutôt à vos panneaux ou à leur onduleur.',
+    generatorOnDiverterWarning: 'Un routeur chauffe l’eau avec votre propre surplus solaire, pas avec le carburant d’un groupe électrogène. Reliez-le plutôt à vos panneaux ou à leur onduleur.',
     closedLoopWarning: 'Cette boucle s’alimente elle-même, sans rien qui entre. Raccordez-y une ressource ou une alimentation',
     onlyOptionForNeed: 'seule option pour ce besoin',
     ranksLine: 'Construction #{build} · Entretien #{maintain} · Performance {efficiency}',
