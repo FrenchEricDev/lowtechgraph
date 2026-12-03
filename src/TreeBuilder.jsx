@@ -24,6 +24,7 @@ import './TreeBuilder.css'
 import diagnostic from 'virtual:catalogue-diagnostic'
 import { rankSupply } from './adequacy/moves.js'
 import { DRINKING, RAW, rawWaterWarnings } from './adequacy/water.js'
+import { unsuitedFeedWarnings } from './adequacy/unsuited.js'
 import { HASH_PREFIX, SCENARIO_KEY, decodeTree, edgeIos, encodeTree, hydrateTree, persistSession, serializeTree, treeSession, restoredFrom, forgetRestored } from './treeStore'
 import { calm } from './motion.js'
 
@@ -130,7 +131,7 @@ function FixIt({ id }) {
 }
 
 function SolutionNode({ id, data }) {
-  const { onIo, onDelete, onReplace, onToggle, expanded, linked, pressureWarnings, hostWarnings, rawWarnings, closedLoops, filters, hintChip, portrait } = useContext(TreeCtx)
+  const { onIo, onDelete, onReplace, onToggle, expanded, linked, pressureWarnings, hostWarnings, rawWarnings, unsuitedWarnings, closedLoops, filters, hintChip, portrait } = useContext(TreeCtx)
   const s = data.sol
   const hinted = (dir, io) => !!hintChip && hintChip.nodeId === id && hintChip.dir === dir && hintChip.io === io
   const isOpen = expanded.has(id)
@@ -233,6 +234,11 @@ function SolutionNode({ id, data }) {
           </div>
         )
       })()}
+      {unsuitedWarnings.has(id) && (
+        <div className="tnode-warn" role="status" title={ui.treeNode[unsuitedWarnings.get(id)]}>
+          <Glyph name="warning" size={14} className="tnode-warn-mark" /><span>{ui.treeNode[unsuitedWarnings.get(id)]}</span>
+        </div>
+      )}
       {(hostWarnings.has(id) || pressureWarnings.has(id) || rawWarnings.has(id)) && <FixIt id={id} />}
       {closedLoops.has(id) && (
         <div className="tnode-warn" role="status" title={ui.treeNode.closedLoopWarning}>
@@ -868,6 +874,9 @@ function Canvas({ filters, setFilter, go, seed, lang }) {
     for (const w of m.values()) w.names = w.from.map((x) => cat.tName(solOf.get(x)))
     return m
   }, [adequacyGraph])
+
+  // A link from a source the card should not take: the mains on a solar diverter.
+  const unsuitedWarnings = useMemo(() => unsuitedFeedWarnings(adequacyGraph.nodes, adequacyGraph.edges), [adequacyGraph])
 
   // Which IO types on each node are wired, keyed by IO id, never by the translated label (kept
   // only for trees saved before edges carried ids).
@@ -1572,9 +1581,9 @@ function Canvas({ filters, setFilter, go, seed, lang }) {
     }, 0)
   }
 
-  const ctx = useMemo(() => ({ onIo, onDelete, onReplace, onToggle, go, expanded, linked, pressureWarnings, hostWarnings, rawWarnings, closedLoops, arrivingAt, filters, lang, hintChip, fixOptions, applyFix, reveal, portrait }),
+  const ctx = useMemo(() => ({ onIo, onDelete, onReplace, onToggle, go, expanded, linked, pressureWarnings, hostWarnings, rawWarnings, unsuitedWarnings, closedLoops, arrivingAt, filters, lang, hintChip, fixOptions, applyFix, reveal, portrait }),
     // fixOptions and applyFix read the graph when called; they change whenever nodes or edges do.
-    [onIo, onDelete, onReplace, onToggle, go, expanded, linked, pressureWarnings, hostWarnings, rawWarnings, closedLoops, arrivingAt, filters, lang, hintChip, nodes, edges, reveal, portrait])  // eslint-disable-line react-hooks/exhaustive-deps
+    [onIo, onDelete, onReplace, onToggle, go, expanded, linked, pressureWarnings, hostWarnings, rawWarnings, unsuitedWarnings, closedLoops, arrivingAt, filters, lang, hintChip, nodes, edges, reveal, portrait])  // eslint-disable-line react-hooks/exhaustive-deps
 
   // Manual drag-connect: only an output to an input sharing an IO type. A home node is a source
   // as well as a target.

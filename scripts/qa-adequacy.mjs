@@ -20,6 +20,7 @@ import { assess, lessUsing, DEFAULT_SCENARIO, VERDICT, REASON, FAMILIES, FAMILY_
 import { moveFor, rankSupply } from '../src/adequacy/moves.js'
 import { feedsTheWays } from '../src/ways.js'
 import { rawWaterWarnings, waterQualities } from '../src/adequacy/water.js'
+import { UNSUITED_FEEDS, unsuitedFeedWarnings } from '../src/adequacy/unsuited.js'
 import uiEn from '../src/ui-strings.js'
 import uiFr from '../src/ui-strings.fr.js'
 
@@ -2638,6 +2639,24 @@ check('every card that takes raw water can also run on the mains, treatment asid
 // two: `not-a-flow` shipped with no sentence, so the panel silently dropped a reason
 // that does fire, while `dry-year-binds` sat declared and never emitted. Neither was
 // visible by reading either file alone.
+check('the mains linked straight to a solar diverter warns; through an inverter it does not', () => {
+  const nodes = [{ id: 'm', sol: 'SOL-079' }, { id: 'i', sol: 'SOL-082' }, { id: 'd', sol: 'SOL-193' }, { id: 'p', sol: 'SOL-076' }]
+  const direct = unsuitedFeedWarnings(nodes, [{ from: 'm', to: 'd', ios: ['IO-03'] }, { from: 'i', to: 'd', ios: ['IO-03'] }])
+  if (direct.get('d') !== 'mainsOnDiverterWarning') throw new Error('mains into the diverter not flagged')
+  const ok = unsuitedFeedWarnings(nodes, [{ from: 'p', to: 'i', ios: ['IO-18'] }, { from: 'i', to: 'd', ios: ['IO-03'] }, { from: 'm', to: 'i', ios: ['IO-03'] }])
+  if (ok.size) throw new Error('flagged a link that is not the mains straight into the diverter')
+})
+
+check('every unsuited-link warning names real cards and has a string in both languages', () => {
+  const ids = new Set(data.solutions.map((s) => s.id))
+  for (const u of UNSUITED_FEEDS) {
+    if (!ids.has(u.from) || !ids.has(u.to)) throw new Error('unknown card in ' + JSON.stringify(u))
+    const to = data.solutions.find((s) => s.id === u.to)
+    if (!to.inputs.some((i) => i.io === u.io)) throw new Error(u.to + ' takes no ' + u.io)
+    if (!uiEn.treeNode[u.warning] || !uiFr.treeNode[u.warning]) throw new Error('no string for ' + u.warning)
+  }
+})
+
 check('every reason code has a string in both languages, and none is orphaned', () => {
   const codes = Object.values(REASON)
   const missEn = codes.filter((c) => !uiEn.adequacy.reasons[c])

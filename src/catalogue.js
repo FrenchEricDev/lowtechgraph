@@ -2,6 +2,7 @@
 // scripts/build_app_data.py) and builds lookup indexes. Read-only.
 // The pages' part of the catalogue; the system check's figures load with the builder
 // (vite.config.js, catalogueViews).
+import { isUnsuitedFeed } from './adequacy/unsuited.js'
 import { upkeepLevel } from './tradeoffs.js'
 import { feedsTheWays } from './ways.js'
 import raw from 'virtual:catalogue-core'
@@ -336,6 +337,8 @@ export function suggestChain({ io, dir, sourceSolId, excludeIds = [], placedIds 
     .filter((s) => s && !exclude.has(s.id))
     .filter((s) => (seen.has(s.id) ? false : seen.add(s.id)))
     .filter((s) => !circle(s))
+    // A source the card should not take (the mains on a solar diverter): only to link a placed card.
+    .filter((s) => placedIds.includes(s.id) || !(dir === 'out' ? isUnsuitedFeed(sourceSolId, s.id, io) : isUnsuitedFeed(s.id, sourceSolId, io)))
     .map((s) => ({ sol: s, tier: tier(s) }))
     .sort((a, b) => a.tier - b.tier || rank(a.sol) - rank(b.sol))
 }

@@ -1760,6 +1760,8 @@ const EN = {
     rawWaterWarning: 'This water is not treated. French rules keep personal hygiene on potable water, and stored water sprayed in a shower can carry Legionella.',
     // The same, when treated water reaches the card too: {from} is the card the untreated water comes from.
     rawWaterWarningMixed: 'The water from {from} is not treated; the other water reaching this card is. French rules keep personal hygiene on potable water, and stored water sprayed in a shower can carry Legionella.',
+    // On a solar diverter linked straight to the mains (Eric, 2026-12-02).
+    mainsOnDiverterWarning: 'A diverter heats water with your own surplus solar power, not with power from the mains. Link it to your panels or their inverter instead.',
     // Shown on every node of a closed loop that nothing feeds: name the problem, then the fix.
     closedLoopWarning: 'This loop feeds itself, with nothing coming in. Link a resource or a supply to it',
     onlyOptionForNeed: 'only option for this need',
