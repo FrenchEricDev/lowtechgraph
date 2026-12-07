@@ -1764,6 +1764,8 @@ const EN = {
     mainsOnDiverterWarning: 'A diverter heats water with your own surplus solar power, not with power from the mains. Link it to your panels or their inverter instead.',
     // On a solar diverter linked straight to a backup generator.
     generatorOnDiverterWarning: 'A diverter heats water with your own surplus solar power, not with a generator’s fuel. Link it to your panels or their inverter instead.',
+    // Read out on a card greyed while the check imagines the mains stopped (C5).
+    stoppedWithoutMains: 'Stops when the public supplies stop',
     // Shown on every node of a closed loop that nothing feeds: name the problem, then the fix.
     closedLoopWarning: 'This loop feeds itself, with nothing coming in. Link a resource or a supply to it',
     onlyOptionForNeed: 'only option for this need',

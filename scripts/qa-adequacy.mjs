@@ -21,6 +21,7 @@ import { moveFor, rankSupply } from '../src/adequacy/moves.js'
 import { feedsTheWays } from '../src/ways.js'
 import { rawWaterWarnings, waterQualities } from '../src/adequacy/water.js'
 import { UNSUITED_FEEDS, unsuitedFeedWarnings } from '../src/adequacy/unsuited.js'
+import { stoppedWithoutMains } from '../src/adequacy/mainsOff.js'
 import uiEn from '../src/ui-strings.js'
 import uiFr from '../src/ui-strings.fr.js'
 
@@ -2647,6 +2648,18 @@ check('the mains or a generator linked straight to a solar diverter warns; throu
   if (gen.get('d') !== 'generatorOnDiverterWarning') throw new Error('generator into the diverter not flagged')
   const ok = unsuitedFeedWarnings(nodes, [{ from: 'p', to: 'i', ios: ['IO-18'] }, { from: 'i', to: 'd', ios: ['IO-03'] }, { from: 'm', to: 'i', ios: ['IO-03'] }])
   if (ok.size) throw new Error('flagged a link that is not the mains straight into the diverter')
+})
+
+check('with the mains off, what only the mains feeds stops; a second source keeps it going (C5)', () => {
+  const byId = Object.fromEntries(data.solutions.map((s) => [s.id, s]))
+  const n = [{ id: 'mw', sol: 'SOL-195' }, { id: 'sh', sol: 'SOL-092' }, { id: 'rt', sol: 'SOL-053' },
+    { id: 'me', sol: 'SOL-079' }, { id: 'dv', sol: 'SOL-193' }]
+  const one = stoppedWithoutMains(n, [{ from: 'mw', to: 'sh', ios: ['IO-09'] }], byId)
+  if (!one.has('sh') || one.has('rt')) throw new Error('a shower fed only by the mains should stop, nothing else')
+  const two = stoppedWithoutMains(n, [{ from: 'mw', to: 'sh', ios: ['IO-09'] }, { from: 'rt', to: 'sh', ios: ['IO-16'] }], byId)
+  if (two.has('sh')) throw new Error('the rain tank is an alternative water: the shower keeps going')
+  const heat = stoppedWithoutMains(n, [{ from: 'rt', to: 'sh', ios: ['IO-16'] }, { from: 'me', to: 'dv', ios: ['IO-03'] }, { from: 'dv', to: 'sh', ios: ['IO-17'] }], byId)
+  if (!heat.has('dv') || !heat.has('sh')) throw new Error('the hot water stops with the grid, so the shower stops')
 })
 
 check('every unsuited-link warning names real cards and has a string in both languages', () => {

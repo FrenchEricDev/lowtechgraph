@@ -1026,3 +1026,8 @@
 .tree-tour-offer-head { width: 100%; display: flex; align-items: flex-start; gap: var(--s-3); }
 .tree-tour-offer-head h2 { flex: 1; margin: 0; font-size: var(--t-base); line-height: var(--lh-snug); }
 .tree-tour-offer-head .tree-arrival-x { position: static; flex: none; margin: -6px -8px 0 0; }
+
+/* C5: with the check's "if the mains stopped" ticked, what stops with them fades to grey. */
+.react-flow__node.is-stopped { opacity: 0.4; filter: grayscale(1); transition: opacity 0.2s, filter 0.2s; }
+.react-flow__edge.is-stopped .react-flow__edge-path { stroke-dasharray: 4 5; opacity: 0.45; }
+@media (prefers-reduced-motion: reduce) { .react-flow__node.is-stopped { transition: none; } }

@@ -25,6 +25,7 @@ import diagnostic from 'virtual:catalogue-diagnostic'
 import { rankSupply } from './adequacy/moves.js'
 import { DRINKING, RAW, rawWaterWarnings } from './adequacy/water.js'
 import { unsuitedFeedWarnings } from './adequacy/unsuited.js'
+import { stoppedWithoutMains } from './adequacy/mainsOff.js'
 import { HASH_PREFIX, SCENARIO_KEY, decodeTree, edgeIos, encodeTree, hydrateTree, persistSession, serializeTree, treeSession, restoredFrom, forgetRestored } from './treeStore'
 import { calm } from './motion.js'
 
@@ -714,6 +715,8 @@ function Canvas({ filters, setFilter, go, seed, lang }) {
   // On a coarse pointer the first fit stops at reading size (brief 03, A: about 0.6).
   const touchFloor = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches ? 0.6 : undefined
   const closeAdequacy = useCallback(() => setAdequacyOpen(false), [])
+  // The check's "if the mains stopped" box, mirrored here to grey the canvas while the panel is open (C5).
+  const [mainsOffTicked, setMainsOffTicked] = useState(false)
   const [facetsOpen, setFacetsOpen] = useState(false)   // the filter panel in a solution picker
   const solIdsInTree = useMemo(() => nodes.filter((n) => n.data.sol).map((n) => n.data.sol.id), [nodes])
   const solsInTree = useMemo(() => nodes.filter((n) => n.data.sol).map((n) => n.data.sol), [nodes])
@@ -907,6 +910,11 @@ function Canvas({ filters, setFilter, go, seed, lang }) {
 
   // Edge labels are derived per render from the IO ids, so they follow the current language
   // rather than the one the edge was made in.
+  // What stops when the public supplies stop, while the check says so (C5).
+  const stopped = useMemo(() => (adequacyOpen && mainsOffTicked
+    ? stoppedWithoutMains(adequacyGraph.nodes, adequacyGraph.edges, cat.solById) : new Set()),
+  [adequacyOpen, mainsOffTicked, adequacyGraph])
+
   const shownEdges = useMemo(() => edges.map((e) => {
     const names = edgeIos(e).map((io) => cat.tName(cat.ioById[io])).filter(Boolean)
     const name = names.join(', ')
@@ -914,9 +922,10 @@ function Canvas({ filters, setFilter, go, seed, lang }) {
     // default 20, because M9 measured thumbs missing the handles at that size.
     const base = { ...e, interactionWidth: 34, selected: e.id === pickedEdge,
       ariaLabel: fill(ui.tree.linkLabel, { from: cardName(e.source), to: cardName(e.target), io: name || '' }) }
+    if (stopped.has(e.source)) base.className = 'is-stopped'
     return name && name !== base.label ? { ...base, label: name } : base
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [edges, nodes, lang, pickedEdge])
+  }), [edges, nodes, lang, pickedEdge, stopped])
 
   // A card just added arrives (brief 13): it fades in and grows slightly, and keeps an outline
   // for 1.5 s; under reduced motion only the outline. Not on the first load.
@@ -942,9 +951,13 @@ function Canvas({ filters, setFilter, go, seed, lang }) {
       c = { lang, node: { ...n, ariaLabel: cardName(n.id) } }
       labelled.current.set(n, c)
     }
+    if (stopped.has(n.id)) {
+      return { ...c.node, className: (arriving.has(n.id) ? 'is-arriving ' : '') + 'is-stopped',
+        ariaLabel: c.node.ariaLabel + '. ' + ui.treeNode.stoppedWithoutMains }
+    }
     return arriving.has(n.id) ? { ...c.node, className: 'is-arriving' } : c.node
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [nodes, lang, arriving])
+  }), [nodes, lang, arriving, stopped])
 
   // What just happened, for a screen reader: the canvas changes silently otherwise.
   const [said, setSaid] = useState('')
@@ -2268,6 +2281,7 @@ function Canvas({ filters, setFilter, go, seed, lang }) {
           onChain={(nodeId, io) => onIo(nodeId, 'out', io)}
           onTryOthers={(solId) => { const n = nodes.find((x) => x.data.sol?.id === solId); if (n) setReplacing(n.id) }}
           systemLink={systemLink}
+          onMainsOff={setMainsOffTicked}
         />
       )}
     </TreeCtx.Provider>

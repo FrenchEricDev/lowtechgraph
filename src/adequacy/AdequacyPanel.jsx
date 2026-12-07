@@ -110,7 +110,7 @@ function Mark({ verdict }) {
 // Above this a mail link can be cut short by the browser or the mail program.
 const MAIL_DETAILS_MAX = 1500
 
-export default function AdequacyPanel({ graph, data, ui, nameOf, ioNameOf, onClose, onReveal, supplyOptions, compareFor, go, nodeSolution, onParallel, onChain, onTryOthers, systemLink }) {
+export default function AdequacyPanel({ graph, data, ui, nameOf, ioNameOf, onClose, onReveal, supplyOptions, compareFor, go, nodeSolution, onParallel, onChain, onTryOthers, systemLink, onMainsOff }) {
   const t = ui.adequacy
   const c = t.check
   const [scenario, setScenario] = useState(loadScenario)
@@ -128,6 +128,8 @@ export default function AdequacyPanel({ graph, data, ui, nameOf, ioNameOf, onClo
   useEffect(() => {
     try { sessionStorage.setItem(SCENARIO_KEY, JSON.stringify(scenario)) } catch { /* the panel still works */ }
   }, [scenario])
+  // The canvas greys what stops with the public supplies while the box is ticked (C5).
+  useEffect(() => { onMainsOff?.(!!scenario.mainsOff) }, [scenario.mainsOff, onMainsOff])
 
   // Shrinks back into its button (brief 13: 150 ms); at once under reduced motion.
   const close = () => {

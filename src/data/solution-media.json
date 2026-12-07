@@ -464,6 +464,21 @@
    "w": 720
   }
  },
+ "SOL-146": {
+  "photo": {
+   "alt": {
+    "en": "A stone house with straw bales strapped over its front wall behind scaffolding, in evening light",
+    "fr": "Une maison en pierre dont la façade est couverte de bottes de paille sanglées, derrière un échafaudage, à la lumière du soir"
+   },
+   "author": "Rémy (Low-tech Lab wiki)",
+   "h": 600,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://wiki.lowtechlab.org/wiki/ITE_paille_sangl%C3%A9e",
+   "src": "/photos/sol-146.jpg",
+   "w": 800
+  }
+ },
  "SOL-148": {
   "photo": {
    "alt": {
@@ -554,6 +569,36 @@
    "w": 673
   }
  },
+ "SOL-173": {
+  "photo": {
+   "alt": {
+    "en": "The thick edge of a pale, rough mycelium panel on a dark surface",
+    "fr": "Le bord épais d’un panneau de mycélium clair et rugueux posé sur une surface sombre"
+   },
+   "author": "Matelow-tech (Low-tech Lab wiki)",
+   "h": 421,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://wiki.lowtechlab.org/wiki/Panneau_isolant_au_Myc%C3%A9lium_de_champignon/fr",
+   "src": "/photos/sol-173.jpg",
+   "w": 800
+  }
+ },
+ "SOL-174": {
+  "photo": {
+   "alt": {
+    "en": "A white sheet of cloth hanging outside a sliding glass door on a wooden deck, with leaf shadows on it",
+    "fr": "Un grand drap blanc suspendu devant une porte vitrée coulissante sur une terrasse en bois, avec des ombres de feuilles"
+   },
+   "author": "Antoine Blanc (Low-tech Lab wiki)",
+   "h": 555,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://wiki.lowtechlab.org/wiki/Pare-soleil_pour_fen%C3%AAtres,_velux,_baies_vitr%C3%A9es",
+   "src": "/photos/sol-174.jpg",
+   "w": 800
+  }
+ },
  "SOL-175": {
   "photo": {
    "alt": {
@@ -614,6 +659,21 @@
    "w": 960
   }
  },
+ "SOL-183": {
+  "photo": {
+   "alt": {
+    "en": "A large flat mirror on a wooden stand beside a wooden gate, on paving in a garden",
+    "fr": "Un grand miroir plat sur un support en bois à côté d’un portail en bois, sur un dallage de jardin"
+   },
+   "author": "Michon Antoine (Low-tech Lab wiki)",
+   "h": 960,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://wiki.lowtechlab.org/wiki/Miroir_pilot%C3%A9_-_Heliostat_-_Lumi%C3%A8re_(et_chauffage)_c%C3%B4t%C3%A9_Nord_!",
+   "src": "/photos/sol-183.jpg",
+   "w": 720
+  }
+ },
  "SOL-187": {
   "photo": {
    "alt": {
@@ -642,6 +702,21 @@
    "page": "https://web.archive.org/web/2025/https://wiki.lowtechlab.org/wiki/Garde-Manger/en",
    "src": "/photos/sol-188.jpg",
    "w": 427
+  }
+ },
+ "SOL-204": {
+  "photo": {
+   "alt": {
+    "en": "A blue tarpaulin stretched on a frame of crossed bamboo poles over a metal drum, in a city garden",
+    "fr": "Une bâche bleue tendue sur une armature de bambous croisés au-dessus d’un fût métallique, dans un jardin urbain"
+   },
+   "author": "ClÃ©mence AlthabegoÃ¯ty (Low-tech Lab wiki)",
+   "h": 533,
+   "licence": "CC BY-SA",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://wiki.lowtechlab.org/wiki/R%C3%A9cup%C3%A9rateur_d%27eau_de_pluie",
+   "src": "/photos/sol-204.jpg",
+   "w": 800
   }
  },
  "SOL-209": {
@@ -704,6 +779,21 @@
    "w": 960
   }
  },
+ "SOL-229": {
+  "photo": {
+   "alt": {
+    "en": "A dark blue plastic crate with a white fabric-covered lid on a rug beside a wooden frame",
+    "fr": "Une caisse en plastique bleu foncé avec un couvercle recouvert de tissu blanc, sur un tapis à côté d’une structure en bois"
+   },
+   "author": "BIOSPHERE EXPERIENCE (Low-tech Lab wiki)",
+   "h": 600,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://wiki.lowtechlab.org/wiki/Sciences_Participatives_:_Toilettes_vivantes",
+   "src": "/photos/sol-229.jpg",
+   "w": 800
+  }
+ },
  "SOL-230": {
   "photo": {
    "alt": {
@@ -749,6 +839,21 @@
    "w": 960
   }
  },
+ "SOL-240": {
+  "photo": {
+   "alt": {
+    "en": "The inside of a yurt, with a wooden lattice wall and roof poles meeting at a central ring",
+    "fr": "L’intérieur d’une yourte, avec un mur en treillis de bois et des perches de toit réunies à un anneau central"
+   },
+   "author": "Low Tech Developer (Low-tech Lab wiki)",
+   "h": 497,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://wiki.lowtechlab.org/wiki/D%C3%A9placer_une_Yourt",
+   "src": "/photos/sol-240.jpg",
+   "w": 800
+  }
+ },
  "SOL-242": {
   "photo": {
    "alt": {
@@ -792,6 +897,51 @@
    "page": "https://commons.wikimedia.org/wiki/File:Cob_oven_(7796303546).jpg",
    "src": "/photos/sol-244.jpg",
    "w": 952
+  }
+ },
+ "SOL-245": {
+  "photo": {
+   "alt": {
+    "en": "An open plywood box lined with aluminium foil, with its foil-lined lid beside it on a desk",
+    "fr": "Une boîte en contreplaqué ouverte, doublée de papier aluminium, avec son couvercle doublé posé à côté sur un bureau"
+   },
+   "author": "EKO! (Low-tech Lab wiki)",
+   "h": 960,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://wiki.lowtechlab.org/wiki/N%C3%A9o-Glaciaire_-_La_Glaci%C3%A8re_low-tech",
+   "src": "/photos/sol-245.jpg",
+   "w": 720
+  }
+ },
+ "SOL-247": {
+  "photo": {
+   "alt": {
+    "en": "A round oil-drum stove with a red enamel pot glowing on top, and a chimney pipe behind",
+    "fr": "Un poêle fabriqué dans un fût, avec une cocotte rouge posée sur le dessus qui rougeoie et un conduit de cheminée derrière"
+   },
+   "author": "SZUMILO David (Low-tech Lab wiki)",
+   "h": 380,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://wiki.lowtechlab.org/wiki/Po%C3%AAle_%C3%A0_pellets",
+   "src": "/photos/sol-247.jpg",
+   "w": 800
+  }
+ },
+ "SOL-248": {
+  "photo": {
+   "alt": {
+    "en": "A brown paper filter cone holding salt crystals above a clear plastic bottle, on a table",
+    "fr": "Un filtre en papier brun rempli de cristaux de sel posé au-dessus d’une bouteille en plastique transparente, sur une table"
+   },
+   "author": "EKO! (Low-tech Lab wiki)",
+   "h": 960,
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/share-your-work/cclicenses/",
+   "page": "https://wiki.lowtechlab.org/wiki/D%C3%A9shumidificateur_d'air",
+   "src": "/photos/sol-248.jpg",
+   "w": 720
   }
  },
  "SOL-249": {
