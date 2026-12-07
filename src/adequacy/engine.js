@@ -35,6 +35,10 @@ export const DEFAULT_SCENARIO = {
   head: null,           // m
   flow: null,           // m3/s
   dryYearFactor: 0.80,  // p10 of the 34-year series: a TYPICAL dry year, not the worst
+  // Its solar twin (C8, 2026-12-07): the p10 year of annual irradiation is 0.94 to 0.98 of the mean at 15
+  // European sites (PVGIS-SARAH3, 2005-2023). Annual only: a dull December is 0.81 to 0.92 of its own mean,
+  // which the worst-month profile already carries, so the month is left alone.
+  dullYearFactor: 0.95,
   zone: 'SITE-CAEN',
   floorArea: 100,      // m2 heated. Close to the French median for a house.
   // Empty by design: a default energy label would assert something about the reader's building,
@@ -196,9 +200,11 @@ const precisionRank = (coef) => PRECISION_RANK[String((coef && coef.precision) |
  * The seasonal share a basis declares through `climate_input`, never inferred from the case: a
  * fog net's yield is anti-correlated with sunshine and must not be scaled by it.
  */
-function seasonalShare(basis, climate, period) {
+function seasonalShare(basis, climate, period, scenario) {
   if (!basis || basis.climate_input !== 'irradiance') return 1
-  return irradianceShare(climate, period)
+  const share = irradianceShare(climate, period)
+  if (share === null || period === 'month') return share
+  return share * ((scenario && scenario.dullYearFactor) ?? 1)
 }
 
 // Base temperature for heating degree-days: 18 C, the French DJU convention.
@@ -342,7 +348,7 @@ function dailyBand(coef, basis, scenario, climate, period, ioById = {}, zonesFor
     case 'per kWp per year': {
       const kwp = scenario.arrayKwp
       if (!kwp) return null
-      const share = seasonalShare(basis, climate, period)
+      const share = seasonalShare(basis, climate, period, scenario)
       if (share === null) return null
       const sited = sitedYieldFactor(coef, climate, zonesForYield)
       if (sited === null) return null
@@ -354,7 +360,7 @@ function dailyBand(coef, basis, scenario, climate, period, ioById = {}, zonesFor
       // would equal the annual.
       const area = scenario.collectorArea
       if (!area) return null
-      const share = seasonalShare(basis, climate, period)
+      const share = seasonalShare(basis, climate, period, scenario)
       if (share === null) return null
       const b = basis.basis.endsWith('per year') ? perDayFromYear(band) : band
       const sitedC = sitedYieldFactor(coef, climate, zonesForYield)
@@ -920,6 +926,59 @@ export function assess(graph, scenario, data) {
       for (const n of flushes(GREY)) flushWith(n, GREY)
     }
 
+    // C7 (Eric, 2026-12-07, option B): where several cards draw on one pool, a converter takes a share
+    // in proportion to what it asks, measured at the pool, and a surplus is shared the same way, so
+    // headroom still shows and nothing is counted twice. What a converter asks is what its output is
+    // asked for (the linked cards' draws on it, and the household's own need), divided by its ratio.
+    // When one converter's ask cannot be known, the old rule stands: it takes the whole pool, and
+    // the panel says a converter took it.
+    const srcOf = (it) => it.coef.converts_from || (it.coef.role === 'in' ? it.coef.io_type_id : null)
+      || (inputsOf.get(it.solId) || []).find((i) => pool[i])
+    const dstOf = (it) => (it.coef.role === 'out' && familyOf(it.coef.io_type_id))
+      ? it.coef.io_type_id : (outputsOf.get(it.solId) || []).find((o) => familyOf(o))
+    const askedOf = (io) => {
+      let asked = null
+      for (const [k, d] of Object.entries(perSolutionDemand)) {
+        if (k.split('|')[1] === io) asked = asked ? addInto(asked, d.band) : [...d.band]
+      }
+      const hd = householdIos.has(io) && ioById[io] && ioById[io].household_demand
+      if (hd && Number.isFinite(Number(hd.low)) && Number.isFinite(Number(hd.high))) {
+        const per = String(hd.unit || '')
+        let h = [Number(hd.low), Number(hd.high)]
+        if (/\/person\/day$/.test(per)) h = scen.people ? mul(h, [scen.people, scen.people]) : null
+        else if (!/\/day$/.test(per)) h = null
+        if (h) asked = asked ? addInto(asked, h) : h
+      }
+      return asked && asked[1] > 0 ? asked : null
+    }
+    const mid = (b) => (b[0] + b[1]) / 2
+    const shares = new Map()   // src io -> Map(node -> fraction of the pool), or null for the old rule
+    const shareOf = (src) => {
+      if (shares.has(src)) return shares.get(src)
+      const asks = new Map()
+      let unknown = false
+      for (const it of ordered) {
+        if (it.coef.kind !== 'RATIO' || asks.has(it.nodeId) || srcOf(it) !== src) continue
+        const dst = dstOf(it)
+        const r = dst && dailyBand(it.coef, it.basis, scen, climate, period, ioById, zones)
+        const asked = dst && askedOf(dst)
+        if (!r || !(r[0] > 0) || !asked) { unknown = true; break }
+        asks.set(it.nodeId, mid([asked[0] / r[1], asked[1] / r[0]]))
+      }
+      const direct = askedOf(src)
+      let out = null
+      if (!unknown && direct && asks.size) {
+        const total = mid(direct) + [...asks.values()].reduce((a, b) => a + b, 0)
+        out = new Map([...asks].map(([k, v]) => [k, v / total]))
+      } else if (!unknown && !direct && asks.size > 1) {
+        const total = [...asks.values()].reduce((a, b) => a + b, 0)
+        out = new Map([...asks].map(([k, v]) => [k, v / total]))
+      }
+      shares.set(src, out)
+      return out
+    }
+    const shareBase = new Map()   // src io -> the pool before any converter shared it
+
     for (const item of ordered) {
       if (!greyDone && !isDraw(item)) pourGreywater()
       const band = dailyBand(item.coef, item.basis, scen, climate, period, ioById, zones)
@@ -957,19 +1016,28 @@ export function assess(graph, scenario, data) {
         // stove's delivered heat and its flue heat): each row sees the pool as it was before
         // any of them ran, and the pool is emptied once.
         const groupKey = item.nodeId + '>' + src
-        const through = splitBase.has(groupKey) ? splitBase.get(groupKey) : pool[src]
-        splitBase.set(groupKey, through)
-        pool[src] = [0, 0]
+        let through = splitBase.get(groupKey)
+        const share = shareOf(src)
+        if (!through && share && share.has(item.nodeId)) {
+          if (!shareBase.has(src)) shareBase.set(src, [...pool[src]])
+          const f = share.get(item.nodeId)
+          through = mul(shareBase.get(src), [f, f])
+          pool[src] = [Math.max(0, pool[src][0] - through[0]), Math.max(0, pool[src][1] - through[1])]
+          splitBase.set(groupKey, through)
+        } else if (!through) {
+          through = pool[src]
+          splitBase.set(groupKey, through)
+          pool[src] = [0, 0]
+          drainedIos.add(src)
+        }
         pool[dst] = pool[dst] ? addInto(pool[dst], mul(through, band)) : mul(through, band)
         counted.add(item.nodeId)
         // A converter is accounted for on both sides: its source family must not report the
         // drained draw as uncounted.
         const srcFam = familyOf(src)
         if (srcFam) convertedIn.add(srcFam + '|' + item.nodeId)
-        // Known limit: a converter takes the whole pool it draws from (no demand-driven
-        // allocation). The specific IO drained is tracked, so an inverter feeding an AC load is
-        // not reported as competing with it.
-        drainedIos.add(src)
+        // The specific IO drained is tracked (above, on the old rule only), so an inverter feeding
+        // an AC load is not reported as competing with it.
         notes.push({ ...item, why: REASON.RATIO_APPLIED })
         continue
       }

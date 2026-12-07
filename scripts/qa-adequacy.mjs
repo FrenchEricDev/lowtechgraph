@@ -79,7 +79,8 @@ check('band entirely above 1 is green', () => {
 })
 
 check('band straddling 1 is yellow', () => {
-  const w = run(['SOL-053', 'SOL-092', 'SOL-094']).families.water
+  // 200 m2 of roof since A11 (2026-12-07) narrowed the shower's demand to 60-80 L a person a day.
+  const w = run(['SOL-053', 'SOL-092', 'SOL-094'], { catchmentArea: 200 }).families.water
   eq(w.verdict, VERDICT.YELLOW, 'verdict')
   if (!(w.band[0] < 1 && w.band[1] > 1)) throw new Error('band should straddle 1: ' + w.band)
 })
@@ -566,13 +567,15 @@ check('a saturated throughput stops responding to a bigger catchment', () => {
 })
 
 // --- the union rule, now reachable ------------------------------------------
-check('two bases for one quantity are unioned, not summed', () => {
-  // The pressurised shower carries two sourced demand figures. Summing them would
-  // double one shower; picking one would hide an editorial choice from the reader.
+check('two bases for one quantity are never summed: the less precise one is set aside', () => {
+  // The pressurised shower carries two sourced demand figures. Summing them would double one
+  // shower. Since A11 (2026-12-07) the per-minute one is P3, so the P2 figure is used and the
+  // other is shown as a reference, said so in the reasons.
   const w = run(['SOL-053', 'SOL-092']).families.water
-  has(w.reasons, REASON.BASES_UNIONED, 'reasons')
+  has(w.reasons, REASON.BASIS_SET_ASIDE, 'reasons')
+  if (w.reasons.includes(REASON.BASES_UNIONED)) throw new Error('unioned across precision classes')
   const bases = w.rows.filter((r) => r.coef.role === 'in').map((r) => r.coef.basis)
-  if (bases.length < 2) throw new Error('expected two demand bases, got ' + bases.length)
+  if (bases.join() !== 'per person per day') throw new Error('expected the per-person figure alone, got ' + bases)
 })
 
 check('bases of different precision are not unioned: the better one is used', () => {
@@ -737,7 +740,7 @@ check('a converter serving a load is not reported as competing with it', () => {
   has(e.reasons, REASON.RATIO_APPLIED, 'ordinary inverter chain')
 })
 
-check('a converter that really does starve a load says so', () => {
+check('a converter and a load on one pool share it by what each asks (C7)', () => {
   // Built on the fixture, because the live case stopped being a contest: once a
   // ratio DECLARES which input it converts from, the heat pump converts AC and no
   // longer competes for the PV's DC. A genuine contest needs both drawing on the
@@ -750,8 +753,12 @@ check('a converter that really does starve a load says so', () => {
   f.io_index.push({ sol: 'X-LOAD', io: 'IO-18', role: 'consumes' })
   const e = assess({ solutionIds: ['X-PV', 'X-HP', 'X-RAD', 'X-LOAD'] },
                    { ...BASE, arrayKwp: 1 }, f).families.electricity
-  eq(e.verdict, VERDICT.GREY, 'verdict')
-  has(e.reasons, REASON.CONVERTER_TOOK_POOL, 'reasons')
+  // Before C7 (2026-12-07) the heat pump took the whole DC pool and the load read Not enough to
+  // say. Now each takes a share in proportion to its ask: the load gets its share, judged as any
+  // other, and no converter "took the pool".
+  if (e.verdict === VERDICT.GREY) throw new Error('the load still reads grey')
+  if (e.reasons.includes(REASON.CONVERTER_TOOK_POOL)) throw new Error('a converter still took the pool')
+  if (!(e.supply.annual && e.supply.annual[1] > 0)) throw new Error('the load got no share')
 })
 
 check('a ratio applies to the input it names, not to whatever has a pool', () => {
@@ -2670,6 +2677,22 @@ check('every unsuited-link warning names real cards and has a string in both lan
     if (!to.inputs.some((i) => i.io === u.io)) throw new Error(u.to + ' takes no ' + u.io)
     if (!uiEn.treeNode[u.warning] || !uiFr.treeNode[u.warning]) throw new Error('no string for ' + u.warning)
   }
+})
+
+check("a dull year takes 5% off the yearly solar figure, not the worst month (C8)", () => {
+  const sun = (f, period) => {
+    const fam = run(['SOL-076'], { dullYearFactor: f }).families.electricity
+    return fam && fam.supply[period] && fam.supply[period][1]
+  }
+  const a1 = sun(1, 'annual'), a95 = sun(0.95, 'annual')
+  if (!(a1 > 0) || Math.abs(a95 / a1 - 0.95) > 1e-9) throw new Error(`annual ${a95} against ${a1}`)
+  if (sun(1, 'month') !== sun(0.95, 'month')) throw new Error('the worst month moved')
+  if (DEFAULT_SCENARIO.dullYearFactor !== 0.95) throw new Error('default is not 0.95')
+})
+
+check('the cistern-lid basin carries a handwashing draw (C8)', () => {
+  const c = data.coefficients.find((x) => x.solution_id === 'SOL-199' && x.io_type_id === 'IO-09' && x.kind === 'DEMAND')
+  if (!c || c.low !== 5 || c.high !== 12) throw new Error('no 5-12 L handwashing demand on SOL-199')
 })
 
 check('every reason code has a string in both languages, and none is orphaned', () => {
